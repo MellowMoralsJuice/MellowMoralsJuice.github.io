@@ -99,7 +99,7 @@
       <p class="eyebrow">05 · Building it</p>
       <h2>Designing in Figma, directing the build</h2>
       <p class="body">I turned my Figma designs into code using Figma Dev Mode's ready-to-copy CSS styles, and used Claude Code to connect the frontend to the backend being developed in parallel by Alva Huang and Emily Liu. The colors had to be put in manually because Claude kept adding new variations, and I directed all of the animations, from the spinning and bouncing blurred shapes in other participants' nodes to the eyes that follow your cursor on the login screen.</p>
-      <div class="frame" style="margin-top:var(--s3)"><video src="https://framerusercontent.com/assets/wbBQfEc6cRDEwRAC4dNPr3ytrY.mp4" autoplay muted loop playsinline controls></video></div>
+      <div class="frame" style="margin-top:var(--s3)"><video src="../../assets/media/wbBQfEc6cRDEwRAC4dNPr3ytrY.mp4" autoplay muted loop playsinline controls></video></div>
       <div class="card" style="margin-top:var(--s3)">
         <div class="lbl">Also as team lead</div>
         <p class="body" style="margin:0">I coordinated meeting times, drafted and facilitated discussion on team commitment agreements, and pushed forward collective progress. InTune placed runner-up in Women in Computing's Winter 2026 Pop Culture Project Teams and shipped as a working site.</p>
@@ -180,14 +180,14 @@ showLand();
 
 /* 03 · take it apart */
 const SCREENS = [
-  { k:'Discover', video:'https://framerusercontent.com/assets/bPiGgtbzmup88zuDeeLqXpCGB4.mp4', at:3,
+  { k:'Discover', video:'../../assets/media/bPiGgtbzmup88zuDeeLqXpCGB4.mp4', at:3,
     cap:'The discovery graph surfaces people through taste overlap and mood cues.',
     spots:[
       { x:73.5, y:56.5, t:'You, linked by shared taste', rule:'Discovery is based on taste.', why:'The social features built around music assume you already have people to share it with.', ctx:'Users create a username and set their music and vibe preferences, then browse people through taste overlap and mood cues.' },
       { x:49, y:48, t:'Blob characters instead of photos', rule:'Anonymity is the default.', why:'Mainstream matching apps also come with a culture that can feel toxic.', ctx:'I explored several stylescapes before landing on a navy, green, and pink palette built around playful blob characters that represent users on the discovery graph.' },
       { x:87, y:11, t:'Taste overlap at a glance', rule:'People are surfaced by shared taste, not by how they look.', why:'Taste is part of identity, but existing tools keep it private or limit it to people you already know.', ctx:'The legend separates shared taste, no connection, and you.' }
     ] },
-  { k:'Profile', img:'https://framerusercontent.com/images/mMYoP06hWGMdeyhdIIRpX7WChWo.png?scale-down-to=1600',
+  { k:'Profile', img:'../../assets/media/mMYoP06hWGMdeyhdIIRpX7WChWo.png',
     cap:'Profiles represent users through their top songs, artists, genres, and music taste journeys instead of personal details.',
     spots:[
       { x:8, y:39, t:'An object, not a face', rule:'Anonymity is the default.', why:'Restraint builds trust, and identity sharing stays optional.', ctx:'Profiles represent users through their music instead of personal details.' },
@@ -195,7 +195,7 @@ const SCREENS = [
       { x:66, y:80, t:'Music taste journeys', rule:'Profiles show how taste changed over time.', why:'Music is a big part of how people express who they are, especially for teens.', ctx:'Profiles represent users through their top songs, artists, genres, and music taste journeys.' },
       { x:12, y:75, t:'Vibe preferences', rule:'People set their music and vibe preferences up front.', why:'People with similar taste help you decide what to listen to next.', ctx:'Users create a username and set their music and vibe preferences, then browse people through taste overlap and mood cues.' }
     ] },
-  { k:'Connect', img:'https://framerusercontent.com/images/BCblh7StLQFW327K6iwMsTa0Kn8.png?scale-down-to=1600',
+  { k:'Connect', img:'../../assets/media/BCblh7StLQFW327K6iwMsTa0Kn8.png',
     cap:'A connection request leads with the songs two people share.',
     spots:[
       { x:41, y:67, t:'Shared songs first', rule:'A connection starts from taste overlap.', why:'Sending a song is emotionally easier than writing a first message, so music works as a low-pressure way to reach out.', ctx:'The first interaction is sending a song.' },
@@ -235,11 +235,11 @@ renderFrame(); renderPanel();
 
 /* 04 · process */
 const STAGES = [
-  { k:'Sketches', n:'Dashboard, onboarding, profile', img:'https://framerusercontent.com/images/xSs3CASOlbJKzc2fgMeMQnmlzU.png?scale-down-to=1600',
+  { k:'Sketches', n:'Dashboard, onboarding, profile', img:'../../assets/media/xSs3CASOlbJKzc2fgMeMQnmlzU.png',
     t:'Music as the entire vocabulary', d:'The core question was what connection looks like when music is the only way to communicate. From there, I scoped the product around a few rules: discovery is based on taste, private chat is songs only, anonymity is the default, and users can share their social handle only if they choose.', cap:'Early sketches of the dashboard, onboarding, and profile, alongside initial color exploration.' },
-  { k:'Wireframes', n:'First to second iteration', img:'https://framerusercontent.com/images/mvXQmzlIgTW82tMwocPKovqfZHo.png?scale-down-to=1600',
+  { k:'Wireframes', n:'First to second iteration', img:'../../assets/media/mvXQmzlIgTW82tMwocPKovqfZHo.png',
     t:'Iterating on the wireframes and flows', d:'The wireframes went through two iterations before the visual identity was set.', cap:'Wireframe iterations, first to second.' },
-  { k:'Identity', n:'Stylescapes and palette', img:'https://framerusercontent.com/images/vD4PldX0JDSmxulu3XSjfSZw4.png?scale-down-to=1600',
+  { k:'Identity', n:'Stylescapes and palette', img:'../../assets/media/vD4PldX0JDSmxulu3XSjfSZw4.png',
     t:'Navy, green, pink, and blobs', d:'I explored several stylescapes before landing on a navy, green, and pink palette built around playful blob characters that represent users on the discovery graph.', swatch:true, cap:'Stylescape explorations.' }
 ];
 let st = 0; const pstops = document.getElementById('pstops'), pr = document.getElementById('prange');

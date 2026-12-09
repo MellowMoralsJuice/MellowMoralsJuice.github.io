@@ -7,6 +7,10 @@ function fitText(){
     const w = r.getBoundingClientRect().width;
     if (w > 0) el.style.fontSize = (100 * box / w * 0.995) + 'px';
   });
+  // Like the slide: the photo's top edge comes up over the bottom fifth of CORRINE.
+  const name = document.querySelector('h1.name .fit'), card = document.querySelector('.photo-card');
+  if (name && card && innerWidth > 900) card.style.marginTop = (-0.2 * parseFloat(name.style.fontSize || 0)) + 'px';
+  else if (card) card.style.marginTop = '';
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
 window.addEventListener('load', fitText);

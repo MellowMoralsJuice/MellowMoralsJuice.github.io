@@ -20,9 +20,7 @@ body{margin:0;color:var(--ink);font:16.5px/1.65 var(--body);background:var(--pap
 /* dotted grid plus soft colour fields, so the glass has something to sit on */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-   radial-gradient(40vw 40vw at 8% 18%,rgba(185,231,236,.55),transparent 70%),
-   radial-gradient(38vw 38vw at 92% 40%,rgba(186,191,237,.45),transparent 70%),
-   radial-gradient(36vw 36vw at 40% 95%,rgba(171,216,239,.45),transparent 70%),
+   radial-gradient(60vw 40vw at 85% 0%,rgba(186,191,237,.18),transparent 70%),
    radial-gradient(circle,#d2dbe9 1.1px,transparent 1.3px) 0 0/22px 22px,
    var(--paper)}
 a{color:inherit}
@@ -49,9 +47,9 @@ p{margin:0 0 var(--s2)}
 .name.wu .fit{background-image:linear-gradient(94deg,#ABD8EF,#BABFED)}
 .hero-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
 .photo-card{position:relative;margin-top:-3.2vw;aspect-ratio:622/758;z-index:2}
-.photo-bg{position:absolute;left:0;right:0;bottom:0;top:9%;border-radius:var(--r);background:linear-gradient(120deg,#B9E7EC 2%,#ABD8EF 58%,#BABFED 140%)}
+.photo-bg{position:absolute;left:0;right:0;bottom:0;top:9%;border-radius:var(--r);background:linear-gradient(120deg,#B9E7EC 2%,#ABD8EF 58%,#BABFED 140%);box-shadow:inset 0 6px 15px rgba(36,70,111,.4)}
 .photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:var(--r)}
-.photo-frame{position:absolute;left:0;right:0;bottom:0;top:9%;border-radius:var(--r);box-shadow:inset 0 6px 15px rgba(36,70,111,.35);pointer-events:none}
+
 .hero-right{display:flex;flex-direction:column;gap:var(--s5);padding-top:var(--s3)}
 .bio{padding:var(--s5) var(--s5) var(--s4);border-radius:var(--r)}
 .bio h2{font-size:clamp(18px,1.6vw,24px);line-height:1.25;margin-bottom:var(--s3);color:var(--ink)}

@@ -11,6 +11,18 @@ function fitText(){
   const name = document.querySelector('h1.name .fit'), card = document.querySelector('.photo-card');
   if (name && card && innerWidth > 900) card.style.marginTop = (-0.2 * parseFloat(name.style.fontSize || 0)) + 'px';
   else if (card) card.style.marginTop = '';
+  // WU: the top of its letters lines up with the top of the gradient card behind the photo.
+  const wu = document.querySelector('.name.wu'), wuFit = wu && wu.querySelector('.fit'), bg = document.querySelector('.photo-bg');
+  if (wu && wuFit && bg && innerWidth > 900){
+    wu.style.marginTop = '0px';
+    const fs = parseFloat(wuFit.style.fontSize || getComputedStyle(wuFit).fontSize);
+    const cs = getComputedStyle(wuFit), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    const m = ctx.measureText('WU');
+    const lh = wuFit.getBoundingClientRect().height;
+    const inkTop = wuFit.getBoundingClientRect().top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+    wu.style.marginTop = (bg.getBoundingClientRect().top - inkTop) + 'px';
+  } else if (wu) wu.style.marginTop = '';
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
 window.addEventListener('load', fitText);

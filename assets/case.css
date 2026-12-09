@@ -466,3 +466,24 @@ input[type=range]::-webkit-slider-thumb{border-color:var(--pc)}
 input[type=range]::-moz-range-progress{background:var(--pc)}
 .rticks i.on{background:var(--pc)}
 .herofig{margin-bottom:var(--s3)}
+
+/* ===== Glass cards instead of inset shadows, one spacing scale ===== */
+:root{--glass:rgba(255,255,255,.6);--glass-edge:rgba(41,89,162,.14);--glass-shadow:0 10px 30px -18px rgba(15,33,60,.35)}
+body{background:#f6f8fc}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vw 40vw at 8% 18%,rgba(185,231,236,.5),transparent 70%),
+   radial-gradient(38vw 38vw at 95% 45%,rgba(186,191,237,.4),transparent 70%),
+   radial-gradient(circle,#d2dbe9 1.1px,transparent 1.3px) 0 0/22px 22px,#f6f8fc}
+.card,.tbox,.opt,.feed,.door,.side div.card:first-of-type,.side nav.card,.ledecard,.shcard,.trade,.barcard,.dirs .card{
+  background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--glass-shadow)!important;border-radius:20px}
+.side div.card:first-of-type{border-top:4px solid var(--pc)}
+.note{background:transparent;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-left:3px solid var(--pc);border-radius:0}
+.map a.on{box-shadow:inset 3px 0 0 var(--pc)}
+.tab,.stop,.lane,.step,.chip{background:rgba(255,255,255,.65);border:1px solid var(--glass-edge);box-shadow:none}
+.tab:hover,.stop:hover{border-color:var(--pc)}
+.tab.on,.stop.on,.lane.on,.step.hit{box-shadow:none}
+.frame{box-shadow:var(--glass-shadow)}
+.wrap{gap:var(--s4)}
+section{padding:0 0 var(--s5)}
+.cs-back{min-height:44px}

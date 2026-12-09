@@ -503,3 +503,13 @@ aside{flex:0 0 300px;max-width:300px}
 .map a{min-height:36px;padding:6px 14px;margin-left:-1px;border-radius:0 10px 10px 0;font-size:14px}
 .map a.on{background:var(--pc-soft);box-shadow:inset 2px 0 0 var(--pc)}
 @media (max-width:900px){aside{flex:1 1 auto;max-width:none}}
+
+/* ===== Bigger sidebar ===== */
+aside{flex:0 0 340px;max-width:340px}
+.wrap{max-width:1480px}
+.side div.card:first-of-type{padding:32px 32px 28px}
+.side div.card:first-of-type .brand{font-size:22px}
+.side div.card:first-of-type .sub{font-size:15.5px}
+.side div.card:first-of-type .lbl{font-size:13.5px;margin:22px 0 6px}
+.side div.card:first-of-type p{font-size:15.5px;line-height:1.6}
+.map a{font-size:15.5px;min-height:42px;padding:9px 16px}

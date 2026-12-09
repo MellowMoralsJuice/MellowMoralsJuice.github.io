@@ -220,7 +220,7 @@ function renderPanel(){
   const s = SCREENS[si], p = s.spots[sp];
   const play = s.video ? `<button class="playbtn" type="button" id="playv">Play the graph</button>` : '';
   const el = document.getElementById('panel');
-  el.innerHTML = `<div class="lbl">${s.k} · ${sp+1} of ${s.spots.length}</div><h3 class="h19" style="font-size:22px;margin:4px 0 16px">${esc(p.t)}</h3>
+  el.innerHTML = `<div class="lbl">${s.k} · ${sp+1} of ${s.spots.length}</div><h3 class="h19" style="font-size:16px;margin:4px 0 16px">${esc(p.t)}</h3>
     <div class="layer"><div class="lbl rule">The rule</div><p style="color:var(--ink)">${esc(p.rule)}</p></div>
     <div class="layer"><div class="lbl">Why</div><p>${esc(p.why)}</p></div>
     <div class="layer"><div class="lbl">In context</div><p>${esc(p.ctx)}</p></div>${play}`;

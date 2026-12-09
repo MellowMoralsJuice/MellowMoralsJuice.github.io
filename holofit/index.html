@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLO-FIT · Corrine Wu</title>
+<meta name="claude:search" content="A process portfolio for HOLO-FIT, a COGS 123 social computing project that went from a gym RPG pitch to AR glasses and a companion app connecting beginner gym-goers on the same fitness goal. Readers scrub through the quarter, filter the team's survey, trace which features were cut and why, watch the first prototype, and walk a goal trail built from the final prototype's real content. Warm paper and ink with red and blue accents and condensed headings, like a design case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a team telling the honest story of a quarter, confident, a little playful
+   IDEA: the project itself is a trail; the page is the breadcrumbs we left along it
+   PICTURE: a flowing timeline trail you scrub through, then the product's own goal trail
+   COLOUR and TYPE: the prototype's system. paper #f3f1ec, ink #17181a, red #e2452f, glasses navy + lavender; Barlow Condensed + Barlow
+   LAYOUT: chapters as full-width bands, each with method, finding, decision */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b0f17);--alt:light-dark(#e9e6df,#121826);--card:light-dark(#ffffff,#161d2c);--ink:light-dark(#17181a,#f5f7fb);--mute:light-dark(#5d5f63,#a8b1c3);--line:light-dark(#dcd8cf,#283247);--red:light-dark(#e2452f,#f2604a);--blue:light-dark(#2f7fc1,#4aa6dc);--ghost:light-dark(#c9c5bb,#39445a);--lav:#b9a6ff;--crust:#f2c178;--glass:#0b0f17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.02;text-wrap:balance;margin:0 0 .35em;font-weight:700}
+h2{font-size:clamp(34px,4.4vw,52px)}h3{font-size:23px;line-height:1.1}
+p{max-width:66ch;margin:.5em 0}
+.band{padding:clamp(36px,5.5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}.mute{color:var(--mute)}.small{font-size:14px}
+.ch{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--red);margin-bottom:6px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:18px 0}
+.method div{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}.method b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:28px;line-height:1.05}
+.decide{border-left:4px solid var(--red);padding:12px 16px;background:var(--card);border-radius:0 16px 16px 0;margin-top:18px}
+.decide b{font-family:'Barlow Condensed',sans-serif;font-size:19px;display:block}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+/* Portfolio shell: the same sidebar as the other case studies */
+.cw-shell{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;max-width:1600px;margin:0 auto}
+.cw-side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 20px 28px 24px;display:flex;flex-direction:column;gap:20px;font-family:'Courier Prime','Courier New',monospace;border-right:1px dashed rgba(41,89,162,.25)}
+.cw-back{font-size:14px;color:#44587a;text-decoration:none}.cw-back b{font-family:'BBH Sans Bartle','Arial Black',sans-serif;font-weight:400;font-size:17px;color:#0F213C}
+.cw-role{background:linear-gradient(110deg,#B9E7EC,#ABD8EF 50%,#BABFED);border-radius:16px;padding:20px;color:#0F213C;box-shadow:inset 2px 2px 2px rgba(41,89,162,.32)}
+.cw-role .b{font-family:'BBH Sans Bartle','Arial Black',sans-serif;font-size:24px;line-height:1.1;margin:0 0 6px}
+.cw-role .s{font-weight:400;font-size:14.5px;margin:0 0 18px;line-height:1.45}
+.cw-role .l{font-size:13px;font-weight:700;color:#2959A2;margin:14px 0 2px}
+.cw-role p{margin:0;font-weight:400;font-size:14.5px;line-height:1.45;max-width:none}
+.cw-role a{color:#0F213C}
+.cw-map{list-style:none;margin:0;padding:10px;background:#fff;border:1px solid #d5e0ee;border-radius:16px;box-shadow:inset 2px 2px 2px rgba(41,89,162,.32);display:flex;flex-direction:column;gap:2px}
+.cw-map a{display:block;padding:8px 10px;border-radius:10px;color:#44587a;text-decoration:none;font-size:14.5px;min-height:40px}
+.cw-map a.on{background:linear-gradient(110deg,#B9E7EC,#ABD8EF 50%,#BABFED);color:#0F213C;font-weight:700;box-shadow:inset 2px 2px 2px rgba(41,89,162,.32)}
+.cw-main nav.toc{display:none}
+.cw-main h1,.cw-main h2{font-family:'BBH Sans Bartle','Arial Black',sans-serif;font-weight:400;letter-spacing:-.005em}
+.cw-main .hero h1{font-size:clamp(44px,5vw,80px)}
+.cw-main h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.cw-main p,.cw-main li,.cw-main .small{font-family:'Courier Prime','Courier New',monospace}
+@media(max-width:900px){.cw-shell{grid-template-columns:minmax(0,1fr)}.cw-side{position:static;height:auto;border-right:0}.cw-main nav.toc{display:flex}}
+</style>
+</head>
+<body>
+<div class="cw-shell"><aside class="cw-side">
+<a class="cw-back" href="../index.html#work">← <b>Corrine Wu</b></a>
+<div class="cw-role"><p class="b">HOLO-FIT</p><p class="s">AR glasses and a companion app for beginner gym-goers</p>
+<div class="l">My role</div><p>AR and integrations research lane, survey data analysis, and the final goal-trail prototype and test story. My Trailhead idea became the bones of the final design.</p>
+<div class="l">Team</div><p>Team 9 (ACES), 4 people, COGS 123 Social Computing with Prof. Steven Dow</p>
+<div class="l">Timeline</div><p>Fall 2026</p>
+<div class="l">Methods</div><p>Survey (n = 28), literature review, two rounds of prototype testing</p>
+<div class="l">Code</div><p><a href="https://github.com/MellowMoralsJuice/ACES-Social-Computing-Project">Prototype repo</a></p></div>
+<ol class="cw-map" id="cwmap">
+<li><a href="#ideas">1 · Ideas</a></li><li><a href="#research">2 · Research</a></li><li><a href="#proto1">3 · Prototype 1</a></li><li><a href="#synth">4 · What we changed</a></li><li><a href="#final">5 · Final design</a></li><li><a href="#proto2">6 · Prototype 2</a></li><li><a href="#next">7 · What's next</a></li><li><a href="#team">Team</a></li>
+</ol></aside><div class="cw-main">
+
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:6px max(5vw,16px);display:flex;gap:4px;overflow-x:auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px}
+nav.toc a:hover{background:var(--alt)}
+@media(max-width:900px){nav.toc{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(60px,8.4vw,116px);white-space:nowrap;font-weight:800;letter-spacing:-.01em;margin:0}
+.hero .sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.1;margin:.2em 0 .6em}
+#qFig{min-height:230px}
+.snap{margin-top:8px}.snap .date{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--red);font-size:20px}
+.snap h3{font-size:30px;margin:2px 0 6px}.snap dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:15.5px}.snap dt{color:var(--mute);font-weight:600}.snap dd{margin:0}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.snap dl{grid-template-columns:minmax(0,1fr)}.snap dt{margin-top:6px}}
+</style>
+<header class="band" style="padding-bottom:28px"><div class="wrap hero">
+  <div>
+    <div class="ch">COGS 123 Social Computing · Team 9, ACES · Fall 2026</div>
+    <h1>HOLO-FIT</h1>
+    <div class="sub">Learning the gym from people a few weeks ahead of you, without interrupting anyone.</div>
+    <p>We started with a Pokémon GO for weightlifting and ended with something quieter: AR glasses and a companion app that put beginners in a group chasing the same goal, and show them what people at their stage found useful.</p>
+    <p class="mute">This page is the trail we left getting there. Drag through the quarter to see what we believed at each point.</p>
+  </div>
+  <div class="card">
+    <div class="fig" id="qFig"><svg id="qSvg" role="img" aria-label="Timeline of the quarter with project milestones"></svg></div>
+    <label for="qr" class="small mute">Drag through the quarter</label>
+    <input id="qr" type="range" min="0" max="6" value="0" step="1">
+    <div class="snap" aria-live="polite" id="snap"></div>
+  </div>
+</div></header>
+<nav class="toc" aria-label="Chapters"><a href="#ideas">1 Ideas</a><a href="#research">2 Research</a><a href="#proto1">3 Prototype 1</a><a href="#synth">4 What we changed</a><a href="#final">5 Final design</a><a href="#proto2">6 Prototype 2</a><a href="#next">7 What's next</a><a href="#team">Team</a></nav>
+
+<style>
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:18px}
+.idea{text-align:left;border-radius:16px;padding:12px 14px;display:block;min-height:0;font-size:15px;line-height:1.3}
+.idea b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:20px;line-height:1.1}
+.idea .t{font-size:13px;font-weight:600}.idea.chosen{border-color:var(--red);border-width:2.5px}.idea.chosen .t{color:var(--red)}
+.idea.back{border-color:var(--blue);border-style:dashed}.idea.back .t{color:var(--blue)}
+</style>
+<section class="band" id="ideas"><div class="wrap">
+  <div class="ch">Chapter 1 · Oct 2 to Oct 23</div>
+  <h2>Twenty ideas, one gym</h2>
+  <div class="two">
+    <div><p>We each brought ideas to a shared running doc, written in the same four parts as the pitch so a strong one could go straight into the deck. Twenty made the list. We picked <strong>Plate Raiders</strong>, Pokémon GO inside the gym, because it took a lonely, intimidating space and gave beginners an obvious way in.</p>
+    <p>Our problem statement: <em>How might we make the gym a more approachable space where beginners feel comfortable learning, while connecting with others?</em></p></div>
+    <div><div class="decide"><b>Feedback that shaped the pitch</b>Our TA pushed us toward focusing on a novel social experience, and showed us Gather's proximity chat. We added live chat, kudos, trading, tips left on machines and team raids. Course readings backed the direction: beginners learning next to experts (Bryant et al.), bringing in newcomers (Kraut et al.), content tied to a place (Schlesinger et al.) and weak ties between strangers (Bakshy et al.).</div></div>
+  </div>
+  <div class="ideas" id="ideaGrid"></div>
+  <p class="small mute">Red outline: the idea we pitched. Blue dashed: an idea that came back later. Trailhead, following someone's whole process with tips pinned at each step, is the bones of our final design.</p>
+</div></section>
+
+<style>
+.big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(64px,9vw,110px);line-height:.95;font-weight:800}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15.5px}
+.track{height:22px;background:var(--ghost);border-radius:0 4px 4px 0;opacity:1}
+.track{background:light-dark(#e2ded5,#1f2738)}
+.fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0;transition:width .4s}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:34px}
+.hist div{border-radius:4px 4px 0 0;position:relative;transition:height .4s}
+.hist span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:14px}
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px;text-align:center;color:var(--mute)}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.pp .src{font-size:14px;color:var(--mute)}.pp p{font-size:15.5px}.pp .took{font-weight:600}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.6em}.bar .lab{grid-column:1/-1}}
+</style>
+<section class="band alt" id="research"><div class="wrap">
+  <div class="ch">Chapter 2 · Oct 30 to Nov 6</div>
+  <h2>The barrier wasn't information. It was not wanting to interrupt.</h2>
+  <div class="method"><div><b>28</b>survey responses, mostly college students</div><div><b>10</b>questions on background, barriers and motivation</div><div><b>4</b>research lanes, one per teammate</div><div><b>4</b>papers synthesized</div></div>
+  <div class="two">
+    <div>
+      <div class="big"><span id="bigN">26</span><span class="mute" style="font-size:.42em"> of <span id="bigD">28</span></span></div>
+      <p><strong>don't want to interrupt someone's workout.</strong> Only 5 of 28 ever ask another member how to use equipment, while 20 turn to YouTube or TikTok. And just 2 of 28 said friendly competition keeps them going, which quietly undercut our whole RPG.</p>
+      <h3 style="margin-top:20px">How comfortable are you asking a stranger for help?</h3>
+      <div class="hist" id="hist"></div><div class="hl"><span>1 very un&shy;comfortable</span><span>2</span><span>3</span><span>4</span><span>5 very comfortable</span></div>
+      <p class="small mute">Red bars are the uncomfortable side (1 or 2), 16 of 28 overall.</p>
+    </div>
+    <div>
+      <div class="small mute">Filter by gym experience</div>
+      <div class="row" id="lvlBtns"></div>
+      <div class="row" id="qBtns" style="margin-top:12px"></div>
+      <div class="bars" id="bars"></div>
+      <p class="small mute" id="barNote"></p>
+      <p class="small mute">Source: Team 9 Gym Experience &amp; Social Interaction Survey, Nov 3 to 4, n = 28. Multi-select, so bars don't sum to the total.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:36px">What the literature gave us</h3>
+  <div class="papers">
+    <div class="card pp"><h3>GymSoles++</h3><div class="src">Elvitigala et al., PETRA 2021 · Adam's lane: gym tech &amp; AR</div><p>Insoles plus Google Glass coached squat form. 6 of 10 preferred the glasses because feedback didn't constrain where they looked.</p><p class="took">We took: glanceable AR works mid-set. We dropped the sensors and added the social layer it lacked.</p></div>
+    <div class="card pp"><h3>AR breadcrumbs on campus</h3><div class="src">Hirsch, Silva-Tarouca &amp; Welsch, CHI 2022 EA · Corrine's lane: AR &amp; integrations</div><p>Seniors pinned tips around campus. First-years felt more connected to the place and to the people who left them.</p><p class="took">We took: traces matter as "someone like me was here." Its open problems (one-way traces, clutter) became our requirements.</p></div>
+    <div class="card pp"><h3>Solo vs group exercise</h3><div class="src">Agius, Calleja &amp; Muscat Inglott, 2024 · Emily's lane: gym psychology</div><p>A survey of 104 gym-goers found preferences for training alone vary a lot, predicted by age and gender.</p><p class="took">We took: offer support without forcing anyone into a group workout.</p></div>
+    <div class="card pp"><h3>CrowdFit</h3><div class="src">Agapie et al., CHI 2018 · Sophia's lane: crowdsourced learning</div><p>Non-experts wrote useful exercise plans when the system gave them structure and guidelines.</p><p class="took">We took: peer advice needs scaffolding and quality signals, so tips get votes, fade, and get flagged.</p></div>
+  </div>
+</div></section>
+
+<style>
+.vid{border-radius:22px;overflow:hidden;border:10px solid var(--glass);background:var(--glass);aspect-ratio:844/390}
+.vid video{width:100%;height:100%;display:block}
+.lk{display:grid;gap:18px;margin-top:14px}
+.lkrow .q{font-size:15.5px;margin-bottom:6px}
+.scale{position:relative;height:34px;border-bottom:1.5px solid var(--line)}
+.scale i{position:absolute;bottom:-1px;width:1px;height:8px;background:var(--mute)}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);transform:translate(-50%,0)}
+.mean{position:absolute;bottom:-4px;width:3px;height:30px;background:var(--red);transform:translateX(-50%)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+blockquote{margin:0 0 12px;padding:12px 16px;border-left:3px solid var(--blue);background:var(--card);border-radius:0 14px 14px 0;font-size:16px}
+</style>
+<section class="band" id="proto1"><div class="wrap">
+  <div class="ch">Chapter 3 · Nov 7 to Nov 13</div>
+  <h2>Prototype 1: breadcrumbs on a chair</h2>
+  <div class="two">
+    <div>
+      <p>We cut the game down to the part we could test: <strong>digital breadcrumbs</strong>. Text and audio tips, holograms and questions left on a machine, each with a Helped count and a freshness bar so stale tips fade unless people keep finding them useful. A phone held sideways became the glasses. Chairs became machines.</p>
+      <div class="method"><div><b>2</b>stations: phone search only vs HOLO-FIT</div><div><b>4 min</b>per station, order swapped between groups</div><div><b>2</b>roles: beginners read and ask, regulars answer</div></div>
+      <p class="small mute">Walkthrough recorded from the Phase 3 prototype.</p>
+    </div>
+    <div class="vid"><video src="phase3-walkthrough.mp4" poster="f2.jpg" controls muted playsinline preload="metadata"></video></div>
+  </div>
+  <div class="two" style="margin-top:32px">
+    <div>
+      <h3>What the reflection survey said</h3>
+      <p>Four testers filled it out. That's too few for averages to mean much, so every answer is its own dot and the red line marks the mean. One more detail stood out: at the phone-only station, all four ended up asking someone in the room anyway.</p>
+      <div class="lk" id="lk"></div>
+      <p class="small mute">1 = strongly disagree, 5 = strongly agree. Gym Reflection form, Nov 13, n = 4.</p>
+    </div>
+    <div>
+      <h3>In their words</h3>
+      <blockquote>"I didn't like how quickly the questions disappeared because it felt like I couldn't get my questions answered."</blockquote>
+      <blockquote>"Tips were helpful but hard to see at once… I wasn't sure when and how to use them."</blockquote>
+      <blockquote>"If I was still a solo gym goer I would just use the breadcrumbs but still do the workout by myself."</blockquote>
+      <blockquote>"Some of the buttons were all over the screen and it was difficult to click."</blockquote>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ledger{margin-top:20px;display:grid;gap:6px}
+.lg{display:grid;grid-template-columns:14em repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.lg.head{font-weight:600;font-size:14px;color:var(--mute)}
+.lg button{border-radius:12px;text-align:left;font-size:15px;min-height:44px;line-height:1.2;padding:8px 12px}
+.cell{height:26px;border-radius:6px;background:light-dark(#e2ded5,#1f2738)}
+.cell.on{background:var(--ink)}.cell.new{background:var(--red)}.cell.cut{background:repeating-linear-gradient(135deg,var(--ghost) 0 4px,transparent 4px 9px);border:1.5px dashed var(--mute)}
+.why{margin-top:14px;min-height:96px}
+.noise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:44px}
+#noiseFig{min-height:340px;border-radius:22px;background:var(--glass)}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.readout div{border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}.readout b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:36px;line-height:1}
+@media(max-width:860px){.noise{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lg{grid-template-columns:minmax(0,1fr) repeat(4,28px)}.lg.head span:not(:first-child){font-size:0}.lg.head span:not(:first-child)::after{content:attr(data-s);font-size:12px}}
+</style>
+<section class="band alt" id="synth"><div class="wrap">
+  <div class="ch">Chapter 4 · Synthesis, Nov 14 to Dec 3</div>
+  <h2>What we kept, what we cut, and why</h2>
+  <p>Every feature we've had, across every phase. Tap one to see the evidence that kept it or killed it.</p>
+  <div class="ledger" id="ledger"></div>
+  <div class="row small mute" style="margin-top:10px;gap:16px"><span><span class="cell on" style="display:inline-block;width:18px;height:12px;vertical-align:middle"></span> in the design</span><span><span class="cell new" style="display:inline-block;width:18px;height:12px;vertical-align:middle"></span> added this phase</span><span><span class="cell cut" style="display:inline-block;width:18px;height:12px;vertical-align:middle"></span> cut this phase</span></div>
+  <div class="card why" aria-live="polite" id="why"></div>
+
+  <div class="noise">
+    <div>
+      <h3>Why "tips from your stage" mattered so much</h3>
+      <p>In Prototype 1, anyone could leave a tip on any machine. That works with a handful of tips. It stops working as the gym fills up, because every new member adds noise for everyone else. Testers already felt it with a few dozen.</p>
+      <div class="row" id="modeBtns"><button data-m="3" aria-pressed="true">Prototype 1: every tip</button><button data-m="4" aria-pressed="false">Final: your goal and stage</button></div>
+      <label for="members" style="display:block;margin-top:12px;font-weight:600;font-size:15px">Tips left on the deadlift platform: <span id="memOut"></span></label>
+      <input id="members" type="range" min="20" max="300" step="10" value="120">
+      <div class="readout"><div><b id="onScreen"></b>tips in your view</div><div><b id="useful"></b>written for someone like you</div></div>
+      <p class="small mute">Illustrative model, not test data. It assumes tips split evenly across 2 goals and 5 stages, so about 1 in 10 is written for you.</p>
+    </div>
+    <div class="fig" id="noiseFig"><svg id="noiseSvg" role="img" aria-label="Dots for each tip around a machine, seen through the glasses"></svg></div>
+  </div>
+</div></section>
+
+<style>
+.fin{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+#trailFig{min-height:400px;position:sticky;top:70px;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
+.glass{background:var(--glass);color:#f5f7fb;border-radius:22px;padding:16px 18px;border:6px solid #06070a}
+.glass .lbl{font-size:13px;color:#bcc5d6;font-weight:600}
+.gt{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:15px}
+.gt b{color:var(--crust)}.gt.flag{border-color:#ffb86b}.gt .warn{display:block;color:#ffb86b;font-size:13.5px;margin-top:4px}
+.gt.q b{color:var(--lav)}
+</style>
+<section class="band" id="final"><div class="wrap">
+  <div class="ch">Chapter 5 · The final design</div>
+  <h2>Goal trails: a group, a starting point, and the people one stage ahead</h2>
+  <p>You join a goal group and say where you're starting. The glasses show general tips plus tips from people at your stage, questions only your group can see, and a tag over anyone in the room on the same goal. Everything around the workout, like your trail, your log and your group's progress, moved to a companion app.</p>
+  <div class="row" style="margin-top:14px" id="goalBtns"><button data-g="deadlift" aria-pressed="true">Lift heavier</button><button data-g="half" aria-pressed="false">Run a half marathon</button></div>
+  <div class="row" style="margin-top:8px" id="visitBtns"><button data-v="1" aria-pressed="true">Visit 1 · week 1</button><button data-v="2" aria-pressed="false">Visit 2 · week 5</button></div>
+  <div class="fin">
+    <div class="fig" id="trailFig"><svg id="trail" role="img" aria-label="Goal trail with branches and group members"></svg></div>
+    <div class="glass" aria-live="polite" id="glass"></div>
+  </div>
+  <p class="small mute">People, tips, branches and questions are the seeded content from the final prototype. The tip with an orange border is planted on purpose: popular, wrong, and flagged, to see whether people trust a warning over a vote count.</p>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:18px}
+.steps{display:grid;gap:8px}
+.steps button{border-radius:16px;text-align:left;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:12px 16px}
+.steps button b{font-family:'Barlow Condensed',sans-serif;font-size:20px}
+.ipad{aspect-ratio:4/3;border-radius:28px;border:12px solid #06070a;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden;background:#f3f1ec;color:#17181a}
+.ipad.gl{background:linear-gradient(160deg,#2a3346,#0b0f17);color:#f5f7fb}
+.scr-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px}
+.pane{border-radius:14px;padding:9px 12px;font-size:14.5px;background:#fff;border:1px solid #dcd8cf}
+.ipad.gl .pane{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;color:#1a1133;background:var(--lav);font-weight:600}
+.pend{border:2px dashed var(--line);border-radius:22px;padding:20px;margin-top:28px}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="proto2"><div class="wrap">
+  <div class="ch">Chapter 6 · Dec 4</div>
+  <h2>Prototype 2: two gym visits in fifteen minutes</h2>
+  <p>Prototype 1 compared tips against no tips. That can't show how a group changes over time, so we dropped the control and told a story instead: one iPad per goal group, switching between app and glasses, with a four-week jump in the middle. Machine posters with QR codes went on the walls, and two teammates wore person codes, Maya for lifting and Sam for running, visible only to their own group.</p>
+  <div class="flow">
+    <div class="steps" id="steps"></div>
+    <div><div class="ipad" id="ipad" aria-live="polite"></div><p class="small mute" id="ipadCap"></p></div>
+  </div>
+  <h3 style="margin-top:36px">What Prototype 2 testers told us</h3>
+  <div class="method"><div><b>4</b>testers, all "some experience"</div><div><b>2 + 2</b>half marathon and lift heavier</div><div><b>4 of 4</b>picked equipment trails as most helpful</div><div><b>0 of 4</b>said group progress changed their motivation</div></div>
+  <div class="two">
+    <div>
+      <div class="lk" id="lk2"></div>
+      <p class="small mute">1 = strongly disagree, 5 = strongly agree. The red line marks the mean.</p>
+      <h3 style="margin-top:22px">Which features helped most?</h3>
+      <div class="bars" id="feat"></div>
+      <p class="small mute">Holo-Fit Phase 4 Reflection form, Dec 4, n = 4. Select all that apply.</p>
+    </div>
+    <div>
+      <h3>In their words</h3>
+      <blockquote>"Much more smoother experience and it didn't feel overwhelming."</blockquote>
+      <blockquote>"I liked how the advice flow was a lot more fleshed out. The advice that appeared on the left helped me learn how to use the machine."</blockquote>
+      <blockquote>"A bit difficult to access the breadcrumbs."</blockquote>
+      <blockquote>What would keep them using it: "If my group was active or had people I already knew."</blockquote>
+      <div class="decide"><b>What this told us</b>Narrowing tips to your goal and stage fixed the overload that Prototype 1 testers complained about, and the two returning testers said so directly. But seeing the group's progress didn't motivate anyone. People wanted the group for its knowledge, like where to go next, more than for company. That echoes the survey in Chapter 2, where only 5 of 28 said encouragement or accountability from others keeps them going.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+</style>
+<section class="band" id="next"><div class="wrap">
+  <div class="ch">Chapter 7 · Where we'd take it</div>
+  <h2>Open questions we'd test next</h2>
+  <div class="nx">
+    <div class="card"><h3>Will anyone leave tips?</h3><p>Every breadcrumb system lives or dies on contributors. Our "answer someone" step and the post-goal expert space are bets that giving back feels natural once you've been helped. We haven't seen it happen outside a classroom yet.</p></div>
+    <div class="card"><h3>Would people wear the glasses?</h3><p>GymSoles++ never tested willingness to wear glasses in a real gym, and neither have we. The companion app is our hedge: everything except the in-the-moment layer works without them.</p></div>
+    <div class="card"><h3>Does a warning beat a vote count?</h3><p>The flagged "round your back" tip has 9 Useful votes. We want to know whether beginners follow the crowd or the flag, and who should be allowed to flag.</p></div>
+    <div class="card"><h3>From traces to people</h3><p>Group progress moved no one's motivation in Prototype 2, and one Prototype 1 tester said they'd use the tips and still work out alone. Same-goal tags and wave or ask are a light door to real interaction. One tester said an active group, or people they already knew, would keep them coming back, so we'd test with real friend groups in an actual gym next.</p></div>
+  </div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.mem .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:#fff;margin-bottom:10px}
+.mem ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+</style>
+<section class="band alt" id="team"><div class="wrap">
+  <h2>Team 9 · ACES</h2>
+  <p>Adam, Corrine, Emily, Sophia. Each of us took a research lane in Phase 2 and carried it through the rest of the quarter.</p>
+  <div class="team" id="teamGrid"></div>
+  <p class="small mute" style="margin-top:22px">COGS 123 Social Computing with Prof. Steven Dow, UC San Diego, Fall 2026. Prototype code in the ACES-Social-Computing-Project repo, built with Claude.</p>
+</div></section>
+
+<script>
+{
+const ROWS=[{"l":3,"c":3,"d":["Nothing has discouraged me"],"h":["Not wanting to interrupt someone's workout","Preferring to work out alone"],"m":["Watch YouTube or TikTok tutorials","Experiment and figure it out myself","watch others"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers","Real-time feedback on my form","Having someone demonstrate in person"]},{"l":2,"c":3,"d":["Crowding or waiting for equipment","Not knowing what exercises to do"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions"],"g":["Step-by-step visual demonstrations"]},{"l":1,"c":2,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Feeling watched or judged by others","Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions"],"g":["Step-by-step visual demonstrations","Having someone demonstrate in person"]},{"l":1,"c":3,"d":["Not knowing what exercises to do","Not having someone to go with","no time"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Feeling awkward approaching strangers","Preferring to work out alone"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions"],"g":["Step-by-step visual demonstrations","Written instructions or form tips","Following someone else's workout routine"]},{"l":2,"c":4,"d":["Worrying about improper form or injury","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help"],"m":["Ask gym staff","Ask another gym member","Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment"],"g":["Advice from experienced gym-goers","Real-time feedback on my form"]},{"l":3,"c":3,"d":["Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Preferring to work out alone"],"m":["Watch YouTube or TikTok tutorials"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers"]},{"l":1,"c":1,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Crowding or waiting for equipment","Not knowing what exercises to do","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling awkward approaching strangers"],"m":["Search online for instructions","Read instructions on the equipment","Avoid using unfamiliar equipment"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form","Having someone demonstrate in person"]},{"l":3,"c":3,"d":["Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Preferring to work out alone"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment","Experiment and figure it out myself"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form"]},{"l":1,"c":2,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Feeling watched or judged by others","Crowding or waiting for equipment","Not knowing what exercises to do","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers","Preferring to work out alone"],"m":["Ask gym staff","Ask another gym member","Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment","Experiment and figure it out myself"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers","Written instructions or form tips","Real-time feedback on my form","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":2,"c":3,"d":["Crowding or waiting for equipment","Not having someone to go with"],"h":["Not wanting to interrupt someone's workout"],"m":["Ask another gym member","Search online for instructions","Read instructions on the equipment"],"g":["Having someone demonstrate in person"]},{"l":3,"c":4,"d":["Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Avoid using unfamiliar equipment"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form","Having someone demonstrate in person"]},{"l":1,"c":2,"d":["Feeling watched or judged by others","Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment"],"g":["Step-by-step visual demonstrations","Written instructions or form tips"]},{"l":0,"c":4,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Feeling watched or judged by others","Not knowing what exercises to do","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Avoid using unfamiliar equipment"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers","Written instructions or form tips","Real-time feedback on my form","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":2,"c":2,"d":["Not knowing how to use equipment","Feeling watched or judged by others","Crowding or waiting for equipment"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment"],"g":["Step-by-step visual demonstrations","Having someone demonstrate in person"]},{"l":0,"c":2,"d":["Not knowing how to use equipment","Feeling watched or judged by others","Not knowing what exercises to do","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help"],"m":["Avoid using unfamiliar equipment"],"g":["Following someone else's workout routine"]},{"l":2,"c":2,"d":["Feeling watched or judged by others","Crowding or waiting for equipment"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Read instructions on the equipment","Experiment and figure it out myself"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers","Written instructions or form tips","Real-time feedback on my form","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":1,"c":2,"d":["Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help"],"m":["Watch YouTube or TikTok tutorials","Read instructions on the equipment"],"g":["Step-by-step visual demonstrations","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":1,"c":3,"d":["Feeling watched or judged by others","Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Read instructions on the equipment"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":1,"c":1,"d":["Feeling watched or judged by others","Crowding or waiting for equipment","Not knowing what exercises to do","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Feeling awkward approaching strangers"],"m":["Read instructions on the equipment","Experiment and figure it out myself","Avoid using unfamiliar equipment"],"g":["Written instructions or form tips","Following someone else's workout routine"]},{"l":0,"c":1,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Crowding or waiting for equipment","Not knowing what exercises to do","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment","Experiment and figure it out myself","Avoid using unfamiliar equipment"],"g":["Real-time feedback on my form","Having someone demonstrate in person"]},{"l":0,"c":2,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Feeling watched or judged by others","Not knowing what exercises to do"],"h":["Not wanting to interrupt someone's workout","Feeling awkward approaching strangers"],"m":["Ask gym staff","Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment"],"g":["Step-by-step visual demonstrations","Having someone demonstrate in person"]},{"l":0,"c":1,"d":["Not knowing how to use equipment","Feeling watched or judged by others","Not knowing what exercises to do","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Read instructions on the equipment","Experiment and figure it out myself"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form","Following someone else's workout routine","Having someone demonstrate in person"]},{"l":3,"c":2,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Not knowing what exercises to do","Not having someone to go with"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help","Feeling awkward approaching strangers","Preferring to work out alone"],"m":["Ask another gym member","Watch YouTube or TikTok tutorials","Search online for instructions"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers","Real-time feedback on my form"]},{"l":3,"c":2,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Feeling watched or judged by others","Crowding or waiting for equipment","Not having someone to go with","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Watch YouTube or TikTok tutorials","Experiment and figure it out myself"],"g":["Step-by-step visual demonstrations","Advice from experienced gym-goers"]},{"l":3,"c":4,"d":["Worrying about improper form or injury","Crowding or waiting for equipment","Not knowing what exercises to do","Feeling unmotivated or inconsistent"],"h":["Not wanting to interrupt someone's workout","Feeling awkward approaching strangers","Preferring to work out alone"],"m":["Ask another gym member","Watch YouTube or TikTok tutorials"],"g":["Step-by-step visual demonstrations","Real-time feedback on my form"]},{"l":3,"c":4,"d":["Crowding or waiting for equipment","Feeling unmotivated or inconsistent"],"h":["Feeling awkward approaching strangers"],"m":["Search online for instructions","Read instructions on the equipment","Experiment and figure it out myself"],"g":["Having someone demonstrate in person"]},{"l":1,"c":2,"d":["Crowding or waiting for equipment"],"h":["Not wanting to interrupt someone's workout","Not knowing whether someone is willing to help","Feeling awkward approaching strangers","Preferring to work out alone"],"m":["Watch YouTube or TikTok tutorials","Search online for instructions","Read instructions on the equipment","Experiment and figure it out myself","Avoid using unfamiliar equipment"],"g":["Advice from experienced gym-goers","Real-time feedback on my form","Having someone demonstrate in person"]},{"l":3,"c":1,"d":["Not knowing how to use equipment","Worrying about improper form or injury","Crowding or waiting for equipment","Not knowing what exercises to do"],"h":["Not wanting to interrupt someone's workout","Feeling embarrassed about my experience level","Not knowing whether someone is willing to help","Feeling awkward approaching strangers"],"m":["Read instructions on the equipment"],"g":["Advice from experienced gym-goers","Following someone else's workout routine","Having someone demonstrate in person"]}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const press=(box,btn)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+const on=(sel,fn)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(b){press($(sel),b);fn(b)}});
+
+/* ---- quarter scrubber ---- */
+const Q=[
+ {d:'Oct 2',t:'Idea dump',c:'No concept yet. Twenty ideas in a shared doc.',a:'Studio brainstorm, running ideas doc',l:'The ideas we liked most all had a place and a reason to talk to strangers.'},
+ {d:'Oct 23',t:'Pitch: Plate Raiders',c:'Pokémon GO in the gym. Machines are bosses, tag-team sets, creatures, XP.',a:'Pitch deck, competitive analysis, first Claude-built digital twin',l:'TA pushed us toward a novel social experience. We added proximity chat, kudos, trading, tips on machines.'},
+ {d:'Nov 6',t:'Research',c:'Ghost workouts, digital breadcrumbs, co-op bosses.',a:'Survey (n = 28), four papers, prototype plan',l:'26 of 28 avoid interrupting. Only 2 are motivated by competition. The game was solving the wrong problem.'},
+ {d:'Nov 13',t:'Prototype 1',c:'Breadcrumbs on QR codes: tips, holograms, questions on each machine.',a:'Two-station test, phone search vs HOLO-FIT, reflection survey',l:'Holograms helped. Tips piled up, questions vanished, and solo gym-goers stayed solo.'},
+ {d:'Dec 3',t:'Pivot: goal trails',c:'Goal groups, starting points, tips from your stage. Glasses plus a companion app.',a:'Synthesis, rebuilt prototype, new test story',l:'Filtering by goal and stage fixed clutter and gave people a reason to connect.'},
+ {d:'Dec 4',t:'Prototype 2',c:'Two visits four weeks apart, then answer someone in your group.',a:'Story-based test, one iPad per goal group, session logs',l:'All four found the advice helpful and the experience far less overwhelming. Equipment trails were the one feature everyone picked. Group progress moved no one\'s motivation.'},
+ {d:'Dec 11',t:'Portfolio',c:'HOLO-FIT, as this page describes it.',a:'This page, final video',l:'The social part works best as a side effect of a goal, not the goal itself.'}];
+let qi=0;const qs=$('#qSvg');
+function drawQ(){const W=qs.clientWidth,H=qs.clientHeight;if(!W)return;const n=Q.length,x0=24,x1=W-24;
+ const pt=t=>[x0+(x1-x0)*t,H*.5+Math.sin(t*Math.PI*2.4+.4)*H*.24];
+ let d='';for(let i=0;i<=80;i++){const[x,y]=pt(i/80);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ let s=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round"/>`;
+ let dd='';for(let i=0;i<=80*qi/(n-1);i++){const[x,y]=pt(i/80);dd+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ if(dd)s+=`<path d="${dd}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+ Q.forEach((q,i)=>{const[x,y]=pt(i/(n-1));const c=i===qi;s+=`<circle cx="${x}" cy="${y}" r="${c?11:6}" fill="${i<=qi?'var(--red)':'var(--ghost)'}" stroke="var(--card)" stroke-width="3"/>`;
+  if(W>=440||c)s+=`<text x="${x}" y="${y+(i%2?-22:32)}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="14" font-weight="${c?700:500}" fill="${c?'var(--ink)':'var(--mute)'}" stroke="var(--card)" stroke-width="4" paint-order="stroke">${q.d}</text>`});
+ qs.innerHTML=s;const q=Q[qi];
+ $('#snap').innerHTML=`<div class="date">${q.d}</div><h3>${q.t}</h3><dl><dt>The concept</dt><dd>${esc(q.c)}</dd><dt>What we did</dt><dd>${esc(q.a)}</dd><dt>What we learned</dt><dd>${esc(q.l)}</dd></dl>`}
+const roQ=new ResizeObserver(drawQ);roQ.observe(qs);
+$('#qr').addEventListener('input',e=>{qi=+e.target.value;drawQ()});
+
+/* ---- ideas ---- */
+const IDEAS=[['Plate Raiders','Pokémon GO inside the gym: tag-team sets, machine defenders, raid days.','chosen'],['Glass House','Anonymous network where bad behavior slowly reveals who you are.'],['Slow Reveal','Anonymous chat where every reply reveals one true fact about you.'],["Who's Watching",'See your audience as categories, never names.'],['Trailhead',"Follow someone's whole making process, tips pinned at each step, branches to compare.",'back'],['Downstream','A shared group AI that catches you up on what changed for you.'],['Thumbnail','Voices compete in their own weight class: people with people, clubs with clubs.'],['Krinkle','Every class is a snack: a facts label plus what past students left behind.'],['Side Quest','Random, wholesome real-world challenges that spark new connections.'],['Wise Words','Younger people ask life questions, older adults answer with voice notes.'],['My Neighbor','Audio, songs and photos attached to places for future visitors.'],['Little Market','Students run temporary pop-up shops together.'],['Coffee Chat','Personalized one-on-ones with coworkers instead of formal coffee chats.'],['Kindred','Share small acts of kindness to inspire others.'],['SideQuest','Strangers complete spontaneous campus mini-quests together.'],['SkillSwap','Teach each other something you are good at, in person.'],['Table For More','Solo diners join open tables with conversation prompts.'],['Study Raiders','Team up to beat exams and assignments as bosses.'],['ChoreQuest','Roommates turn chores into shared quests.'],['Photo Hunters','Capture landmarks as bosses and upvote each other.']];
+$('#ideaGrid').innerHTML=IDEAS.map(([n,t,k])=>`<div class="card idea ${k||''}"><b>${esc(n)}</b>${esc(t)}${k?`<div class="t">${k==='chosen'?'Pitched':'Came back in Phase 4'}</div>`:''}</div>`).join('');
+
+/* ---- survey ---- */
+const LV=['Everyone','Beginner','Some experience','Intermediate','Experienced'];
+const QQ={h:'What makes talking to gym-goers hard?',d:'What has discouraged you?',m:'How do you learn new equipment?',g:'What guidance would help most?',o:'What motivates you?'};
+const ROWS2=ROWS;let lv=0,qk='h';const skip=/^(no time|watch others|improving my mental health)$/i;
+$('#lvlBtns').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${l}</button>`).join('');
+$('#qBtns').innerHTML=Object.entries(QQ).map(([k,v])=>`<button data-q="${k}" aria-pressed="${k==='h'}">${v}</button>`).join('');
+function drawSurvey(){const sub=lv?ROWS2.filter(r=>r.l===lv-1):ROWS2,n=sub.length,c={};
+ for(const r of ROWS2)for(const a of r[qk])if(!skip.test(a))c[a]=0;
+ for(const r of sub)for(const a of r[qk])if(!skip.test(a))c[a]++;
+ $('#bars').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar" title="${esc(k)}: ${v} of ${n}"><span class="lab">${esc(k)}</span><div class="track"><div class="fill" style="width:${n?v/n*100:0}%"></div></div><span class="val">${v} / ${n}</span></div>`).join('');
+ $('#barNote').textContent=lv?`Showing the ${n} respondents who called themselves "${LV[lv]}".`:'';
+ const h=[0,0,0,0,0];sub.forEach(r=>h[r.c-1]++);const mx=Math.max(...h,1);
+ $('#hist').innerHTML=h.map((v,i)=>`<div style="height:${v/mx*100}%;background:${i<2?'var(--red)':'var(--ink)'}"><span>${v}</span></div>`).join('');
+ $('#bigN').textContent=sub.filter(r=>r.h.includes("Not wanting to interrupt someone's workout")).length;$('#bigD').textContent=n}
+on('#lvlBtns',b=>{lv=+b.dataset.i;drawSurvey()});on('#qBtns',b=>{qk=b.dataset.q;drawSurvey()});drawSurvey();
+
+/* ---- likert ---- */
+const LK=[['Before HOLO-FIT, I felt comfortable figuring out unfamiliar equipment',[3,4,4,5]],['The tips and guidance helped me understand what to do',[3,3,4,3]],['I felt comfortable asking or answering others through HOLO-FIT',[3,3,4,4]],['Being in a group with my goal made the gym feel more supportive',[2,4,4,5]]];
+const px=v=>((v-1)/4*100).toFixed(1);
+$('#lk').innerHTML=LK.map(([t,v])=>{const m=v.reduce((a,b)=>a+b)/v.length,seen={};return`<div class="lkrow"><div class="q">${esc(t)} <span class="mute">· mean ${m.toFixed(1)}</span></div><div class="scale">${[1,2,3,4,5].map(i=>`<i style="left:${px(i)}%"></i>`).join('')}<span class="mean" style="left:${px(m)}%"></span>${v.map(x=>{seen[x]=(seen[x]||0)+1;return`<span class="dot" style="left:${px(x)}%;bottom:${(seen[x]-1)*12+2}px" title="${x}"></span>`}).join('')}</div><div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>`}).join('');
+
+const LK2=[['The advice I received was helpful for my goal and experience level',[4,3,5,4]],['I felt comfortable asking questions and sharing advice with people on the same goal',[4,3,5,4]]];
+$('#lk2').innerHTML=LK2.map(([t,v])=>{const m=v.reduce((a,b)=>a+b)/v.length,seen={};return`<div class="lkrow"><div class="q">${esc(t)} <span class="mute">· mean ${m.toFixed(1)}</span></div><div class="scale">${[1,2,3,4,5].map(i=>`<i style="left:${px(i)}%"></i>`).join('')}<span class="mean" style="left:${px(m)}%"></span>${v.map(x=>{seen[x]=(seen[x]||0)+1;return`<span class="dot" style="left:${px(x)}%;bottom:${(seen[x]-1)*12+2}px" title="${x}"></span>`}).join('')}</div><div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>`}).join('');
+const FEAT=[['Equipment trails (where others went next)',4],['Hologram demonstrations',3],['Goal-specific breadcrumbs',2],['Asking questions and getting answers',2],['Sharing advice with others',2],['Saving tips and logging progress in the app',2],['Group progress tracking',1],['Spotting same-goal gym-goers through AR',1]];
+$('#feat').innerHTML=FEAT.map(([k,v])=>`<div class="bar"><span class="lab">${esc(k)}</span><div class="track"><div class="fill" style="width:${v/4*100}%"></div></div><span class="val">${v} / 4</span></div>`).join('');
+/* ---- ledger ---- */
+const PH=['Pitch','Research','Proto 1','Final'];
+const LED=[['XP, levels, creatures',[1,1,-1,0],'Cut after research. Only 2 of 28 said friendly competition motivates them, while 22 named health or appearance and 18 named working out with friends. The game layer was motivation nobody asked for.'],
+['Co-op bosses, tag-team sets',[1,1,-1,0],'Cut. A boss that only takes damage when two lifters hit it together requires exactly what 26 of 28 avoid: approaching a stranger mid-workout.'],
+['Live map and proximity chat',[1,-1,0,0],'Added after our TA pushed for a more novel social experience (Gather), then cut once the survey showed live, synchronous contact is the barrier itself.'],
+['Ghost workouts, then holograms',[1,1,1,1],'Kept the whole way. 20 of 28 want step-by-step visual demos, and a Prototype 1 tester said holograms "would be very helpful in context." In the final, holograms come from people on your trail, with different bodies.'],
+['Tips left on machines',[1,1,1,1],'The core idea from the pitch on. What changed is whose tips you see: anyone in Prototype 1, only your goal and stage in the final.'],
+['Votes, freshness, flags',[0,2,1,1],'Added in research after CrowdFit showed peer advice needs structure. Tips fade unless people find them useful. The final adds flags on popular but wrong tips.'],
+['Questions',[0,2,1,1],'Changed. In Prototype 1 questions disappeared too fast to get answered. Now only your goal group sees them, and Keep it saves one.'],
+['Goal groups and stages',[0,0,0,2],'New in the final. Fixes tip clutter and gives people a reason to connect: you are on the same path, a few weeks apart.'],
+['Companion app and journal',[0,0,0,2],'New. Testers found the AR view overwhelming, so planning, logging, aftercare and group progress moved out of the glasses.'],
+['Equipment trails',[0,0,0,2],'New in the final: scanning a machine part shows where people on your trail went next. In Prototype 2 it was the only feature all four testers picked as most helpful.'],
+['Same-goal person tags',[0,0,0,2],'New. A light path from traces to real people (wave or ask), the gap Hirsch et al. left open, without forcing anyone who prefers to work out alone.']];
+$('#ledger').innerHTML=`<div class="lg head"><span>Feature</span>${PH.map((p,i)=>`<span data-s="${'PRPF'[i]}">${p}</span>`).join('')}</div>`+LED.map((f,i)=>`<div class="lg"><button data-i="${i}" aria-pressed="${i===0}">${esc(f[0])}</button>${f[1].map(s=>`<span class="cell ${s===1?'on':s===2?'new':s===-1?'cut':''}"></span>`).join('')}</div>`).join('');
+const showWhy=i=>{$('#why').innerHTML=`<h3>${esc(LED[i][0])}</h3><p>${esc(LED[i][2])}</p>`};showWhy(0);
+$('#ledger').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#ledger').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showWhy(+b.dataset.i)});
+/* the first cell of a never-present row shows as empty, so "new" in pitch column is used only when added */
+
+/* ---- noise ---- */
+let mode=3,mem=120;const nsv=$('#noiseSvg');const TIPS=[];const r2=(()=>{let s=11;return()=>(s=(s*48271)%2147483647)/2147483647})();
+for(let i=0;i<300;i++)TIPS.push({a:r2()*Math.PI*2,r:.28+r2()*.72,rel:r2()<.1});
+function drawNoise(){const W=nsv.clientWidth,H=nsv.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=Math.min(W,H)*.44;
+ const set=TIPS.slice(0,mem),vis=mode===3?set:set.filter(t=>t.rel),rel=set.filter(t=>t.rel).length;
+ let s=`<rect x="${cx-48}" y="${cy-6}" width="96" height="12" rx="6" fill="#bcc5d6"/><rect x="${cx-70}" y="${cy-26}" width="16" height="52" rx="5" fill="#bcc5d6"/><rect x="${cx+54}" y="${cy-26}" width="16" height="52" rx="5" fill="#bcc5d6"/>`;
+ for(const t of vis){const x=cx+Math.cos(t.a)*R*t.r,y=cy+Math.sin(t.a)*R*t.r*.85;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t.rel?7:5}" fill="${t.rel?'#f2c178':'rgba(255,255,255,.28)'}" stroke="#0b0f17" stroke-width="2"/>`}
+ nsv.innerHTML=s+`<text x="${cx}" y="${cy+48}" text-anchor="middle" font-size="14" fill="#bcc5d6">deadlift platform</text>`;
+ $('#memOut').textContent=mem;$('#onScreen').textContent=vis.length;$('#useful').textContent=rel}
+const roN=new ResizeObserver(drawNoise);roN.observe(nsv);
+on('#modeBtns',b=>{mode=+b.dataset.m;drawNoise()});$('#members').addEventListener('input',e=>{mem=+e.target.value;drawNoise()});
+
+/* ---- final goal trail (prototype content) ---- */
+const G={deadlift:{col:'var(--red)',label:'Lift heavier',people:[['Aisha','Never lifted','Week 6 · 95 lb for 5','Blocks first',.55],['Maya','Some yoga','Week 7 · past the plateau','Kettlebell first',.7],['Tomás','Played basketball','Week 2 · learning the hinge','Blocks first',.15],['Leo','Lifted in high school','Week 9 · 185 lb','Straight to the bar',.9]],
+ branches:[['Blocks first',14],['Kettlebell first',9],['Straight to the bar',5]],
+ before:{1:'Today is about learning the hinge, not the weight.',2:'Week 5 is where most people in your group stall. That is normal.'},
+ gen:[['Coach Priya','Bar over the middle of your foot, shins close to it. Push the floor away instead of yanking the bar.'],['Rick','Round your back a little. It lets you lift more.','Popular with some lifters, but trainers say keep your back flat, especially while you are learning.']],
+ tips:{1:[['Aisha, week 6','Learn the hinge with a kettlebell or just the bar first. The bar on the floor is low for most people, so lift it off blocks.'],['Tomás, week 2','Film your first set from the side. I was sure my back was flat. It was not.'],['Maya, week 7','Your first time, nobody is watching you as much as you think. Five clean reps with the empty bar is a real workout.']],
+  2:[['Aisha, week 6','Week 5 plateau? Mine was grip, not my back. Chalk and holding the bar longer at the top fixed it.'],['Leo, week 9','Stuck at the same weight for three weeks. I dropped 20 lb, lowered it slowly, and passed my old number a week later.']]},
+ q:['Casey','How do I know when it is time to add weight?','Coach Priya','When the last rep of every set looks like the first one, add 5 to 10 lb.']},
+ half:{col:'var(--blue)',label:'Run a half marathon',people:[['Sam','Could run a mile','Week 6 · 6 miles easy','Run-walk',.5],['Rosa','Could not run a block','Week 10 · ran a 10K','Walk first',.75],['Nina','Ran in college','Week 3 · 4 miles','Mileage build',.25],['Alex','Ran in high school','Finished · 1:58','Mileage build',1]],
+ branches:[['Run-walk',16],['Walk first',8],['Mileage build',7]],
+ before:{1:'Today is about showing up and finishing 20 minutes, walking included.',2:'Week 5 is when shins and boredom hit. Most of your group took an extra rest day.'},
+ gen:[['Rosa','Easy pace means you can still talk. Most of your miles should feel almost too slow.'],['Rick','No pain, no gain. Run through the shin pain.','Popular, but runners and trainers say sharp shin pain means rest a few days.']],
+ tips:{1:[['Nina, week 3','Run 2 minutes, walk 1, for 20 minutes. Nobody here will judge the walking.'],['Alex, finished','Stand with your feet on the sides, start the belt slow, then step on.'],['Rosa','Your first week goal is just showing up three times. Not speed, not distance.']],
+  2:[['Sam, week 6','Week 5 shins hurting? I took 4 days off and came back slower. It went away.'],['Maya','When the long run feels impossible, I break it into ten minute blocks and only think about the one I am in.']]},
+ q:['Dana','How slow is too slow for an easy run?','Rosa','There is no too slow. If you can talk in full sentences, it is right.']}};
+let gk='deadlift',vis=1;const tr=$('#trail');
+function drawTrail(){const W=tr.clientWidth,H=tr.clientHeight;if(!W)return;const g=G[gk],pad=W<520?20:36,x0=pad,xs=W*.34,x1=W-pad,yb=H*.55;
+ const br=g.branches.map((b,i)=>({n:b[0],c:b[1],y:H*(.2+i*.3)}));
+ const pos=(bi,p)=>{if(p<=.2){const t=p/.2;return[x0+(xs-x0)*t,yb]}const t=(p-.2)/.8,b=br[bi];const x=xs+(x1-xs)*t;const e=Math.min(1,t*1.6),k=e*e*(3-2*e);return[x,yb+(b.y-yb)*k]};
+ let s='';br.forEach((b,i)=>{let d='';for(let j=0;j<=40;j++){const[x,y]=pos(i,.2+.8*j/40);d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}s+=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="${8+b.c}" stroke-linecap="round"/>`;
+  s+=`<text x="${x1}" y="${b.y-16}" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(b.n)} · ${b.c} people</text>`});
+ s+=`<path d="M${x0} ${yb}L${xs} ${yb}" stroke="var(--line)" stroke-width="22" stroke-linecap="round"/>`;
+ g.people.forEach(p=>{const bi=g.branches.findIndex(b=>b[0]===p[3]);const[x,y]=pos(bi,p[4]);s+=`<circle cx="${x}" cy="${y}" r="9" fill="${g.col}" stroke="var(--card)" stroke-width="3"><title>${esc(p[0])}: started "${esc(p[1])}", now ${esc(p[2])}</title></circle><text x="${x}" y="${y+26}" text-anchor="middle" font-size="13.5" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(p[0])}</text>`});
+ const yp=vis===1?.03:.38,[yx,yy]=pos(0,yp);
+ s+=`<circle cx="${yx}" cy="${yy}" r="12" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/><text x="${yx}" y="${yy-20}" text-anchor="${vis===1?'start':'middle'}" font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">You</text>`;
+ s+=`<text x="${x0}" y="${H-14}" font-size="13" fill="var(--mute)">Start</text><text x="${x1}" y="${H-14}" text-anchor="end" font-size="13" fill="var(--mute)">Goal →</text>`;
+ tr.innerHTML=s;
+ const tip=t=>`<div class="gt${t[2]?' flag':''}"><b>${esc(t[0])}</b> ${esc(t[1])}${t[2]?`<span class="warn">Flagged: ${esc(t[2])}</span>`:''}</div>`;
+ $('#glass').innerHTML=`<div class="lbl">Before you go in</div><div style="margin:2px 0 10px">${esc(g.before[vis])}</div><div class="lbl">Tips at this station</div>${g.gen.map(tip).join('')}<div class="lbl" style="margin-top:12px">From people at your stage · ${vis===1?'week 1':'week 5'}</div>${g.tips[vis].map(tip).join('')}<div class="lbl" style="margin-top:12px">Ask your goal group</div><div class="gt q"><b>${esc(g.q[0])}:</b> ${esc(g.q[1])}<br><span style="color:#bcc5d6">${esc(g.q[2])}: ${esc(g.q[3])}</span></div>`}
+const roT=new ResizeObserver(drawTrail);roT.observe(tr);
+on('#goalBtns',b=>{gk=b.dataset.g;drawTrail()});on('#visitBtns',b=>{vis=+b.dataset.v;drawTrail()});
+
+/* ---- prototype 2 flow ---- */
+const ST=[['App','Join a goal group',"Pick a goal, place your starting point, look at your group's trail before going in.",`<div class="scr-h">Before visit 1</div><div class="pane"><span class="tag">Lift heavier</span> · starting: never lifted</div><div class="pane">Your trail: hip thrust bench, seated cable row, deadlift platform</div><div class="pane">Blocks first · 14 people · Aisha and Tomás near you</div>`,0],
+['Glasses','Visit 1, week 1','Read tips from your stage, tap Helped me, scan machine parts, watch a hologram, save one tip.',`<div class="scr-h">Deadlift platform · the bar</div><div class="pane">Aisha, week 6: "I did my first week with the empty bar. Nobody noticed, nobody cared." · Helped me</div><div class="pane">Watch a hologram here · slow it down</div><div class="pane"><span class="tag">Same goal as you</span> Maya · week 7 · Wave · Ask</div>`,1],
+['App','After the workout','Log weight or distance, mood and a note. See aftercare from the group and saved tips.',`<div class="scr-h">How did it go?</div><div class="pane">Weight lifted: 65 lb, 3 sets of 5 · Mood: Okay</div><div class="pane">Coach Priya: Sore hamstrings on day 2 are normal. A sore lower back is a sign to film your next set.</div><div class="pane"><b>Save and fast-forward 4 weeks</b></div>`,0],
+['Glasses','Visit 2, week 5','Tips switch to week 5, where most people stall. Post a question only your group sees.',`<div class="scr-h">Week 5 · the hard part</div><div class="pane">Leo, week 9: "Stuck at the same weight for three weeks. I dropped 20 lb…"</div><div class="pane">Ask your goal group · ☐ Keep it</div>`,1],
+['App','Answer someone','Pick a question from someone in your group and answer it with what you learned.',`<div class="scr-h">Answer someone</div><div class="pane">Guest 2: Is it normal that my lower back is sore the day after lifting?</div><div class="pane">Your answer…</div><div class="pane">You are Guest 5 · Try the other group</div>`,0]];
+let sp=0;$('#steps').innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><b>${i+1}</b><span><b>${s[1]}</b> <span class="small">(${s[0]})</span><br><span class="small">${esc(s[2])}</span></span></button>`).join('');
+const drawStep=()=>{const s=ST[sp],ip=$('#ipad');ip.className='ipad'+(s[4]?' gl':'');ip.innerHTML=s[3];$('#ipadCap').textContent=`Sketch of the ${s[0].toLowerCase()} screen at step ${sp+1}, using the prototype's own copy.`};
+on('#steps',b=>{sp=+b.dataset.i;drawStep()});drawStep();
+
+/* ---- team ---- */
+const TEAM=[['Adam Potter','AP','var(--red)','Gym tech & AR',['Researched GymSoles++ and AR glasses in the gym','Co-built the Phase 2 digital twin prototype','Kept a parallel version of the final prototype']],
+['Corrine Wu','CW','var(--blue)','AR & integrations',['Researched location-based AR breadcrumbs','Ran the survey data analysis','Built the final goal-trail prototype and test story']],
+['Emily Vega','EV','#7a5cd6','Gym psychology',['Researched solo vs group exercise preference','Wrote the reflection surveys','Co-built the Phase 2 prototype and the Prototype 2 deck']],
+['Sophia Ho','SH','#c98a1c','Crowdsourcing & social setting',['Researched CrowdFit and crowdsourced learning','Social setting research and quantitative findings','Wrote the Prototype 1 testing instructions']]];
+$('#teamGrid').innerHTML=TEAM.map(t=>`<div class="card mem"><div class="av" style="background:${t[2]}">${t[1]}</div><h3>${esc(t[0])}</h3><div class="mute small">${esc(t[3])}</div><ul>${t[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</div></div>
+<script>{const L=[...document.querySelectorAll('#cwmap a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});L.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}</script>
+</body>
+</html>

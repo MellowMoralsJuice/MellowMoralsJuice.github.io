@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Val's Vegan Kitchen Cart · Corrine Wu</title>
+<meta name="description" content="A mobile ordering prototype rebuilt around a cart people can check before they pay, as an explorable case study.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="side">
+      <a class="cs-back" href="../../index.html#work">← <b>Corrine Wu</b></a>
+      
+      <div class="card">
+        <p class="brand"><span class="grad">Val's Vegan Kitchen</span></p>
+        <p style="color:var(--muted)">Mobile ordering, cart redesign</p>
+        <div class="lbl">My role</div>
+        <p>Designed both cart redesigns. Ran the competitive analysis, one early user interview, and in-restaurant interviews that pointed us to checkout.</p>
+        <div class="lbl">Team</div>
+        <p>3 designers, COGS 187A</p>
+        <div class="lbl">Timeline</div>
+        <p>Spring 2026</p>
+        <div class="lbl">Methods</div>
+        <p>Scenario-based usability tests, interviews, competitive analysis</p>
+        <div class="lbl">Tools</div>
+        <p>Figma</p>
+      </div>
+      <nav class="card" aria-label="Sections" style="padding:10px">
+        <ol class="map" id="map">
+          <li><a href="#problem"><span>01</span>The problem</a></li>
+          <li><a href="#research"><span>02</span>What testing showed</a></li>
+          <li><a href="#cart"><span>03</span>Three carts</a></li>
+          <li><a href="#price"><span>04</span>The price</a></li>
+          <li><a href="#now"><span>05</span>What came next</a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <section id="problem">
+      <p class="eyebrow">01 · The problem</p>
+      <h1>The cart got in the way instead of helping</h1>
+      <p class="lede">In our mobile ordering prototype, the cart button covered the menu, and tapping it skipped straight to checkout. People paid without ever seeing what they'd ordered.</p>
+      <div class="herofig"><img src="img/menu.png" alt="The original menu screen, with the floating cart covering a menu card"><p class="hint">The original menu. The pink cart sits on top of the Dirty Burger card.</p></div>
+      <p class="body">For COGS 187A, our team designed a mobile ordering prototype for Val's Vegan Kitchen and tested whether people could order quickly, even under time pressure like right before the kitchen closes.</p>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow">02 · What testing showed</p>
+      <h2>Four people, four real tasks, one clear problem</h2>
+      <p class="body">We ran moderated usability tests with four participants. Each started with a short interview about how they choose where to eat, then moved into task scenarios:</p>
+      <div class="chips">
+        <span class="chip">Schedule a pickup on the way home</span>
+        <span class="chip">Customize a burger</span>
+        <span class="chip">Order fast before closing</span>
+        <span class="chip">Add a menu item as staff</span>
+      </div>
+      <div class="grid2">
+        <div class="card find"><span class="tag" style="color:var(--bad)">Biggest issue</span><h3>The cart</h3><p>The bubble overlapped menu cards and buttons, and checkout never listed the items.</p></div>
+        <div class="card find"><span class="tag" style="color:var(--bad)">Second issue</span><h3>The price</h3><p>Customizations never reached the total, so people couldn't trust what they'd pay.</p></div>
+        <div class="card find"><span class="tag" style="color:var(--mid)">Also heard</span><h3>Allergens and space</h3><p>People with dietary restrictions wanted allergen markers, and the login banner took up too much of the menu.</p></div>
+        <div class="card find"><span class="tag" style="color:var(--good)">What worked</span><h3>Big photos</h3><p>Large food photos and ingredient descriptions made the menu easy to read at a glance.</p></div>
+      </div>
+    </section>
+
+    <section id="cart">
+      <p class="eyebrow">03 · Three carts</p>
+      <h2>Same tap, three different answers</h2>
+      <p class="body">Pick a version, then tap the cart on the phone to see what each one does.</p>
+      <div class="stage">
+        <div class="phonecol">
+          <div class="phone"><div class="screen" id="screen"></div></div>
+          <span class="hint" id="hint">Tap the cart on the phone</span>
+          <span class="hint" style="font-size:11px">Screens from our Figma prototype</span>
+        </div>
+        <div class="notes">
+          <div class="scrub">
+            <div class="stops" role="group" aria-label="Cart versions" id="stops"></div>
+            <input type="range" id="range" min="0" max="2" step="1" value="0" aria-label="Cart version">
+          </div>
+          <div class="card note" id="note" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <p class="eyebrow">04 · The price</p>
+      <h2>A $21 order that said $16</h2>
+      <p class="body">One participant built this exact burger in testing. Add the same changes and compare the two totals.</p>
+      <div class="price">
+        <div class="opts" id="opts">
+          <label class="opt"><input type="checkbox" data-add="2" id="o-bun"> Gluten-free bun <span class="amt">+$2</span></label>
+          <label class="opt"><input type="checkbox" data-add="0" id="o-bacon"> No bacon <span class="amt">+$0</span></label>
+          <label class="opt"><input type="checkbox" data-add="3" id="o-fries"> Extra curly fries <span class="amt">+$3</span></label>
+        </div>
+        <div class="totals">
+          <div class="tbox bad"><div class="lbl">As tested</div><div class="n" id="t-old">$16</div><p>The total never changed.</p></div>
+          <div class="tbox good"><div class="lbl">Redesign</div><div class="n" id="t-new">$16</div><p>Every change shows up in the cost breakdown.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="now">
+      <p class="eyebrow">05 · What came next</p>
+      <h2>From a hidden cart to a verifiable order</h2>
+      <p class="body">Alongside the cart, we made the payment screen buttons functional and reduced clutter across the menu. We also designed an entire flow for the staff view, and I personally designed the editable view and the screen edit select view.</p>
+      <div class="next">
+        <div class="card"><h3>Combine the two carts</h3><p>The pop-up kept people on the menu and the full page let them verify their order. A next step would be combining the two cart designs.</p></div>
+        <div class="card"><h3>Totals that update live</h3><p>We proposed a checkout redesign where totals update live as custom options are selected and tapping "Custom" tip opens an input, but didn't build it since numerical input is convoluted to prototype in Figma.</p></div>
+      </div>
+      <figure class="wide"><img src="https://framerusercontent.com/images/siD5KKq4B55OcfoydE0Pqs959Ps.png?scale-down-to=1600" alt="Staff view, full flow" loading="lazy"><figcaption>Staff view, full flow. I designed the editable view and the screen edit select view.</figcaption></figure>
+      <figure class="wide"><img src="https://framerusercontent.com/images/LrB3lJzUZvYMzgDytaLy2ewkkI.png?scale-down-to=1600" alt="Customer view, full flow" loading="lazy"><figcaption>Customer view, full flow.</figcaption></figure>
+    </section>
+    <footer>Corrine Wu · COGS 187A</footer>
+  </main>
+</div>
+
+<script>
+/* smooth sliders: drag freely, snap with a short glide on release, crossfade what changes */
+window.__still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.fadeIn = function(el){ if(!el || __still || !el.animate) return; el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'}); };
+window.paintRange = function(r){
+  const min=+r.min||0, max=+r.max||1, v=+r.value;
+  r.style.setProperty('--p', ((v-min)/(max-min)*100)+'%');
+  const t=r.__ticks; if(t) [...t.children].forEach((d,i)=>d.classList.toggle('on', i<=Math.round(v)-min));
+};
+window.glide = function(r, to){
+  cancelAnimationFrame(r.__raf);
+  const from=+r.value;
+  if(__still || Math.abs(to-from)<0.001){ r.value=to; paintRange(r); return; }
+  const t0=performance.now(), dur=Math.min(320, 160+Math.abs(to-from)*80);
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    r.value=from+(to-from)*e; paintRange(r);
+    if(k<1) r.__raf=requestAnimationFrame(step); else { r.value=to; paintRange(r); } };
+  r.__raf=requestAnimationFrame(step);
+};
+document.querySelectorAll('input[type=range][step="1"]').forEach(r=>{
+  const min=+r.min||0, max=+r.max;
+  r.step='any';
+  const t=document.createElement('div'); t.className='rticks'; t.setAttribute('aria-hidden','true');
+  for(let i=min;i<=max;i++){ const d=document.createElement('i'); d.style.left=((i-min)/(max-min)*100)+'%'; t.appendChild(d); }
+  r.after(t); r.__ticks=t;
+  r.addEventListener('pointerdown',()=>{ r.dataset.drag='1'; cancelAnimationFrame(r.__raf); });
+  r.addEventListener('input',()=>paintRange(r));
+  const settle=()=>{ if(!r.dataset.drag) return; delete r.dataset.drag; glide(r, Math.round(+r.value)); };
+  r.addEventListener('pointerup',settle); r.addEventListener('pointercancel',settle); r.addEventListener('change',settle);
+  r.addEventListener('keydown',e=>{
+    const v=Math.round(+r.value); let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') n=Math.min(max,v+1);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') n=Math.max(min,v-1);
+    else if(e.key==='Home') n=min; else if(e.key==='End') n=max;
+    if(n===null) return; e.preventDefault(); r.value=n; r.dispatchEvent(new Event('input')); glide(r,n);
+  });
+  paintRange(r);
+});
+</script>
+
+<script>
+(function(){
+/* Real screens from the Figma prototype. Pins and hotspots are placed in % of each image. */
+const STOPS = [
+  { key:'Original', name:'Floating cart',
+    title:'A cart that blocked the menu and hid the order',
+    body:'The floating cart sat on top of the menu cards and covered their buttons. It counted one item but showed a $0 total, and tapping it jumped straight to checkout, which listed costs but never the items.',
+    checks:[['no','Shows what you ordered'],['no','Lets you change it'],['part','Shows what you’ll pay (only at checkout)']],
+    open:'checkout',
+    pins:{ menu:[{n:1,x:72,y:86,t:'The cart covers the Dirty Burger card and its buttons.'},{n:2,x:43,y:81,t:'It counts 1 item but shows $0.'}],
+           open:[{n:1,x:50,y:57,t:'Checkout shows subtotal, tip, and total, but no list of items.'},{n:2,x:50,y:8,t:'Pick-up or delivery is only chosen here, at the very end.'}] } },
+  { key:'Redesign 1', name:'Pop-up cart',
+    title:'Items visible, but the math was still on you',
+    body:'Tapping the cart opened a small card over the menu with each item and its quantity. People could see and adjust their order without leaving the menu, but there were no prices or subtotal.',
+    checks:[['yes','Shows what you ordered'],['part','Lets you change it (quantity only)'],['no','Shows what you’ll pay']],
+    open:'popup',
+    pins:{ menu:[{n:1,x:72,y:86,t:'Same cart button, new behavior when tapped.'}],
+           open:[{n:1,x:9,y:76,t:'Each item and its customizations are listed.'},{n:2,x:93,y:76,t:'Quantity can change right here.'},{n:3,x:72,y:69,t:'No prices or subtotal anywhere in the card.'}] } },
+  { key:'Redesign 2', name:'Full cart page',
+    title:'Check, change, and verify before you pay',
+    body:'A full cart page lists every item with its price, lets people customize, change quantity, add more items, and apply a coupon, then shows subtotal, discount, and total before checkout. In our walkthrough with the same tasks, it held up better than both other versions.',
+    checks:[['yes','Shows what you ordered'],['yes','Lets you change it'],['yes','Shows what you’ll pay']],
+    trade:'Tradeoff: it’s a separate page, so people leave the menu to review their order.',
+    open:'cart',
+    pins:{ menu:[{n:1,x:72,y:86,t:'Same cart button, now opens a full page.'}],
+           open:[{n:1,x:50,y:8,t:'Pick-up or delivery is chosen up front.'},{n:2,x:62,y:22,t:'Each item shows its price, a customize button, and quantity.'},{n:3,x:76,y:51,t:'Add more items without losing the cart.'},{n:4,x:50,y:76,t:'Subtotal, discount, and total before checkout.'}] } }
+];
+const IMG = { menu:'img/menu.png', checkout:'img/checkout.png', cart:'img/cart.png', popup:'img/popup.png' };
+
+let stop = 0, open = false;
+const screen = document.getElementById('screen');
+
+function pinsHTML(list){ return list.map(p => `<span class="pin" style="left:${p.x}%;top:${p.y}%" aria-hidden="true">${p.n}</span>`).join(''); }
+
+function screenHTML(){
+  const s = STOPS[stop];
+  if (!open){
+    return `<div class="shot"><img src="${IMG.menu}" alt="Menu screen with the floating cart button">
+      <button class="hot pulse" data-tap aria-label="Tap the cart" style="left:41%;top:80.5%;width:53%;height:9%"></button>
+      ${pinsHTML(s.pins.menu)}</div>`;
+  }
+  if (s.open === 'popup'){
+    return `<div class="shot"><img src="${IMG.menu}" alt="">
+      <div class="dimmer" data-back></div>
+      <img class="pop" src="${IMG.popup}" alt="Pop-up cart card listing one item with a quantity stepper and a checkout button">
+      ${pinsHTML(s.pins.open)}</div>`;
+  }
+  const src = s.open === 'checkout' ? IMG.checkout : IMG.cart;
+  const alt = s.open === 'checkout' ? 'Checkout screen with costs but no item list' : 'Full cart page with items, quantities, coupon, and cost breakdown';
+  return `<div class="shot"><img src="${src}" alt="${alt}">
+    <button class="hot" data-back aria-label="Back to menu" style="left:0;top:0;width:24%;height:6%"></button>
+    ${pinsHTML(s.pins.open)}</div>`;
+}
+
+const markTxt = {yes:'✓', no:'✕', part:'~'};
+const markLbl = {yes:'yes', no:'no', part:'partly'};
+function noteHTML(){
+  const s = STOPS[stop], pins = s.pins[open ? 'open' : 'menu'];
+  return `<p class="eyebrow" style="margin-bottom:6px">${s.key} · ${s.name}</p>
+    <h3>${s.title}</h3><p>${s.body}</p>
+    <ul class="checks">${s.checks.map(([m,t]) => `<li><span class="mark m-${m}" aria-label="${markLbl[m]}">${markTxt[m]}</span><span>${t}</span></li>`).join('')}</ul>
+    ${s.trade ? `<p style="margin:12px 0 0;color:var(--ink)">${s.trade}</p>` : ''}
+    <div class="lbl">${open ? 'After tapping the cart' : 'On the menu'}</div>
+    <ul class="callouts">${pins.map(p => `<li><i>${p.n}</i><span>${p.t}</span></li>`).join('')}</ul>`;
+}
+
+const stopsEl = document.getElementById('stops');
+stopsEl.innerHTML = STOPS.map((s,i) => `<button class="stop" type="button" data-i="${i}"><b>${s.key}</b>${s.name}</button>`).join('');
+const range = document.getElementById('range');
+
+function render(){
+  screen.innerHTML = screenHTML();
+  screen.scrollTop = 0;
+  document.getElementById('note').innerHTML = noteHTML();
+  stopsEl.querySelectorAll('.stop').forEach((b,i) => { b.classList.toggle('on', i === stop); b.setAttribute('aria-pressed', i === stop); });
+  if(!range.dataset.drag) glide(range, stop);
+  fadeIn(screen.firstElementChild); fadeIn(document.getElementById('note'));
+  document.getElementById('hint').textContent = open
+    ? (STOPS[stop].open === 'popup' ? 'Tap outside the card to go back' : 'Tap “Menu” at the top to go back')
+    : 'Tap the cart on the phone';
+}
+function setStop(i){ stop = Math.max(0, Math.min(STOPS.length - 1, i)); open = false; render(); }
+stopsEl.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) setStop(+b.dataset.i); });
+range.addEventListener('input', () => { const i=Math.round(+range.value); if(i!==stop) setStop(i); });
+screen.addEventListener('click', e => {
+  if (e.target.closest('[data-tap]') && !open){ open = true; render(); }
+  else if (e.target.closest('[data-back]') && open){ open = false; render(); }
+});
+render();
+
+// price
+const BASE = 16;
+function price(){
+  let add = 0;
+  document.querySelectorAll('#opts input').forEach(i => { if (i.checked) add += +i.dataset.add; });
+  document.getElementById('t-new').textContent = '$' + (BASE + add);
+  document.getElementById('t-old').textContent = '$' + BASE;
+}
+document.getElementById('opts').addEventListener('change', price);
+price();
+
+// section map
+const links = [...document.querySelectorAll('#map a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

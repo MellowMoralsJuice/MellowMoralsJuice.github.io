@@ -1,0 +1,45 @@
+// Fit display text to its container by measuring the real rendered glyph width.
+function fitText(){
+  document.querySelectorAll('[data-fit]').forEach(el=>{
+    const box = el.parentElement.getBoundingClientRect().width;
+    el.style.fontSize = '100px';
+    const r = document.createRange(); r.selectNodeContents(el);
+    const w = r.getBoundingClientRect().width;
+    if (w > 0) el.style.fontSize = (100 * box / w * 0.995) + 'px';
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+window.addEventListener('load', fitText);
+window.addEventListener('resize', fitText);
+fitText();
+
+// Lightbox for images marked .zoom
+(function(){
+  const lb = document.createElement('div'); lb.className = 'lb';
+  const im = document.createElement('img'); lb.appendChild(im);
+  document.body.appendChild(lb);
+  lb.addEventListener('click', ()=>lb.classList.remove('open'));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+  document.querySelectorAll('img.zoom').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      im.src = img.dataset.full || img.currentSrc || img.src;
+      im.alt = img.alt; lb.classList.add('open');
+    });
+  });
+})();
+
+// Scrollspy for the case study table of contents
+(function(){
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!links.length) return;
+  const map = new Map(links.map(a=>[a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if (en.isIntersecting){
+        links.forEach(l=>l.classList.remove('on'));
+        const a = map.get(en.target.id); if (a) a.classList.add('on');
+      }
+    });
+  }, {rootMargin:'-30% 0px -60% 0px'});
+  map.forEach((_, id)=>{ const s = document.getElementById(id); if (s) io.observe(s); });
+})();

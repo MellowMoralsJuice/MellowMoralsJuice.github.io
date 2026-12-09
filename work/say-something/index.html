@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Something Redesign · Corrine Wu</title>
+<meta name="description" content="An unofficial redesign of a school anonymous reporting app, as an explorable case study.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="side">
+      <a class="cs-back" href="../../index.html#work">← <b>Corrine Wu</b></a>
+      
+      <div class="card">
+        <p class="brand"><span class="grad">Say Something</span></p>
+        <p class="sub">Anonymous reporting app, unofficial redesign</p>
+        <div class="lbl">My role</div>
+        <p>Solo. Interviews, walkthrough testing, problem framing, and design through a clickable prototype.</p>
+        <div class="lbl">Users</div>
+        <p>Students in the Say Something program, ages 11 to 17</p>
+        <div class="lbl">Timeline</div>
+        <p>Jan 2025 to Mar 2026</p>
+        <div class="lbl">Tools</div>
+        <p>Figma</p>
+        <div class="lbl">Note</div>
+        <p>Self-initiated. Not affiliated with Sandy Hook Promise.</p>
+      </div>
+      <nav class="card" aria-label="Sections" style="padding:10px">
+        <ol class="map" id="map">
+          <li><a href="#problem"><span>01</span>Safety vs. surveillance</a></li>
+          <li><a href="#research"><span>02</span>What I heard</a></li>
+          <li><a href="#between"><span>03</span>Two different apps</a></li>
+          <li><a href="#decisions"><span>04</span>Three redesigns</a></li>
+          <li><a href="#iterations"><span>05</span>How it changed</a></li>
+          <li><a href="#ahead"><span>06</span>Where I'd take it next</a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <section id="problem">
+      <p class="eyebrow">01 · The problem</p>
+      <h1>Anonymous reporting sits between safety and surveillance</h1>
+      <div class="card ledecard"><p class="lede">Say Something is meant to catch warning signs early: a friend being abused, falling into depression, a possible gun threat. A tool that helps students look out for each other can also become a way of watching them. This design space is delicate, and I wanted the design to acknowledge that.</p></div>
+
+      <div class="lbl">Who has a stake · tap one</div>
+      <div class="tabs" role="group" aria-label="Stakeholders" id="sh"></div>
+      <div class="card shcard" id="shCard" aria-live="polite"></div>
+
+      <div class="lbl">The tradeoffs</div>
+      <div class="trades">
+        <div class="card trade"><div class="ends2"><span>Safety</span><span class="vs">vs</span><span>Surveillance</span></div><p>Catching warning signs early means students reporting on each other.</p></div>
+        <div class="card trade"><div class="ends2"><span>Anonymity</span><span class="vs">vs</span><span>Accountability</span></div><p>Anonymity helps students speak up, and it can also be used to target someone.</p></div>
+      </div>
+
+      <div class="lbl">Where the design stands</div>
+      <div class="grid2">
+        <div class="card find"><h3>Keep the channel open</h3><p>A submitted form feels finished. New context on real situations comes up every day, so reporting works like a conversation that's easy to come back to.</p></div>
+        <div class="card find"><h3>Be transparent</h3><p>Showing what happens to a report, and being honest about the limits of anonymity, softens the costs of the tradeoffs.</p></div>
+        <div class="card find"><h3>Know the limits</h3><p>An app can't control how schools or law enforcement act on a report. It's a channel for communication, so make the most of that channel and let the design reflect what the tool is for.</p></div>
+      </div>
+
+      <h2 class="subhead">And students didn't trust the current app</h2>
+      <figure class="wide"><img src="img/orig-set.png" alt="The original app: passcode screen, home menu of green buttons, and a long Select One category list"><figcaption>The original app: a passcode, a menu of buttons, and a long list to pick from.</figcaption></figure>
+      <div class="stat"><span class="n">1.8</span><p>App Store rating. The app is what starts the reporting process, so it's where trust is won or lost first.</p></div>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow">02 · What I heard</p>
+      <h2>The app felt as careless as students felt treated</h2>
+      <p class="body">I interviewed people who had used the app before, often to help a friend, and had two people walk through the app and complete most of a reporting task. Three problems came out, and each became one redesign.</p>
+      <p class="quote">"It's a glorified Google Form."</p>
+      <p class="qsrc">Past user of the Say Something app</p>
+      <div class="grid2">
+        <div class="card find"><span class="tag" style="color:var(--accent)">Walkthrough</span><h3>Picking one category stalled people</h3><p>Real situations involve more than one problem, and the list itself was long and convoluted.</p></div>
+        <div class="card find"><span class="tag" style="color:var(--accent)">Interviews</span><h3>Follow-up wasn't transparent</h3><p>People who reported for a friend didn't know if it was seen, and some couldn't remember whether they had already submitted.</p></div>
+        <div class="card find"><span class="tag" style="color:var(--accent)">Interviews</span><h3>Cared about as much as the app</h3><p>An old-looking form and a long process told high schoolers nobody was really trying to understand them.</p></div>
+      </div>
+    </section>
+
+    <section id="between">
+      <p class="eyebrow">03 · Two different apps</p>
+      <h2>Students thought it was a 911 alternative. It was built for warning signs.</h2>
+      <p class="body">The biggest gap wasn't in the interface. Students asked why the app needed to exist if 911 does. But Say Something was built for the situations before an emergency. Move through the examples.</p>
+      <div class="scale">
+        <input type="range" id="sev" min="0" max="3" step="1" value="0" aria-label="Example situation">
+        <div class="ends"><span>Early warning sign</span><span>Emergency</span></div>
+      </div>
+      <div class="card">
+        <div class="lbl">Situation</div>
+        <h3 id="sitTitle" class="sit"></h3>
+      </div>
+      <div class="tension">
+        <div class="card door"><div class="lbl">What it was built for</div><h3 id="intTitle" class="h19"></h3><p id="intBody" style="color:var(--muted)"></p></div>
+        <div class="card door"><div class="lbl">What students thought</div><h3 id="perTitle" class="h19"></h3><p id="perBody" style="color:var(--muted)"></p></div>
+      </div>
+      <div class="banner911"><img src="img/orig-form.jpg" alt="Original report form with a banner reading If this is an emergency call 911"><p>The original form even opens with <b>"If this is an emergency call 911."</b> The first thing students read compares the app to 911, without saying what it's for instead. In the redesign, a call button sits in the message bar at all times, so help is one tap away without the warning framing every report.</p></div>
+      <p class="body">So the redesign names its purpose up front. The home screen asks <b style="color:var(--ink)">"Notice warning signs? Make your first report,"</b> instead of looking like an emergency form.</p>
+    </section>
+
+    <section id="decisions">
+      <p class="eyebrow">04 · Three redesigns</p>
+      <h2 id="decTitle"></h2>
+      <div class="tabs" role="group" aria-label="Redesigns" id="tabs"></div>
+      <div class="flows"><span class="flab">Original</span><div class="chain" id="flowOld"></div><span class="flab">Redesign</span><div class="chain" id="flowNew"></div></div>
+      <div class="pair">
+        <figure><div class="phone mini"><div class="screen" id="scrOld"></div></div><figcaption>Original</figcaption></figure>
+        <figure><div class="phone mini"><div class="screen" id="scrNew"></div></div>
+          <figcaption id="seqCap">Redesign</figcaption>
+          <div class="seqnav"><button class="btn-s" type="button" id="prev" aria-label="Previous screen">‹</button><span id="dots" class="dots"></span><button class="btn-s" type="button" id="next" aria-label="Next screen">›</button></div>
+        </figure>
+        <div class="why card note" id="why" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="iterations">
+      <p class="eyebrow">05 · How it changed</p>
+      <h2>Starting a report had to be the one obvious thing</h2>
+      <p class="body">The first digital version added tagging and report tracking, with starting a report at the bottom of the home page. Two of three people I showed it to said the main function should be the most visible thing, so I moved it to the center, tightened the messaging, and cut color variation.</p>
+      <div class="iters">
+        <div class="card"><div class="lbl">Low fidelity</div><img class="itimg" src="img/lofi.jpg" alt="Low-fidelity sketches of a messaging-style report flow and status tracking"><p class="cap">Turned the form into a messaging flow, with the text bar on a mostly blank first page.</p></div>
+        <div class="card"><div class="lbl">Mid fidelity</div><img class="itimg" src="img/earlier.jpg" alt="Earlier digital screens with tagging and past reports"><p class="cap">Added tags and report tracking. Feedback from 2 of 3: starting a report sat too low on the page.</p></div>
+        <div class="card"><div class="lbl">High fidelity</div><img src="img/home.png" alt="Final home screen with Start a New Report and Past Reports" class="itimg"><p class="cap">Starting a report moved to the center. Calmer look on the logo's green, rounded and monotone.</p></div>
+      </div>
+      <div class="card barcard">
+        <div class="lbl">The message bar · tap a button</div>
+        <h3 class="h19">Four tools that a texting app would hide, promoted on purpose</h3>
+        <div class="barwrap"><img src="img/bar.png" alt="The redesigned message bar with plus, microphone, call, and info buttons above a Start a New Report field">
+          <button class="bhot" type="button" data-b="0" style="left:9.4%;top:27%" aria-label="Plus button"></button>
+          <button class="bhot" type="button" data-b="1" style="left:20.8%;top:27%" aria-label="Microphone button"></button>
+          <button class="bhot" type="button" data-b="2" style="left:30.6%;top:27%" aria-label="Call button"></button>
+          <button class="bhot" type="button" data-b="3" style="left:43%;top:27%" aria-label="Info button"></button>
+        </div>
+        <div class="bnote" id="bnote" aria-live="polite"></div>
+      </div>
+      <figure class="wide"><img src="img/flow.png" alt="Prototype flow connecting home, report, tagging, submitted, past reports, edit report, and change location screens" style="max-width:640px"><figcaption>The full prototype flow, including drafts, editing a sent report, and changing school location.</figcaption></figure>
+    </section>
+
+    <section id="ahead">
+      <p class="eyebrow">06 · Where I'd take it next</p>
+      <h2>The lowest-friction report is one you don't have to go looking for</h2>
+      <p class="body">Even a better app still waits in someone's app library until they remember it. Two early directions bring reporting closer to where warning signs actually show up.</p>
+      <div class="dirs">
+        <div class="card">
+          <div class="lbl">Direction 1 · Home screen widgets</div>
+          <h3>"See it? Say it!" where students look every day</h3>
+          <p class="body" style="font-size:15px">A widget keeps the purpose visible and starts a report in one tap, without opening the app first.</p>
+          <div class="widgets"><img src="img/w-small.png" alt="Small square widget reading See it? Say it!"><img src="img/w-wide.png" alt="Wide widget reading See it? Say it!"><img src="img/w-large.png" alt="Large widget reading See something? Say something!"></div>
+        </div>
+        <div class="card">
+          <div class="lbl">Direction 2 · Report in context</div>
+          <h3>Circle what worries you, right where you saw it</h3>
+          <p class="body" style="font-size:15px">An overlay on social media where students can circle or highlight a possible warning sign and report it with that context attached. Tap a line in the sketch below.</p>
+          <div class="feed" id="feed" aria-label="Sketch of a social media post">
+            <div class="fhead"><span class="av"></span><span class="fl" style="width:40%"></span></div>
+            <button class="fline" type="button" style="width:92%" aria-label="Circle this line"></button>
+            <button class="fline" type="button" style="width:78%" aria-label="Circle this line"></button>
+            <button class="fline" type="button" style="width:64%" aria-label="Circle this line"></button>
+            <div class="fimg"></div>
+            <div class="sayit" id="sayit" hidden><span>Say something about this?</span><span class="go">→</span></div>
+          </div>
+          <p class="hint">Concept sketch, not designed yet</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lbl">Open questions</div>
+        <p class="body flush">This pushes harder on the same tension from the start: flagging other people's posts could be misused or feel like surveillance, so it would need the same transparency and safeguards. Platforms also limit what can overlay their apps, so this might start as a share-to-report action instead.</p>
+      </div>
+    </section>
+    <footer>Corrine Wu · Unofficial case study, not affiliated with Sandy Hook Promise</footer>
+  </main>
+</div>
+
+<script>
+/* smooth sliders: drag freely, snap with a short glide on release, crossfade what changes */
+window.__still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.fadeIn = function(el){ if(!el || __still || !el.animate) return; el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'}); };
+window.paintRange = function(r){
+  const min=+r.min||0, max=+r.max||1, v=+r.value;
+  r.style.setProperty('--p', ((v-min)/(max-min)*100)+'%');
+  const t=r.__ticks; if(t) [...t.children].forEach((d,i)=>d.classList.toggle('on', i<=Math.round(v)-min));
+};
+window.glide = function(r, to){
+  cancelAnimationFrame(r.__raf);
+  const from=+r.value;
+  if(__still || Math.abs(to-from)<0.001){ r.value=to; paintRange(r); return; }
+  const t0=performance.now(), dur=Math.min(320, 160+Math.abs(to-from)*80);
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    r.value=from+(to-from)*e; paintRange(r);
+    if(k<1) r.__raf=requestAnimationFrame(step); else { r.value=to; paintRange(r); } };
+  r.__raf=requestAnimationFrame(step);
+};
+document.querySelectorAll('input[type=range][step="1"]').forEach(r=>{
+  const min=+r.min||0, max=+r.max;
+  r.step='any';
+  const t=document.createElement('div'); t.className='rticks'; t.setAttribute('aria-hidden','true');
+  for(let i=min;i<=max;i++){ const d=document.createElement('i'); d.style.left=((i-min)/(max-min)*100)+'%'; t.appendChild(d); }
+  r.after(t); r.__ticks=t;
+  r.addEventListener('pointerdown',()=>{ r.dataset.drag='1'; cancelAnimationFrame(r.__raf); });
+  r.addEventListener('input',()=>paintRange(r));
+  const settle=()=>{ if(!r.dataset.drag) return; delete r.dataset.drag; glide(r, Math.round(+r.value)); };
+  r.addEventListener('pointerup',settle); r.addEventListener('pointercancel',settle); r.addEventListener('change',settle);
+  r.addEventListener('keydown',e=>{
+    const v=Math.round(+r.value); let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') n=Math.min(max,v+1);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') n=Math.max(min,v-1);
+    else if(e.key==='Home') n=min; else if(e.key==='End') n=max;
+    if(n===null) return; e.preventDefault(); r.value=n; r.dispatchEvent(new Event('input')); glide(r,n);
+  });
+  paintRange(r);
+});
+</script>
+
+<script>
+(function(){
+/* 01 · stakeholders */
+const SH = [
+  { k:'Students who report', type:'Direct', need:'To help a friend without exposing themselves, and to know their report was heard.', risk:'Being identified, or reporting into silence and never knowing what happened.', design:'Messaging lowers the barrier to start; follow-ups show the report is moving.' },
+  { k:'Schools and law enforcement', type:'Direct', need:'Enough context to act, and updates as a situation changes.', risk:'Vague, one-label reports, duplicates, and false reports.', design:'Tags and an open thread carry more context than one category; students add to a report instead of filing a new one.' },
+  { k:'Students who are reported', type:'Indirect', need:'Fairness and privacy.', risk:'Being watched, misjudged, or targeted through an anonymous report.', design:'The redesign can\'t settle this alone. Transparency about how reports are handled is the start, not the fix.' },
+  { k:'The school community', type:'Indirect', need:'A school where warning signs get caught early.', risk:'A safety tool that starts to feel like surveillance loses the trust it depends on.', design:'Naming the purpose clearly, "Notice warning signs?", instead of positioning the app as a form or a 911 substitute.' }
+];
+let shi = 0;
+const shEl = document.getElementById('sh');
+shEl.innerHTML = SH.map((d,i) => `<button class="tab" type="button" data-i="${i}">${d.k}</button>`).join('');
+function showSH(){
+  const d = SH[shi];
+  document.getElementById('shCard').innerHTML = `<p class="eyebrow">${d.type} stakeholder</p><h3>${d.k}</h3>
+    <div class="shgrid"><div><div class="lbl">Needs</div><p>${d.need}</p></div><div><div class="lbl">At risk</div><p>${d.risk}</p></div><div><div class="lbl">How the design responds</div><p>${d.design}</p></div></div>`;
+  shEl.querySelectorAll('.tab').forEach((b,i) => { b.classList.toggle('on', i === shi); b.setAttribute('aria-pressed', i === shi); });
+}
+shEl.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ shi = +b.dataset.i; showSH(); } });
+showSH();
+
+/* 03 · two different apps */
+const SIT = [
+  { s:'A friend seems to be falling into depression',
+    it:'A warning sign worth flagging', ib:'Nothing illegal has happened, but a trusted adult could step in early.',
+    pt:'"Is this even serious enough?"', pb:'If the app is a 911 alternative, this doesn\'t seem like its job.' },
+  { s:'A friend might be being abused, with no proof',
+    it:'Exactly what it\'s for', ib:'Something may be happening with no evidence yet, so a report starts a quiet check-in.',
+    pt:'"Not an emergency, so why report?"', pb:'Without a clear crime, students didn\'t see where this fits.' },
+  { s:'Someone hinted at a possible gun threat',
+    it:'Serious enough for precautions', ib:'It hasn\'t turned into a crime, but it needs attention before it does.',
+    pt:'"Why not just call 911?"', pb:'Students saw the app as a weaker version of emergency services.' },
+  { s:'Someone is in danger right now',
+    it:'Call 911', ib:'Active emergencies belong with emergency services.',
+    pt:'"Why does this app exist?"', pb:'If 911 already covers this, the app seemed pointless.' }
+];
+const sev = document.getElementById('sev');
+function between(){
+  const i = Math.round(+sev.value); if (i === sev.__i) return; const first = sev.__i === undefined; sev.__i = i;
+  const d = SIT[i];
+  if (!first) document.querySelectorAll('#sitTitle,#intTitle,#intBody,#perTitle,#perBody').forEach(fadeIn);
+  document.getElementById('sitTitle').textContent = d.s;
+  document.getElementById('intTitle').textContent = d.it;
+  document.getElementById('intBody').textContent = d.ib;
+  document.getElementById('perTitle').textContent = d.pt;
+  document.getElementById('perBody').textContent = d.pb;
+}
+sev.addEventListener('input', between); between();
+
+/* 04 · three redesigns */
+const FLOW_OLD = ['Submit a tip','Choose one category from a long list','Fill in the form','Submit','Unclear follow-up'];
+const FLOW_NEW = ['Start a new report','Answer like messages','Tag keywords','Submit','Past reports with clear status'];
+const D = [
+  { tab:'Tagging', title:'Nobody should have to pick one "correct" category',
+    hitOld:[1], hitNew:[2],
+    why:'<h3>Tags, near the end, as many as apply</h3><p><b>What I saw:</b> in the walkthrough, both people stalled at choosing a category. Real situations involve more than one problem, and the list itself was long and convoluted.</p><p><b>What I changed:</b> students tag keywords instead of picking one report type, and tagging comes after they\'ve described what happened, so not knowing the right label doesn\'t stop the report.</p>',
+    oldImg:'img/orig-list.jpg', old:`<div class="ss old"><div class="bar">Select a category</div><div class="li"><i></i>Bullying</div><div class="li"><i></i>Cyberbullying</div><div class="li sel"><i></i>Drugs / alcohol</div><div class="li"><i></i>Harassment</div><div class="li"><i></i>Threat</div><div class="li"><i></i>Weapons</div><div class="li"><i></i>[more categories]</div><div class="li"><i></i>[more categories]</div><div class="li"><i></i>Other</div></div>`,
+    seq:[{src:'img/tags-empty.png',cap:'Tag keywords'},{src:'img/tags-picked.png',cap:'Tags picked'}] },
+  { tab:'Follow-up', title:'Students should always know where their report stands',
+    hitOld:[3,4], hitNew:[3,4],
+    why:'<h3>A clear record of every report</h3><p><b>What I heard:</b> follow-up wasn\'t transparent. People who reported to help a friend didn\'t know whether their report was seen or what was done. Some couldn\'t remember whether they had already submitted a tip, submitted a second one, or didn\'t realize their first had gone through at all.</p><p><b>What I changed:</b> in the original, all of this hides behind "Review / Update Existing Tip." Now a clear confirmation follows every submit, and Past Reports separates sent reports (checked) from drafts, with a badge when there\'s an update. Students can open a sent report and add to it instead of filing a duplicate.</p>',
+    oldImg:'img/orig-home.jpg', old:`<div class="ss old"><div class="bar">Say Something</div><div class="blk">SUBMIT A TIP</div><div class="blk">[option]</div><div class="blk g">[option]</div><div class="blk">PAST TIPS</div><div style="margin:18px 12px;color:#777">Past reports sit behind a button, with no updates.</div></div>`,
+    seq:[{src:'img/submitted.png',cap:'Submitted'},{src:'img/past-reports.png',cap:'Past reports'},{src:'img/report-open.png',cap:'Reopened report'}] },
+  { tab:'Look and feel', title:'Reporting should feel like being listened to, not filing a form',
+    hitOld:[0,2], hitNew:[0,1],
+    why:'<h3>A conversation, in a calmer system</h3><p><b>What I heard:</b> students called it a "glorified Google Form." The old look and long process told them they were cared about about as much as the app was.</p><p><b>What I changed:</b> a form feels finished once it\'s submitted. Reporting now works like a message thread, one question at a time, so the channel stays open, with voice, call, and info options always close. The visual system moved to rounded shapes and a calm, monotone palette built on the logo\'s green.</p>',
+    oldImg:'img/orig-form.jpg', old:`<div class="ss old"><div class="bar">Submit a tip</div><div class="fld">Name of person involved</div><div class="fld" style="height:90px">Describe the incident…</div><div class="fld">Location</div><div class="fld">Date and time</div><div class="blk">SUBMIT</div></div>`,
+    seq:[{src:'img/home.png',cap:'Home'},{src:'img/message.png',cap:'Reporting as messages'}] }
+];
+let cur = 0, step = 0;
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = D.map((d,i) => `<button class="tab" type="button" data-i="${i}">${d.tab}</button>`).join('');
+function flowHTML(steps, hits){ return steps.map((s,i) => `<span class="step${hits.includes(i)?' hit':''}">${s}</span>`).join('<span class="arrow" aria-hidden="true">→</span>'); }
+function showSeq(){
+  const seq = D[cur].seq, f = seq[step];
+  document.getElementById('scrNew').innerHTML = `<button class="seqhit" type="button" aria-label="Next screen"><img src="${f.src}" alt="${f.cap}" style="display:block;width:100%;height:auto"></button>`;
+  document.getElementById('scrNew').scrollTop = 0;
+  document.getElementById('seqCap').textContent = `Redesign · ${f.cap}`;
+  document.getElementById('dots').innerHTML = seq.map((_,i) => `<i class="${i===step?'on':''}"></i>`).join('');
+  document.getElementById('prev').disabled = step === 0;
+  document.getElementById('next').disabled = step === seq.length - 1;
+}
+function showDec(){
+  const d = D[cur]; step = 0;
+  document.getElementById('decTitle').textContent = d.title;
+  document.getElementById('flowOld').innerHTML = flowHTML(FLOW_OLD, d.hitOld);
+  document.getElementById('flowNew').innerHTML = flowHTML(FLOW_NEW, d.hitNew);
+  document.getElementById('scrOld').innerHTML = `<img src="${d.oldImg}" alt="Original app screen" style="display:block;width:100%;height:auto">`; document.getElementById('scrOld').scrollTop = 0;
+  document.getElementById('why').innerHTML = d.why;
+  tabs.querySelectorAll('.tab').forEach((b,i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); });
+  showSeq();
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ cur = +b.dataset.i; showDec(); fitText(); } });
+document.getElementById('next').addEventListener('click', () => { if (step < D[cur].seq.length - 1){ step++; showSeq(); } });
+document.getElementById('prev').addEventListener('click', () => { if (step > 0){ step--; showSeq(); } });
+document.getElementById('scrNew').addEventListener('click', e => { if (e.target.closest('.seqhit')){ step = (step + 1) % D[cur].seq.length; showSeq(); } });
+showDec();
+
+/* 07 · circle in context */
+document.getElementById('feed').addEventListener('click', e => {
+  const l = e.target.closest('.fline'); if (!l) return;
+  const on = !l.classList.contains('circled');
+  document.querySelectorAll('.fline').forEach(x => x.classList.remove('circled'));
+  l.classList.toggle('circled', on);
+  document.getElementById('sayit').hidden = !on;
+});
+
+/* 05 · message bar */
+const BAR = [
+  { t:'Plus: add evidence', d:'A reminder that screenshots or photos can go with a report, since image evidence is often what gives responders something to act on.' },
+  { t:'Microphone: speak instead of type', d:'If typing feels like too much friction, especially when someone is upset, speech to text is right there.' },
+  { t:'Call: always one tap away', d:'Instead of a banner saying "If this is an emergency call 911," a call button is always present, so urgent help is close without framing every report as an emergency.' },
+  { t:'Info: support and information', d:'For students who aren\'t sure what to report or need support themselves, information is one tap away.' }
+];
+let bi = 2;
+function showBar(){
+  document.getElementById('bnote').innerHTML = `<b>${BAR[bi].t}</b><p>${BAR[bi].d}</p>`;
+  document.querySelectorAll('.bhot').forEach((h,i) => { h.classList.toggle('on', i === bi); h.setAttribute('aria-pressed', i === bi); });
+}
+document.querySelector('.barwrap').addEventListener('click', e => { const h = e.target.closest('.bhot'); if (h){ bi = +h.dataset.b; showBar(); } });
+showBar();
+
+/* fit display text: shrink any heading whose longest word is wider than its column */
+function fitText(){
+  document.querySelectorAll('h1, h2, .brand').forEach(el => {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize), min = size * 0.55;
+    while (el.scrollWidth > el.clientWidth + 1 && size > min){ size -= 1; el.style.fontSize = size + 'px'; }
+  });
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitText);
+window.addEventListener('resize', () => { clearTimeout(window.__fit); window.__fit = setTimeout(fitText, 120); });
+
+/* section map */
+const links = [...document.querySelectorAll('#map a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InTune · Corrine Wu</title>
+<meta name="description" content="InTune, a music-based social discovery web app where songs are the only way to talk, as an explorable case study.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="side">
+      <a class="cs-back" href="../../index.html#work">← <b>Corrine Wu</b></a>
+      <div class="card">
+        <p class="brand"><span class="grad">InTune</span></p>
+        <p class="sub">Music-based social discovery web app</p>
+        <div class="lbl">My role</div>
+        <p>Team lead. Concept, research, every screen and the visual identity in Figma, microcopy, and the frontend build.</p>
+        <div class="lbl">Team</div>
+        <p>4 developers, WIC Project Teams</p>
+        <div class="lbl">Timeline</div>
+        <p>Winter 2026</p>
+        <div class="lbl">Tools</div>
+        <p>Figma (Dev Mode), Claude Code</p>
+        <div class="lbl">Result</div>
+        <p>Runner-up, WIC Winter 2026 Project Teams</p>
+        <div class="lbl">Code</div>
+        <p><a href="https://github.com/MellowMoralsJuice/InTune">GitHub repo</a></p>
+      </div>
+      <nav class="card" aria-label="Sections" style="padding:10px">
+        <ol class="map" id="map">
+          <li><a href="#problem"><span>01</span>The problem</a></li>
+          <li><a href="#research"><span>02</span>What I learned</a></li>
+          <li><a href="#apart"><span>03</span>Take it apart</a></li>
+          <li><a href="#process"><span>04</span>How it took shape</a></li>
+          <li><a href="#build"><span>05</span>Building it</a></li>
+          <li><a href="#ahead"><span>06</span>Where it's headed</a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <section id="problem">
+      <p class="eyebrow">01 · The problem</p>
+      <h1>Music is social, but only with people you already have</h1>
+      <div class="card ledecard"><p class="lede">InTune is a music-based social discovery app for teens and young adults 13 to 25. It matches people by music taste, and once you connect, songs are the only way to communicate.</p></div>
+      <p class="body">Music is a big part of how people express who they are, especially for teens, but listening is mostly solitary. The social features built around music assume you already have people to share it with. Spotify Blend and shared listening sessions only work with people you already know, and those people don't always share your taste.</p>
+      <p class="body">At the same time, many apps try to do too much. People already have apps for messaging, posting, and dating, and they won't switch for features those apps already cover. Mainstream matching apps also come with a culture that can feel toxic. I wanted to design the opposite: an unconventional matching app that does one thing nothing else does, connecting people through taste, and sits alongside the apps people already use instead of competing with them.</p>
+      <div class="lbl">Where it sits · tap one</div>
+      <div class="tabs" role="group" aria-label="Kinds of apps" id="land"></div>
+      <div class="card" id="landCard" aria-live="polite"></div>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow">02 · What I learned</p>
+      <h2>Restraint builds trust</h2>
+      <p class="body">I ran competitive audits of music, social, and matching apps, mined reviews for repeated pain points, did heuristic walkthroughs of onboarding, matching, and chat surfaces, and ran feedback sessions on prototype flows. Three findings shaped every rule that followed.</p>
+      <div class="grid2">
+        <div class="card find"><h3>Taste is identity, kept private</h3><p>Taste is part of identity, but existing tools keep it private or limit it to people you already know.</p></div>
+        <div class="card find"><h3>A song is easier than a first message</h3><p>Sending a song is emotionally easier than writing a first message, so music works as a low-pressure way to reach out.</p></div>
+        <div class="card find"><h3>Limits make people feel in control</h3><p>When communication is limited to songs and identity sharing is optional, users feel more in control, and there's far less to moderate, which matters for a younger audience.</p></div>
+      </div>
+    </section>
+
+    <section id="apart">
+      <p class="eyebrow">03 · Take it apart</p>
+      <h2>Every rule on screen traces back to the research</h2>
+      <p class="body">Limiting communication to songs isn't a patch for safety. It's the concept, a limited-bandwidth way to connect where the constraint makes it more creative. Pick a screen, then tap a marker to see the rule behind it and where it came from.</p>
+      <div class="tabs" role="group" aria-label="Screens" id="scr"></div>
+      <div class="twocol">
+        <div>
+          <div class="frame" id="frame"></div>
+          <p class="hint" id="cap"></p>
+        </div>
+        <div class="card" id="panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <p class="eyebrow">04 · How it took shape</p>
+      <h2>From sketches to a navy, green, and pink world</h2>
+      <p class="body">Drag through the stages.</p>
+      <div class="scrub" style="max-width:none">
+        <div class="stops" role="group" aria-label="Stages" id="pstops"></div>
+        <input type="range" id="prange" min="0" max="2" step="1" value="0" aria-label="Stage">
+      </div>
+      <div class="twocol" style="margin-top:var(--s3)">
+        <div class="frame" style="background:#fff"><img id="pimg" class="zoomable" alt=""></div>
+        <div class="note" id="pnote" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="build">
+      <p class="eyebrow">05 · Building it</p>
+      <h2>Designing in Figma, directing the build</h2>
+      <p class="body">I turned my Figma designs into code using Figma Dev Mode's ready-to-copy CSS styles, and used Claude Code to connect the frontend to the backend being developed in parallel by Alva Huang and Emily Liu. The colors had to be put in manually because Claude kept adding new variations, and I directed all of the animations, from the spinning and bouncing blurred shapes in other participants' nodes to the eyes that follow your cursor on the login screen.</p>
+      <div class="frame" style="margin-top:var(--s3)"><video src="https://framerusercontent.com/assets/wbBQfEc6cRDEwRAC4dNPr3ytrY.mp4" autoplay muted loop playsinline controls></video></div>
+      <div class="card" style="margin-top:var(--s3)">
+        <div class="lbl">Also as team lead</div>
+        <p class="body" style="margin:0">I coordinated meeting times, drafted and facilitated discussion on team commitment agreements, and pushed forward collective progress. InTune placed runner-up in Women in Computing's Winter 2026 Pop Culture Project Teams and shipped as a working site.</p>
+      </div>
+    </section>
+
+    <section id="ahead">
+      <p class="eyebrow">06 · Where it's headed</p>
+      <h2>Doing less on purpose, then building on the same vocabulary</h2>
+      <p class="body">InTune shows what a social product can look like when it does less on purpose: taste as the way you find people, and songs as the way you talk to them. The next iteration builds on that same vocabulary.</p>
+      <div class="dirs">
+        <div class="card"><div class="lbl">Recs</div><h3>Show who a song resonated with, not how many</h3><p>Users could recommend songs privately to one person or publicly to anyone who shares their taste. Instead of leading with a like count, a rec would show something like "liked by people into indie and R&amp;B," which keeps the focus on taste rather than popularity.</p></div>
+        <div class="card"><div class="lbl">Live listening</div><h3>Listen at the same time, react without chat</h3><p>People who share a taste listen to the same thing at the same time. Whether people want to listen alongside strangers is a question I'd test first.</p></div>
+        <div class="card"><div class="lbl">Mixtapes</div><h3>An artifact from every connection</h3><p>A shareable mixtape built from a song exchange that users can post to the social apps they already use, making InTune a complement to them rather than a replacement.</p></div>
+      </div>
+    </section>
+    <footer>Corrine Wu · WIC Project Teams, Winter 2026</footer>
+  </main>
+</div>
+
+<script>
+window.__still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.fadeIn = function(el){ if(!el || __still || !el.animate) return; el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'}); };
+window.paintRange = function(r){
+  const min=+r.min||0, max=+r.max||1, v=+r.value;
+  r.style.setProperty('--p', ((v-min)/(max-min)*100)+'%');
+  const t=r.__ticks; if(t) [...t.children].forEach((d,i)=>d.classList.toggle('on', i<=Math.round(v)-min));
+};
+window.glide = function(r, to){
+  cancelAnimationFrame(r.__raf);
+  const from=+r.value;
+  if(__still || Math.abs(to-from)<0.001){ r.value=to; paintRange(r); return; }
+  const t0=performance.now(), dur=Math.min(320, 160+Math.abs(to-from)*80);
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    r.value=from+(to-from)*e; paintRange(r);
+    if(k<1) r.__raf=requestAnimationFrame(step); else { r.value=to; paintRange(r); } };
+  r.__raf=requestAnimationFrame(step);
+};
+document.querySelectorAll('input[type=range][step="1"]').forEach(r=>{
+  const min=+r.min||0, max=+r.max;
+  r.step='any';
+  const t=document.createElement('div'); t.className='rticks'; t.setAttribute('aria-hidden','true');
+  for(let i=min;i<=max;i++){ const d=document.createElement('i'); d.style.left=((i-min)/(max-min)*100)+'%'; t.appendChild(d); }
+  r.after(t); r.__ticks=t;
+  r.addEventListener('pointerdown',()=>{ r.dataset.drag='1'; cancelAnimationFrame(r.__raf); });
+  r.addEventListener('input',()=>paintRange(r));
+  const settle=()=>{ if(!r.dataset.drag) return; delete r.dataset.drag; glide(r, Math.round(+r.value)); };
+  r.addEventListener('pointerup',settle); r.addEventListener('pointercancel',settle); r.addEventListener('change',settle);
+  r.addEventListener('keydown',e=>{
+    const v=Math.round(+r.value); let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') n=Math.min(max,v+1);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') n=Math.max(min,v-1);
+    else if(e.key==='Home') n=min; else if(e.key==='End') n=max;
+    if(n===null) return; e.preventDefault(); r.value=n; r.dispatchEvent(new Event('input')); glide(r,n);
+  });
+  paintRange(r);
+});
+</script>
+
+<script>
+(function(){
+const esc = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+
+/* 01 · where it sits */
+const LAND = [
+  { k:'Streaming apps', t:'They know your taste, and keep it to you', d:'Streaming apps show you your own taste, but only let you share it with people you already know. Spotify Blend and shared listening sessions only work with people you already know, and those people don\'t always share your taste.' },
+  { k:'Music logging apps', t:'Close, but built around rating', d:'Music logging apps like Rate Your Music and Musicboard come close, but they\'re built around rating albums, not finding people. Apps like Letterboxd show how a light social layer can grow out of a solo habit.' },
+  { k:'Matching apps', t:'Built to meet people, with a culture that can feel toxic', d:'People already have apps for messaging, posting, and dating, and they won\'t switch for features those apps already cover. Mainstream matching apps also come with a culture that can feel toxic.' },
+  { k:'InTune', t:'One thing nothing else does', d:'Connecting people through taste, sitting alongside the apps people already use instead of competing with them. People with similar taste help you decide what to listen to next, and you get the feeling of being connected to them without having to keep up a conversation.' }
+];
+let li = 3; const land = document.getElementById('land');
+land.innerHTML = LAND.map((d,i) => `<button class="tab" type="button" data-i="${i}">${d.k}</button>`).join('');
+function showLand(){ const d = LAND[li];
+  const c = document.getElementById('landCard'); c.innerHTML = `<h3 class="h19" style="margin:0 0 8px">${esc(d.t)}</h3><p class="body" style="margin:0">${esc(d.d)}</p>`; fadeIn(c);
+  land.querySelectorAll('.tab').forEach((b,i) => { b.classList.toggle('on', i===li); b.setAttribute('aria-pressed', i===li); }); }
+land.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ li = +b.dataset.i; showLand(); } });
+showLand();
+
+/* 03 · take it apart */
+const SCREENS = [
+  { k:'Discover', video:'https://framerusercontent.com/assets/bPiGgtbzmup88zuDeeLqXpCGB4.mp4', at:3,
+    cap:'The discovery graph surfaces people through taste overlap and mood cues.',
+    spots:[
+      { x:73.5, y:56.5, t:'You, linked by shared taste', rule:'Discovery is based on taste.', why:'The social features built around music assume you already have people to share it with.', ctx:'Users create a username and set their music and vibe preferences, then browse people through taste overlap and mood cues.' },
+      { x:49, y:48, t:'Blob characters instead of photos', rule:'Anonymity is the default.', why:'Mainstream matching apps also come with a culture that can feel toxic.', ctx:'I explored several stylescapes before landing on a navy, green, and pink palette built around playful blob characters that represent users on the discovery graph.' },
+      { x:87, y:11, t:'Taste overlap at a glance', rule:'People are surfaced by shared taste, not by how they look.', why:'Taste is part of identity, but existing tools keep it private or limit it to people you already know.', ctx:'The legend separates shared taste, no connection, and you.' }
+    ] },
+  { k:'Profile', img:'https://framerusercontent.com/images/mMYoP06hWGMdeyhdIIRpX7WChWo.png?scale-down-to=1600',
+    cap:'Profiles represent users through their top songs, artists, genres, and music taste journeys instead of personal details.',
+    spots:[
+      { x:8, y:39, t:'An object, not a face', rule:'Anonymity is the default.', why:'Restraint builds trust, and identity sharing stays optional.', ctx:'Profiles represent users through their music instead of personal details.' },
+      { x:25, y:45, t:'Taste as the profile', rule:'Top songs, artists, and genres lead the page.', why:'Taste is part of identity, but existing tools keep it private or limit it to people you already know.', ctx:'Music is a big part of how people express who they are, especially for teens.' },
+      { x:66, y:80, t:'Music taste journeys', rule:'Profiles show how taste changed over time.', why:'Music is a big part of how people express who they are, especially for teens.', ctx:'Profiles represent users through their top songs, artists, genres, and music taste journeys.' },
+      { x:12, y:75, t:'Vibe preferences', rule:'People set their music and vibe preferences up front.', why:'People with similar taste help you decide what to listen to next.', ctx:'Users create a username and set their music and vibe preferences, then browse people through taste overlap and mood cues.' }
+    ] },
+  { k:'Connect', img:'https://framerusercontent.com/images/BCblh7StLQFW327K6iwMsTa0Kn8.png?scale-down-to=1600',
+    cap:'A connection request leads with the songs two people share.',
+    spots:[
+      { x:41, y:67, t:'Shared songs first', rule:'A connection starts from taste overlap.', why:'Sending a song is emotionally easier than writing a first message, so music works as a low-pressure way to reach out.', ctx:'The first interaction is sending a song.' },
+      { x:15, y:46, t:'Songs are the messages', rule:'Private chat is songs only.', why:'Limiting communication to songs isn\'t a patch for safety. It\'s the concept.', ctx:'Once connected, chat opens with only two actions, sending songs or sharing a handle.' },
+      { x:37, y:82, t:'Accept or decline', rule:'Users can share their social handle only if they choose.', why:'When identity sharing is optional, users feel more in control, and there\'s far less to moderate.', ctx:'Users who want to continue elsewhere can do so by choice. Block and report controls are always available.' }
+    ] }
+];
+let si = 0, sp = 0; const scr = document.getElementById('scr'), frame = document.getElementById('frame');
+scr.innerHTML = SCREENS.map((s,i) => `<button class="tab" type="button" data-i="${i}">${s.k}</button>`).join('');
+function renderFrame(){
+  const s = SCREENS[si];
+  const media = s.video
+    ? `<video id="vid" src="${s.video}" muted playsinline preload="auto"></video>`
+    : `<img src="${s.img}" alt="${esc(s.cap)}">`;
+  frame.innerHTML = media + s.spots.map((p,i) => `<button class="hot2" type="button" style="left:${p.x}%;top:${p.y}%" aria-pressed="${i===sp}" aria-label="${esc(p.t)}" data-i="${i}">${i+1}</button>`).join('');
+  const v = document.getElementById('vid');
+  if (v){ v.addEventListener('loadedmetadata', () => { try { v.currentTime = s.at; } catch(e){} }, { once:true }); }
+  document.getElementById('cap').textContent = s.cap;
+  scr.querySelectorAll('.tab').forEach((b,i) => { b.classList.toggle('on', i===si); b.setAttribute('aria-pressed', i===si); });
+}
+function renderPanel(){
+  const s = SCREENS[si], p = s.spots[sp];
+  const play = s.video ? `<button class="playbtn" type="button" id="playv">Play the graph</button>` : '';
+  const el = document.getElementById('panel');
+  el.innerHTML = `<div class="lbl">${s.k} · ${sp+1} of ${s.spots.length}</div><h3 class="h19" style="font-size:22px;margin:4px 0 16px">${esc(p.t)}</h3>
+    <div class="layer"><div class="lbl rule">The rule</div><p style="color:var(--ink)">${esc(p.rule)}</p></div>
+    <div class="layer"><div class="lbl">Why</div><p>${esc(p.why)}</p></div>
+    <div class="layer"><div class="lbl">In context</div><p>${esc(p.ctx)}</p></div>${play}`;
+  fadeIn(el);
+  frame.querySelectorAll('.hot2').forEach((b,i) => b.setAttribute('aria-pressed', i===sp));
+  const pb = document.getElementById('playv');
+  if (pb) pb.onclick = () => { const v = document.getElementById('vid'); if (!v) return; if (v.paused){ v.loop = true; v.play(); pb.textContent = 'Pause'; } else { v.pause(); pb.textContent = 'Play the graph'; } };
+}
+scr.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ si = +b.dataset.i; sp = 0; renderFrame(); renderPanel(); } });
+frame.addEventListener('click', e => { const b = e.target.closest('.hot2'); if (b){ sp = +b.dataset.i; renderPanel(); } });
+renderFrame(); renderPanel();
+
+/* 04 · process */
+const STAGES = [
+  { k:'Sketches', n:'Dashboard, onboarding, profile', img:'https://framerusercontent.com/images/xSs3CASOlbJKzc2fgMeMQnmlzU.png?scale-down-to=1600',
+    t:'Music as the entire vocabulary', d:'The core question was what connection looks like when music is the only way to communicate. From there, I scoped the product around a few rules: discovery is based on taste, private chat is songs only, anonymity is the default, and users can share their social handle only if they choose.', cap:'Early sketches of the dashboard, onboarding, and profile, alongside initial color exploration.' },
+  { k:'Wireframes', n:'First to second iteration', img:'https://framerusercontent.com/images/mvXQmzlIgTW82tMwocPKovqfZHo.png?scale-down-to=1600',
+    t:'Iterating on the wireframes and flows', d:'The wireframes went through two iterations before the visual identity was set.', cap:'Wireframe iterations, first to second.' },
+  { k:'Identity', n:'Stylescapes and palette', img:'https://framerusercontent.com/images/vD4PldX0JDSmxulu3XSjfSZw4.png?scale-down-to=1600',
+    t:'Navy, green, pink, and blobs', d:'I explored several stylescapes before landing on a navy, green, and pink palette built around playful blob characters that represent users on the discovery graph.', swatch:true, cap:'Stylescape explorations.' }
+];
+let st = 0; const pstops = document.getElementById('pstops'), pr = document.getElementById('prange');
+pstops.innerHTML = STAGES.map((s,i) => `<button class="stop" type="button" data-i="${i}"><b>${s.k}</b>${s.n}</button>`).join('');
+function showStage(){
+  const s = STAGES[st];
+  const im = document.getElementById('pimg'); im.src = s.img; im.alt = s.cap; fadeIn(im);
+  const sw = s.swatch ? '<div class="swatches"><span style="background:#343554">#343554</span><span style="background:#AEC477">#AEC477</span><span style="background:#D42362">#D42362</span></div>' : '';
+  const n = document.getElementById('pnote'); n.innerHTML = `<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${sw}<p class="hint">${esc(s.cap)}</p>`; fadeIn(n);
+  pstops.querySelectorAll('.stop').forEach((b,i) => { b.classList.toggle('on', i===st); b.setAttribute('aria-pressed', i===st); });
+  if (!pr.dataset.drag) glide(pr, st);
+}
+pstops.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b){ st = +b.dataset.i; showStage(); } });
+pr.addEventListener('input', () => { const i = Math.round(+pr.value); if (i !== st){ st = i; showStage(); } });
+showStage();
+
+/* section map */
+const links = [...document.querySelectorAll('#map a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

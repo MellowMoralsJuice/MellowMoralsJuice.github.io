@@ -170,7 +170,7 @@ figure.fig figcaption{font-size:14px;color:var(--mute);padding:10px 6px 2px}
 }
 
 /* ---------- hero: the Figma self-intro slide (1920 x 1080), scaled to the page width ---------- */
-.hero{padding:20px 0 40px}
+.hero{padding:44px 0 40px}
 .stage{container-type:inline-size;width:min(100%,1600px);margin:0 auto}
 .slide{position:relative;width:100cqw;height:56.2500cqw;}
 .slide>*{position:absolute;margin:0}

@@ -487,3 +487,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .wrap{gap:var(--s4)}
 section{padding:0 0 var(--s5)}
 .cs-back{min-height:44px}
+
+/* ===== Calmer sidebar: fewer fields, more air, section list without a box ===== */
+aside{flex:0 0 300px;max-width:300px}
+.side{gap:var(--s4);top:40px}
+.side div.card:first-of-type{padding:28px 28px 24px}
+.side div.card:first-of-type .brand{font-size:18px;margin-bottom:6px}
+.side div.card:first-of-type .sub{font-size:14px;line-height:1.5;margin-bottom:var(--s2)}
+.side div.card:first-of-type .lbl{font-size:12.5px;letter-spacing:.02em;margin:20px 0 4px}
+.side div.card:first-of-type p{font-size:14.5px;line-height:1.55}
+.side div.card:first-of-type .side-link{margin-top:var(--s3);font-weight:700}
+.side div.card:first-of-type .side-link a{text-decoration:none}
+.side nav.card{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;border-left:1px solid var(--line)!important;border-radius:0!important}
+.map{gap:2px}
+.map a{min-height:36px;padding:6px 14px;margin-left:-1px;border-radius:0 10px 10px 0;font-size:14px}
+.map a.on{background:var(--pc-soft);box-shadow:inset 2px 0 0 var(--pc)}
+@media (max-width:900px){aside{flex:1 1 auto;max-width:none}}

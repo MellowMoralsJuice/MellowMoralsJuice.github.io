@@ -67,7 +67,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 <div class="cw-shell"><aside class="cw-side">
 <a class="cw-back" href="../index.html#work">← <b>Corrine Wu</b></a>
 <div class="cw-role"><p class="b">HOLO-FIT</p><p class="s">AR glasses and a companion app for beginner gym-goers</p>
-<div class="l">Role</div><p>AR research, survey analysis, final prototype and test design</p>
+<div class="l">Role</div><p>Team coordination, AR research, survey analysis, final prototype and test design</p>
 <div class="l">Team</div><p>4 people, COGS 123</p>
 <div class="l">Timeline</div><p>Fall 2026</p>
 <p class="lk"><a href="https://github.com/MellowMoralsJuice/ACES-Social-Computing-Project">Prototype repo →</a></p></div>
@@ -474,7 +474,7 @@ on('#steps',b=>{sp=+b.dataset.i;drawStep()});drawStep();
 
 /* ---- team ---- */
 const TEAM=[['Adam Potter','AP','var(--red)','Gym tech & AR',['Researched GymSoles++ and AR glasses in the gym','Co-built the Phase 2 digital twin prototype','Kept a parallel version of the final prototype']],
-['Corrine Wu','CW','var(--blue)','AR & integrations',['Researched location-based AR breadcrumbs','Ran the survey data analysis','Built the final goal-trail prototype and test story']],
+['Corrine Wu','CW','var(--blue)','AR & integrations',['Coordinated the team: updates, reminders, and keeping work organized','Researched location-based AR breadcrumbs','Ran the survey data analysis','Built the final goal-trail prototype and test story']],
 ['Emily Vega','EV','#7a5cd6','Gym psychology',['Researched solo vs group exercise preference','Wrote the reflection surveys','Co-built the Phase 2 prototype and the Prototype 2 deck']],
 ['Sophia Ho','SH','#c98a1c','Crowdsourcing & social setting',['Researched CrowdFit and crowdsourced learning','Social setting research and quantitative findings','Wrote the Prototype 1 testing instructions']]];
 $('#teamGrid').innerHTML=TEAM.map(t=>`<div class="card mem"><div class="av" style="background:${t[2]}">${t[1]}</div><h3>${esc(t[0])}</h3><div class="mute small">${esc(t[3])}</div><ul>${t[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');

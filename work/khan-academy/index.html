@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khan Academy Redesign · Corrine Wu</title>
-<meta name="description" content="Redesigning Khan Academy course navigation for self-directed learners, as an explorable case study with a clickable prototype.">
+<meta name="description" content="Redesigning Khan Academy course navigation so it works for self-directed learners without losing what works for students using it alongside class, as an explorable case study with a clickable prototype.">
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
       <a class="cs-back" href="../../index.html#work">← <b>Corrine Wu</b></a>
       <div class="card">
         <p class="brand"><span class="grad">Khan Academy Redesign</span></p>
-        <p class="sub">Course navigation for self-directed learners</p>
+        <p class="sub">Course navigation for self-directed and supplemental learners</p>
         <div class="lbl">My role</div>
         <p>UI/UX design lead and acting product manager. I led the problem framing and concept, designed the profile dashboard and the high-fidelity lesson pages, set the visual style, and built the prototype animations.</p>
         <div class="lbl">Team</div>
@@ -61,10 +61,15 @@
     <section id="problem">
       <p class="eyebrow">01 · The problem</p>
       <h1>Learning on your own means finding your own way back in</h1>
-      <div class="card ledecard"><p class="lede">Khan Academy reaches around 100 million learners, and a big share of that learning happens without a teacher assigning it. We redesigned the path a self-directed learner takes from their profile, into a course, and through a lesson, so they can always see where they are and pick up where they left off.</p></div>
-      <p class="body">IDEA gave each team a nonprofit and no set brief, so we had to define our own scope. Our team started with motivation, and some early ideas leaned toward more points, plants to grow, and streaks. I pushed us to look at who actually struggles on Khan Academy before adding rewards. Students in Khan Academy Districts were six times more likely to practice deeply than independent learners, which told me the gap was with the people learning on their own.</p>
+      <div class="card ledecard"><p class="lede">Khan Academy reaches around 100 million learners, and a big share of that learning happens without a teacher assigning it. We redesigned the path from your profile, into a course, and through a lesson so Khan Academy feels like a place for self-directed learners too, without taking away what already works for students using it alongside class.</p></div>
+      <p class="body">IDEA gave each team a nonprofit and no set brief, so we had to define our own scope. Our team started with motivation, and some early ideas leaned toward more points, plants to grow, and streaks. I pushed us to look at who actually struggles on Khan Academy before adding rewards. Students in Khan Academy Districts were six times more likely to practice deeply than independent learners, which told me the gap was with the people learning on their own. But Khan Academy already works well as a supplement to class, so the goal was never to rebuild it for one group. We wanted a hybrid that keeps what supplemental learners rely on and adds what self-directed learners are missing.</p>
+      <div class="lbl">Who we designed for</div>
+      <div class="grid2">
+        <div class="card find"><h3>Supplemental learners</h3><p>Students using Khan Academy next to a class. They come for practice, review, and assignments, and need those to stay one click away. We kept Classrooms, Review, and the familiar practice flow.</p></div>
+        <div class="card find"><h3>Self-directed learners</h3><p>People learning a subject with no teacher setting the pace. They need to see where they are in a whole course and get back in after time away. We added Resume, the module strip, and a one-screen course overview.</p></div>
+      </div>
       <div class="lbl">Our design question</div>
-      <div class="card"><h3 class="h19" style="margin:0">How might we help self-directed learners see where they are and pick up where they left off?</h3></div>
+      <div class="card"><h3 class="h19" style="margin:0">How might we make Khan Academy feel like a place for self-directed learners, without losing what already works for students using it alongside class?</h3></div>
     </section>
 
     <section id="research">
@@ -72,7 +77,7 @@
       <h2>Rewards weren't the problem, getting lost was</h2>
       <p class="body">We read ten sources across three lenses. Reviews, parent guides, Google Play reviews and Reddit threads on the 2026 redesign gave us the qualitative side. Khan Academy's annual reports and a 184-student engagement study gave us numbers, and Brilliant and Duolingo gave us something to compare against. Three findings changed our direction.</p>
       <div class="grid2">
-        <div class="card find"><h3>A supplement, not a course</h3><p>Reviews frame Khan Academy as practice next to class. Learning a whole subject on your own depends on staying self-motivated, with nothing in the product holding your place.</p></div>
+        <div class="card find"><h3>Great as a supplement, thin as a course</h3><p>Reviews frame Khan Academy as practice next to class, and that use is worth keeping. Learning a whole subject on your own is where it falls short, with nothing in the product holding your place.</p></div>
         <div class="card find"><h3>Navigation got heavier in 2026</h3><p>Users reported more clicks and a lost one-screen overview after the redesign. One teacher wrote that simple tasks now take three to four times as long.</p></div>
         <div class="card find"><h3>Rewards don't motivate everyone</h3><p>Streaks mostly help learners who are already committed, and some teens found the gamified look childish. I'd burned out on a long Duolingo streak myself, so this one landed.</p></div>
       </div>
@@ -134,7 +139,7 @@
       <div class="dirs">
         <div class="card"><div class="lbl">Unit cards</div><h3>The whole card opens the unit</h3><p>Clicking the title or anywhere on the card expands it, with a hover state that shows it's interactive. The prototype above already lets the unit title open it.</p></div>
         <div class="card"><div class="lbl">Questions</div><h3>An icon that doesn't read as help</h3><p>A speech-bubble style icon with a text label, so asking a question looks like asking a question.</p></div>
-        <div class="card"><div class="lbl">Who we test with</div><h3>People who are actually learning alone</h3><p>Our participants used Khan Academy for school. The next round should recruit people learning a subject on their own, since they were who we designed for.</p></div>
+        <div class="card"><div class="lbl">Who we test with</div><h3>Both kinds of learners, side by side</h3><p>Our participants used Khan Academy for school, so we only saw the supplemental side. The next round should add people learning a subject on their own, and check that the new navigation doesn't slow down the supplemental flow.</p></div>
       </div>
     </section>
     <footer>Corrine Wu · World Studio IDEA, Fall 2026 · Student concept, not affiliated with Khan Academy</footer>
@@ -190,7 +195,7 @@ const SCREENS = [
     spots:[
       { x:58.5, y:44.5, t:'Resume in one click', rule:'Every course opens to your current unit and lesson.', why:'Users said the 2026 redesign added clicks and took away the one-screen overview.', ctx:'Resume skips the catalog entirely. Review sits beside "Last time" for anyone who wants a refresher first.' },
       { x:46, y:63, t:'A path you can see', rule:'Module icons show done, in progress, and next.', why:'Learning on your own depends on staying self-motivated, with nothing in the product holding your place.', ctx:'Hovering a module expands it into a pill with its name, so the strip stays compact until you need it.' },
-      { x:87, y:53, t:'Progress, not pressure', rule:'Course rings and an activity feed sit to the side.', why:'Streaks mostly help learners who are already committed.', ctx:'We kept XP and the streak in the header for people who like them, but the main column is about the course, not the score.' }
+      { x:87, y:53, t:'Progress, not pressure', rule:'Course rings and an activity feed sit to the side.', why:'Streaks mostly help learners who are already committed.', ctx:'We kept XP, the streak, and the Classrooms tab for people who use them, but the main column is about the course, not the score.' }
     ] },
   { k:'Course', mine:false, img:'img/hifi-unit-open.png', cap:'The course overview with Unit 1 open. Designed by my teammates, with my visual style.',
     spots:[

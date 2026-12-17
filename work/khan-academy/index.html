@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khan Academy Redesign · Corrine Wu</title>
+<meta name="description" content="Redesigning Khan Academy course navigation for self-directed learners, as an explorable case study with a clickable prototype.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=ka1">
+<style>
+.proto{position:relative;border-radius:16px;overflow:hidden;background:#e9edf5;box-shadow:var(--glass-shadow)}
+.proto iframe{display:block;width:100%;border:0;aspect-ratio:1581/1090}
+.proto-bar{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s2)}
+.proto-bar a{font:700 14px var(--f-body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.proto-bar a:hover{border-color:var(--pc)}
+.tasks{counter-reset:t;display:grid;gap:var(--s2);margin-top:var(--s3)}
+.tasks .card{display:flex;gap:var(--s2);align-items:flex-start}
+.tasks .card b.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-family:'BBH Bartle','Arial Black',sans-serif;font-weight:400}
+.verdict{display:inline-block;font:700 12.5px var(--f-body);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.verdict.ok{background:#ddf6ee;color:#0b6b52}.verdict.stuck{background:#ffe8d6;color:#9a4210}
+.mine{display:inline-block;font:700 12px var(--f-body);color:var(--pc);border:1px solid var(--pc);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body class="p-khan">
+<div class="wrap">
+  <aside>
+    <div class="side">
+      <a class="cs-back" href="../../index.html#work">← <b>Corrine Wu</b></a>
+      <div class="card">
+        <p class="brand"><span class="grad">Khan Academy Redesign</span></p>
+        <p class="sub">Course navigation for self-directed learners</p>
+        <div class="lbl">My role</div>
+        <p>UI/UX design lead and acting product manager. I led the problem framing and concept, designed the profile dashboard and the high-fidelity lesson pages, set the visual style, and built the prototype animations.</p>
+        <div class="lbl">Team</div>
+        <p>Team Cosmo, 6 designers, mentored by Sophie</p>
+        <div class="lbl">Program</div>
+        <p>World Studio IDEA (formerly Design for America), UC San Diego</p>
+        <div class="lbl">Timeline</div>
+        <p>Fall 2026, 10 weeks</p>
+        <div class="lbl">Tools</div>
+        <p>Figma, FigJam, think-aloud usability testing</p>
+        <p class="side-link"><a href="prototype/">Open the prototype →</a></p>
+      </div>
+      <nav class="card" aria-label="Sections" style="padding:10px">
+        <ol class="map" id="map">
+          <li><a href="#problem"><span>01</span>The problem</a></li>
+          <li><a href="#research"><span>02</span>What we learned</a></li>
+          <li><a href="#prototype"><span>03</span>Try it</a></li>
+          <li><a href="#apart"><span>04</span>Take it apart</a></li>
+          <li><a href="#process"><span>05</span>How it took shape</a></li>
+          <li><a href="#testing"><span>06</span>Testing it</a></li>
+          <li><a href="#ahead"><span>07</span>What I'd change next</a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <section id="problem">
+      <p class="eyebrow">01 · The problem</p>
+      <h1>Learning on your own means finding your own way back in</h1>
+      <div class="card ledecard"><p class="lede">Khan Academy reaches around 100 million learners, and a big share of that learning happens without a teacher assigning it. We redesigned the path a self-directed learner takes from their profile, into a course, and through a lesson, so they can always see where they are and pick up where they left off.</p></div>
+      <p class="body">IDEA gave each team a nonprofit and no set brief, so we had to define our own scope. Our team started with motivation, and some early ideas leaned toward more points, plants to grow, and streaks. I pushed us to look at who actually struggles on Khan Academy before adding rewards. Students in Khan Academy Districts were six times more likely to practice deeply than independent learners, which told me the gap was with the people learning on their own.</p>
+      <div class="lbl">Our design question</div>
+      <div class="card"><h3 class="h19" style="margin:0">How might we help self-directed learners see where they are and pick up where they left off?</h3></div>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow">02 · What we learned</p>
+      <h2>Rewards weren't the problem, getting lost was</h2>
+      <p class="body">We read ten sources across three lenses. Reviews, parent guides, Google Play reviews and Reddit threads on the 2026 redesign gave us the qualitative side. Khan Academy's annual reports and a 184-student engagement study gave us numbers, and Brilliant and Duolingo gave us something to compare against. Three findings changed our direction.</p>
+      <div class="grid2">
+        <div class="card find"><h3>A supplement, not a course</h3><p>Reviews frame Khan Academy as practice next to class. Learning a whole subject on your own depends on staying self-motivated, with nothing in the product holding your place.</p></div>
+        <div class="card find"><h3>Navigation got heavier in 2026</h3><p>Users reported more clicks and a lost one-screen overview after the redesign. One teacher wrote that simple tasks now take three to four times as long.</p></div>
+        <div class="card find"><h3>Rewards don't motivate everyone</h3><p>Streaks mostly help learners who are already committed, and some teens found the gamified look childish. I'd burned out on a long Duolingo streak myself, so this one landed.</p></div>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <p class="eyebrow">03 · Try it</p>
+      <h2>A clickable version of the final flow</h2>
+      <p class="body">I rebuilt our Figma prototype as a working page, with the same hover states, the unit card that opens in place, and the lesson tabs. Click around, or press "Watch the runthrough" for the guided version.</p>
+      <div class="proto"><iframe src="prototype/?embed" title="Clickable Khan Academy redesign prototype" loading="lazy"></iframe></div>
+      <div class="proto-bar"><a href="prototype/">Open full screen →</a><a href="img/runthrough.mp4">Watch as a video →</a></div>
+    </section>
+
+    <section id="apart">
+      <p class="eyebrow">04 · Take it apart</p>
+      <h2>Every screen answers "where am I, and what's next"</h2>
+      <p class="body">Pick a screen, then tap a marker to see the decision behind it. <span class="mine">mine</span> marks the screens I designed.</p>
+      <div class="tabs" role="group" aria-label="Screens" id="scr"></div>
+      <div class="twocol">
+        <div>
+          <div class="frame" id="frame" style="background:#fff"></div>
+          <p class="hint" id="cap"></p>
+        </div>
+        <div class="card" id="panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <p class="eyebrow">05 · How it took shape</p>
+      <h2>From gray boxes to a Khan Academy that remembers you</h2>
+      <p class="body">Drag through the stages.</p>
+      <div class="scrub" style="max-width:none">
+        <div class="stops" role="group" aria-label="Stages" id="pstops"></div>
+        <input type="range" id="prange" min="0" max="2" step="1" value="0" aria-label="Stage">
+      </div>
+      <div class="twocol" style="margin-top:var(--s3)">
+        <div class="frame" style="background:#fff"><img id="pimg" class="zoomable" alt=""></div>
+        <div class="note" id="pnote" aria-live="polite"></div>
+      </div>
+      <div class="card" style="margin-top:var(--s3)">
+        <div class="lbl">Also as acting product manager</div>
+        <p class="body" style="margin:0">I didn't have the title, but I guided and hosted our meetings and was the team's point of contact with our mentor, Sophie.</p>
+      </div>
+    </section>
+
+    <section id="testing">
+      <p class="eyebrow">06 · Testing it</p>
+      <h2>Resuming worked, opening a unit didn't</h2>
+      <p class="body">We ran in-person think-aloud sessions with students who had used Khan Academy in middle or high school. Each task started on the profile page with the course modules closed. We finished two full sessions and one partial, so I read these as signals rather than conclusions.</p>
+      <div class="tasks">
+        <div class="card"><b class="n">1</b><div><span class="verdict ok">Worked well</span><h3 class="h19" style="margin:0 0 6px">Resume and review</h3><p class="body" style="margin:0">Both participants clicked Resume right away, and the comment icon was easy to spot. One said the layout felt similar to Canvas, which helped it feel familiar.</p></div></div>
+        <div class="card"><b class="n">2</b><div><span class="verdict stuck">Where people got stuck</span><h3 class="h19" style="margin:0 0 6px">Find a new lesson</h3><p class="body" style="margin:0">Both clicked the unit title or the card itself, not the small "View unit +" toggle. The circled question mark also read as a help button instead of a place to ask questions.</p></div></div>
+      </div>
+    </section>
+
+    <section id="ahead">
+      <p class="eyebrow">07 · What I'd change next</p>
+      <h2>Make the obvious thing the clickable thing</h2>
+      <div class="dirs">
+        <div class="card"><div class="lbl">Unit cards</div><h3>The whole card opens the unit</h3><p>Clicking the title or anywhere on the card expands it, with a hover state that shows it's interactive. The prototype above already lets the unit title open it.</p></div>
+        <div class="card"><div class="lbl">Questions</div><h3>An icon that doesn't read as help</h3><p>A speech-bubble style icon with a text label, so asking a question looks like asking a question.</p></div>
+        <div class="card"><div class="lbl">Who we test with</div><h3>People who are actually learning alone</h3><p>Our participants used Khan Academy for school. The next round should recruit people learning a subject on their own, since they were who we designed for.</p></div>
+      </div>
+    </section>
+    <footer>Corrine Wu · World Studio IDEA, Fall 2026 · Student concept, not affiliated with Khan Academy</footer>
+  </main>
+</div>
+
+<script>
+window.__still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.fadeIn = function(el){ if(!el || __still || !el.animate) return; el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'}); };
+window.paintRange = function(r){
+  const min=+r.min||0, max=+r.max||1, v=+r.value;
+  r.style.setProperty('--p', ((v-min)/(max-min)*100)+'%');
+  const t=r.__ticks; if(t) [...t.children].forEach((d,i)=>d.classList.toggle('on', i<=Math.round(v)-min));
+};
+window.glide = function(r, to){
+  cancelAnimationFrame(r.__raf);
+  const from=+r.value;
+  if(__still || Math.abs(to-from)<0.001){ r.value=to; paintRange(r); return; }
+  const t0=performance.now(), dur=Math.min(320, 160+Math.abs(to-from)*80);
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    r.value=from+(to-from)*e; paintRange(r);
+    if(k<1) r.__raf=requestAnimationFrame(step); else { r.value=to; paintRange(r); } };
+  r.__raf=requestAnimationFrame(step);
+};
+document.querySelectorAll('input[type=range][step="1"]').forEach(r=>{
+  const min=+r.min||0, max=+r.max;
+  r.step='any';
+  const t=document.createElement('div'); t.className='rticks'; t.setAttribute('aria-hidden','true');
+  for(let i=min;i<=max;i++){ const d=document.createElement('i'); d.style.left=((i-min)/(max-min)*100)+'%'; t.appendChild(d); }
+  r.after(t); r.__ticks=t;
+  r.addEventListener('pointerdown',()=>{ r.dataset.drag='1'; cancelAnimationFrame(r.__raf); });
+  r.addEventListener('input',()=>paintRange(r));
+  const settle=()=>{ if(!r.dataset.drag) return; delete r.dataset.drag; glide(r, Math.round(+r.value)); };
+  r.addEventListener('pointerup',settle); r.addEventListener('pointercancel',settle); r.addEventListener('change',settle);
+  r.addEventListener('keydown',e=>{
+    const v=Math.round(+r.value); let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') n=Math.min(max,v+1);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') n=Math.max(min,v-1);
+    else if(e.key==='Home') n=min; else if(e.key==='End') n=max;
+    if(n===null) return; e.preventDefault(); r.value=n; r.dispatchEvent(new Event('input')); glide(r,n);
+  });
+  paintRange(r);
+});
+</script>
+
+<script>
+(function(){
+const esc = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+
+/* 04 · take it apart */
+const SCREENS = [
+  { k:'Profile', mine:true, img:'img/hifi-home.png', cap:'The profile dashboard, where a returning learner lands.',
+    spots:[
+      { x:58.5, y:44.5, t:'Resume in one click', rule:'Every course opens to your current unit and lesson.', why:'Users said the 2026 redesign added clicks and took away the one-screen overview.', ctx:'Resume skips the catalog entirely. Review sits beside "Last time" for anyone who wants a refresher first.' },
+      { x:46, y:63, t:'A path you can see', rule:'Module icons show done, in progress, and next.', why:'Learning on your own depends on staying self-motivated, with nothing in the product holding your place.', ctx:'Hovering a module expands it into a pill with its name, so the strip stays compact until you need it.' },
+      { x:87, y:53, t:'Progress, not pressure', rule:'Course rings and an activity feed sit to the side.', why:'Streaks mostly help learners who are already committed.', ctx:'We kept XP and the streak in the header for people who like them, but the main column is about the course, not the score.' }
+    ] },
+  { k:'Course', mine:false, img:'img/hifi-unit-open.png', cap:'The course overview with Unit 1 open. Designed by my teammates, with my visual style.',
+    spots:[
+      { x:30, y:47, t:'Status in words and color', rule:'Each unit says "In progress · 25%", not just a colored bar.', why:'Color alone doesn\'t say enough, and the legend shouldn\'t be required reading.', ctx:'The legend at the top matches the bars, and every card repeats its status as text.' },
+      { x:13, y:52, t:'Lessons open in place', rule:'A unit expands to its lessons without leaving the page.', why:'Users said they lost the one-screen overview.', ctx:'Lesson tabs switch the module list underneath, with a 250 millisecond transition so the change is easy to follow.' },
+      { x:82, y:50, t:'One number for the whole course', rule:'Course completion lives beside the units.', why:'Self-directed learners have no teacher telling them how far along they are.', ctx:'Units completed and time this week give a sense of pace without a streak.' }
+    ] },
+  { k:'Lesson', mine:true, img:'img/hifi-video.png', cap:'The high-fidelity lesson page, which I designed.',
+    spots:[
+      { x:40, y:12, t:'The map lives in the header', rule:'Unit and lesson steppers are always visible.', why:'Getting lost was the core problem, so the way back is never more than one click.', ctx:'The module strip under the steppers matches the one on the profile page, so the same pattern means the same thing everywhere.' },
+      { x:86, y:14, t:'Next is the biggest button', rule:'Moving forward is the default action.', why:'Pace is up to the learner, and the next step should never need searching for.', ctx:'Next goes to the following module in the lesson, video or article.' },
+      { x:67.5, y:38, t:'Tools beside the content', rule:'Notes, comments, and questions open next to the lesson.', why:'Stepping away to ask a question is exactly how a self-directed learner loses their place.', ctx:'Testing showed the question mark read as help, which is the first thing I\'d change.' }
+    ] }
+];
+let si = 0, sp = 0; const scr = document.getElementById('scr'), frame = document.getElementById('frame');
+scr.innerHTML = SCREENS.map((s,i) => `<button class="tab" type="button" data-i="${i}">${s.k}${s.mine?' ✦':''}</button>`).join('');
+function renderFrame(){
+  const s = SCREENS[si];
+  frame.innerHTML = `<img src="${s.img}" alt="${esc(s.cap)}">` + s.spots.map((p,i) => `<button class="hot2" type="button" style="left:${p.x}%;top:${p.y}%" aria-pressed="${i===sp}" aria-label="${esc(p.t)}" data-i="${i}">${i+1}</button>`).join('');
+  document.getElementById('cap').textContent = s.cap;
+  scr.querySelectorAll('.tab').forEach((b,i) => { b.classList.toggle('on', i===si); b.setAttribute('aria-pressed', i===si); });
+}
+function renderPanel(){
+  const s = SCREENS[si], p = s.spots[sp];
+  const el = document.getElementById('panel');
+  el.innerHTML = `<div class="lbl">${s.k} · ${sp+1} of ${s.spots.length}${s.mine?'<span class="mine">mine</span>':''}</div><h3 class="h19" style="font-size:16px;margin:4px 0 16px">${esc(p.t)}</h3>
+    <div class="layer"><div class="lbl rule">The decision</div><p style="color:var(--ink)">${esc(p.rule)}</p></div>
+    <div class="layer"><div class="lbl">Why</div><p>${esc(p.why)}</p></div>
+    <div class="layer"><div class="lbl">In context</div><p>${esc(p.ctx)}</p></div>`;
+  fadeIn(el);
+  frame.querySelectorAll('.hot2').forEach((b,i) => b.setAttribute('aria-pressed', i===sp));
+}
+scr.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ si = +b.dataset.i; sp = 0; renderFrame(); renderPanel(); } });
+frame.addEventListener('click', e => { const b = e.target.closest('.hot2'); if (b){ sp = +b.dataset.i; renderPanel(); } });
+renderFrame(); renderPanel();
+
+/* 05 · process */
+const STAGES = [
+  { k:'Low-fi', n:'Profile and course', img:'img/lofi-home.png',
+    t:'What a learner needs on arrival', d:'I drew the first profile wireframe. It put every course, a resume or review action per lesson, and overall progress on one screen. The course page listed every unit with its status so the overview never disappears.', cap:'Low-fi profile dashboard, my wireframe.' },
+  { k:'Low-fi', n:'Lesson modules', img:'img/lofi-video.png',
+    t:'A lesson that keeps the path in view', d:'Inside a lesson, the module path sat on the left with time estimates, and notes and questions sat on the right. Points and streaks were still a question mark at this stage, literally labeled "time/points/percentage??".', cap:'Low-fi video lesson.' },
+  { k:'High-fi', n:'Visual style and lesson page', img:'img/hifi-video.png',
+    t:'Khan Academy navy and blue, our patterns', d:'I set the visual style from Khan Academy\'s own navy and blue, with Inter for interface text, then designed the high-fidelity lesson pages. The left path became a module strip in the header, the same strip that appears on the profile, so one pattern carries across the product.', swatch:true, cap:'High-fidelity lesson page, my design.' }
+];
+let st = 0; const pstops = document.getElementById('pstops'), pr = document.getElementById('prange');
+pstops.innerHTML = STAGES.map((s,i) => `<button class="stop" type="button" data-i="${i}"><b>${s.k}</b>${s.n}</button>`).join('');
+function showStage(){
+  const s = STAGES[st];
+  const im = document.getElementById('pimg'); im.src = s.img; im.alt = s.cap; fadeIn(im);
+  const sw = s.swatch ? '<div class="swatches"><span style="background:#0C2149;color:#fff">#0C2149</span><span style="background:#1965F2;color:#fff">#1965F2</span><span style="background:#FD8D3C">#FD8D3C</span><span style="background:#59D1B5">#59D1B5</span></div>' : '';
+  const n = document.getElementById('pnote'); n.innerHTML = `<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${sw}<p class="hint">${esc(s.cap)}</p>`; fadeIn(n);
+  pstops.querySelectorAll('.stop').forEach((b,i) => { b.classList.toggle('on', i===st); b.setAttribute('aria-pressed', i===st); });
+  if (!pr.dataset.drag) glide(pr, st);
+}
+pstops.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b){ st = +b.dataset.i; showStage(); } });
+pr.addEventListener('input', () => { const i = Math.round(+pr.value); if (i !== st){ st = i; showStage(); } });
+showStage();
+
+/* section map */
+const links = [...document.querySelectorAll('#map a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

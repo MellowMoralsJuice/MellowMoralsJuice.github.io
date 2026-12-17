@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khan Academy redesign prototype · Corrine Wu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Inter:wght@400;600;700&family=Nunito+Sans:wght@300;700;800&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2149;--blue:#1965f2;--blue25:#1965f240;--blue-soft:#c5d8fb;--ink:#1b2132;--muted:#626b7b;--border:#dce2ec;--yellow:#fcb500;--orange:#fd8d3c;--mint:#59d1b5}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9edf5;font-family:'DM Sans',sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.viewport{position:relative;width:100%;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1581px;height:1024px;transform-origin:0 0;background:#fff;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;scrollbar-width:thin}
+.screen.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.f-inter{font-family:Inter,sans-serif}.f-nun{font-family:'Nunito Sans',sans-serif}
+
+/* top nav */
+.nav{height:64px;display:flex;align-items:center;padding:0 105px;gap:0;color:#fff;background:var(--navy);font:700 22px/30px Inter,sans-serif}
+.nav.light{background:#fff;color:var(--navy);border-bottom:1px solid #eef1f6}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:29px;height:33px}
+.nav .links{margin-left:auto;display:flex;align-items:center;gap:46px}
+.search{width:120px;height:26px;border-radius:13px;background:#9fb6e6;display:flex;align-items:center;padding-left:10px}
+.nav.light .search{background:#d4e1fb}
+.gear{width:30px;height:30px}
+.stats{display:flex;align-items:center;gap:14px;font:600 18px/30px Inter,sans-serif;margin-left:60px}
+.stats i{width:1px;height:26px;background:var(--muted)}
+
+/* ---------- HOME ---------- */
+.hero{height:290px;background:var(--navy);position:relative;color:#fff}
+.hero .hello{position:absolute;left:261px;top:88px;font:700 36px/1 'Nunito Sans',sans-serif;color:var(--mint)}
+.hero .name{position:absolute;left:261px;top:122px;font:700 96px/100px 'Nunito Sans',sans-serif}
+.xp{position:absolute;left:1060px;top:136px;font:700 22px/30px Inter,sans-serif}
+.xp b{display:block;margin-top:14px;background:var(--blue);border-radius:6px;padding:8px 16px;font-size:36px;line-height:46px}
+.streak{position:absolute;left:1252px;top:160px;display:flex;align-items:center;gap:6px;color:#afedde;font:13px/15px 'DM Sans'}
+.streak img{width:62px}
+.streak b{display:block;font:700 36px/1 Inter;color:#afedde;text-align:right}
+.home-body{display:flex;padding-top:64px;position:relative}
+.sidenav{width:261px;padding:0 74px 0 0;display:flex;flex-direction:column;align-items:flex-end;gap:20px;font:16px/30px 'DM Sans'}
+.sidenav a{position:relative;padding-bottom:4px}
+.sidenav a::after{content:"";position:absolute;right:0;bottom:0;height:3px;width:14px;background:var(--ink);transition:width .2s}
+.sidenav a.on{color:var(--blue)}.sidenav a.on::after{width:100%;background:var(--blue)}
+.sidenav a:hover::after{width:100%}
+.vline{width:3px;background:var(--blue-soft);border-radius:2px;align-self:flex-start;height:272px;margin-right:38px}
+.courses{width:720px;display:flex;flex-direction:column;gap:30px}
+.course{position:relative}
+.chead{display:flex;align-items:center;gap:10px;padding:16px 0 12px 2px;border-bottom:3px solid var(--ink);margin-left:0}
+.course.open .chead{border-color:var(--blue)}
+.chead .tri{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--ink);margin:0 8px}
+.course:not(.open) .tri{transform:rotate(-90deg)}
+.chead .t{font:700 28px/35px 'Nunito Sans'}
+.chead a.t:hover{color:var(--blue)}
+.ext{width:28px;height:28px;color:var(--blue)}
+.pill{margin-left:auto;height:30px;border-radius:100px;border:3px solid #0a2a66;padding:0 9px;font:800 16px/24px 'Nunito Sans';background:var(--blue);color:#fff;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(25,101,242,.3)}
+.pill.white{background:#fff;color:var(--navy)}
+.pill.navy{background:var(--navy);border-color:var(--navy)}
+.mat{margin:16px 0 0 45px;width:630px;border:1px solid var(--blue25);border-radius:25px;padding:10px 9px 24px}
+.ud{height:32px;border:1px solid var(--blue25);border-radius:50px;display:flex;align-items:center;justify-content:space-between;padding:0 3px;font:600 18px/30px Inter;color:var(--blue)}
+.ud .ar{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.ud .lbl{flex:1;padding-left:12px}
+.mat h3{font:700 36px/1.2 Inter;margin:26px 0 14px 28px;color:#000}
+.strip{display:flex;align-items:center;gap:23px;margin-left:62px;height:44px}
+.mod{position:relative;height:34px;min-width:34px;border-radius:100px;border:2px solid var(--blue25);background:#fff;display:flex;align-items:center;overflow:hidden;transition:max-width .25s ease,background .2s,border-color .2s;max-width:34px;white-space:nowrap}
+.mod .ic{flex:0 0 30px;height:30px;display:grid;place-items:center}
+.mod .nm{padding:0 14px 0 8px;font:16px/30px 'DM Sans';color:var(--navy)}
+.mod.done{border-color:var(--blue);border-width:3px}
+.mod.part::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:var(--blue);border-right-color:var(--blue);pointer-events:none}
+.mod:hover,.mod.hov{max-width:240px;border-color:var(--blue-soft)}
+.mod.cur{max-width:240px;background:var(--navy);border-color:#fff}
+.mod.cur .nm{color:#fff}.mod.cur svg{stroke:#fff}
+.last{margin:18px 0 0 45px;width:630px;height:60px;border:1px solid var(--blue25);border-radius:100px;display:flex;align-items:center;padding:0 14px 0 29px;font:16px/30px 'DM Sans'}
+.last b{font-weight:700}
+.status{width:429px;padding:20px 0 0 49px;border-left:3px solid var(--blue-soft);margin-left:38px;height:620px}
+.status .cap{font:16px/30px 'DM Sans'}
+.prog{display:flex;align-items:center;gap:20px;margin:6px 0 10px}
+.prog h4{font:700 28px/1.12 'Nunito Sans';margin:0;width:183px}
+.mini{display:flex;gap:10px;font:11px 'DM Sans';margin-top:8px}.mini b{display:block;font:700 30px Inter}
+.ring{position:relative;flex:none}.ring span{position:absolute;inset:0;display:grid;place-items:center;font:900 36px Nunito;color:var(--orange)}
+.act{list-style:none;margin:10px 0 0;padding:0;width:332px}
+.act li{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--blue);font:16px/30px 'DM Sans';color:var(--navy);padding:4px 0}
+.filters{display:flex;gap:9px;margin-top:6px}.filters span{width:166px;height:30px;border:1px solid #c5d8fcc4;border-radius:50px;color:var(--blue);font:16px/28px 'DM Sans';padding-left:30px;position:relative}
+.filters span::before{content:"⇕";position:absolute;left:12px;font-size:14px}
+
+/* ---------- COURSE ---------- */
+.crumbs{height:67px;display:flex;align-items:center;gap:15px;padding:0 49px;font:17px 'DM Sans';color:var(--blue)}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .chev{width:10px;height:10px;border-right:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg);opacity:.7}
+.cpage{padding:18px 49px 60px}
+.cpage h1{font:700 35px Inter;margin:0;display:flex;align-items:baseline;gap:22px}
+.cpage h1 small{font:17px 'DM Sans';color:var(--muted)}
+.legend{display:flex;gap:35px;margin:22px 0 22px;font:16px Inter}.legend span{display:flex;align-items:center;gap:10px}
+.legend i{width:20px;height:20px;border-radius:5px;display:inline-block}
+.cgrid{display:flex;gap:30px;align-items:flex-start}
+.ucol{display:flex;flex-direction:column;gap:16px;width:492px}
+.unit{border:1.25px solid var(--border);border-radius:12px;padding:24px 28px 24px;background:#fff;transition:box-shadow .2s,border-color .2s}
+.unit:hover{box-shadow:0 6px 20px rgba(12,33,73,.08)}
+.unit .sum{height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.unit .k{font:600 15px Inter;color:var(--blue)}
+.unit .ti{font:600 21px/26px Inter}
+.track{height:18px;border-radius:9px;border:2px solid var(--border);overflow:hidden;position:relative}
+.track.y{border-color:var(--yellow)}.track.y::after{content:"";position:absolute;left:-2px;top:-2px;bottom:-2px;width:25%;background:var(--yellow);border-radius:9px}
+.track.b{background:var(--blue);border-color:var(--blue)}
+.srow{display:flex;justify-content:space-between;font:15px Inter}
+.srow button,.srow a{color:var(--blue)}
+.srow button:hover,.srow a:hover{text-decoration:underline}
+.drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-in-out}
+.unit.open .drop{grid-template-rows:1fr}
+.drop>div{overflow:hidden}
+.drop .in{border-top:1px solid var(--border);margin-top:14px;padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}
+.tab{flex:0 0 96px;height:33px;border:1px solid var(--blue);border-radius:18px;font:600 12px Inter;color:var(--blue);background:#fff;transition:background .25s ease-in-out,color .25s}
+.tab:hover{background:#eaf1fe}
+.tab.on{background:var(--blue);color:#fff;cursor:default}
+.lesson-name{font:600 20px/26px Inter}
+.res{display:flex;flex-direction:column;gap:2px;transition:opacity .25s ease-in-out}
+.res a{height:40px;display:flex;align-items:center;gap:12px;font:16px/22px Inter;border-radius:8px;padding:0 8px;margin:0 -8px;transition:background .15s}
+.res a:hover,.res a.hov{background:#eef3fe;color:var(--blue)}
+.ricon{width:28px;height:28px;border-radius:50%;border:2px solid var(--blue25);display:grid;place-items:center;flex:none}
+.ricon.v{border-color:var(--blue);border-left-color:var(--blue25)}
+.done-card{border:1.25px solid var(--border)}
+.complete{width:390px;height:509px;background:#c5d8fcc4;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;flex:none}
+.complete h4{font:600 25px Inter;margin:0}
+.complete .row{display:flex;gap:31px;font:17px 'DM Sans'}.complete .row b{display:block;font:600 30px Inter;margin-top:6px}
+
+/* ---------- LESSON ---------- */
+.lbar{height:152px;background:var(--navy);display:flex;align-items:center;padding:0 79px;gap:0;color:#f7f5f4}
+.lbar .back{display:flex;align-items:center;gap:20px;font:700 28px/1.12 'Nunito Sans';width:300px}
+.lbar .back svg{flex:none}
+.lbar .back:hover{color:#fff;text-decoration:underline}
+.mid{display:flex;flex-direction:column;gap:11px;width:551px;margin-left:110px}
+.steppers{display:flex;gap:21px}
+.stp{width:265px;height:32px;background:#fff;border:1px solid var(--blue25);border-radius:50px;display:flex;align-items:center;justify-content:space-between;padding:0 3px;font:600 18px Inter;color:var(--blue)}
+.stp button{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.lstrip{display:flex;align-items:center;gap:23px;padding-left:4px;position:relative}
+.lstrip .mod{border-color:#fff3}
+.lstrip .mod{background:#fff}
+.lstrip .mod.cur{background:var(--navy);border-color:#fff}
+.lstrip .mod.dim{opacity:.55;background:#c9cfda}
+.next{margin-left:auto;height:52px;padding:0 18px;border:5px solid #fff;border-radius:200px;background:var(--blue);color:#fff;font:800 28px 'Nunito Sans';display:flex;align-items:center;gap:12px;transition:transform .15s,box-shadow .15s}
+.next:hover{transform:translateX(3px);box-shadow:0 6px 18px rgba(25,101,242,.5)}
+.lbody{display:flex;gap:24px;padding:45px 0 60px 160px;position:relative}
+.lmain{width:830px}
+.bc{display:flex;align-items:center;gap:10px}
+.bc a,.bc span{background:var(--blue);color:#fff;border-radius:50px;padding:2px 11px;font:16px/30px 'DM Sans'}
+.bc a:hover{background:#0f4fc7}
+.bc i{font-style:normal;font-weight:700;color:#000}
+.lmain h2{font:700 40px Inter;margin:26px 0;color:#000}
+.vid{width:815px;display:block;border-radius:2px}
+.ltabs{display:flex;gap:32px;font:300 26px 'Nunito Sans';margin:24px 0 18px}
+.ltabs button{padding-bottom:4px;border-bottom:5px solid transparent}
+.ltabs button.on{border-color:var(--blue)}
+.lmain p{font:17.5px/33px 'DM Sans';margin:0;color:#000;max-width:812px}
+.lmain h3{font:700 24px Inter;margin:0 0 18px}
+.lmain .grid{display:block;margin:20px 0 20px 165px;width:339px}
+.tools{position:sticky;top:30px;align-self:flex-start;width:102px;border:2px solid var(--blue25);border-radius:200px;padding:9px;display:flex;flex-direction:column;gap:8px;background:#fff;margin-left:24px}
+.tools button{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.tools button:hover,.tools button.on{background:#eaf1fe}
+.panel{position:absolute;left:1150px;top:45px;width:360px;border:2px solid var(--blue25);border-radius:24px;padding:22px;background:#fff;box-shadow:0 10px 30px rgba(12,33,73,.12);opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel h4{margin:0 0 12px;font:700 20px Inter}
+.panel .chips{display:flex;gap:8px;margin-bottom:14px}.panel .chips span{border:2px solid var(--navy);border-radius:50px;padding:2px 10px;font:14px 'DM Sans'}
+.panel textarea{width:100%;height:120px;border:1px solid var(--border);border-radius:12px;padding:10px;font:15px 'DM Sans';resize:none}
+.panel .q{border-top:1px solid var(--border);padding:10px 0;font:15px/1.4 'DM Sans'}.panel .q b{display:block;font:600 13px Inter;color:var(--muted)}
+
+/* tour */
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1);opacity:0}
+.cursor.on{opacity:1}
+.cursor::after{content:"";position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;background:rgba(25,101,242,.35);transform:scale(0);opacity:0}
+.cursor.tap::after{animation:tap .45s ease-out}
+@keyframes tap{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.caption{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:51;background:rgba(12,33,73,.92);color:#fff;font:600 22px/1.3 Inter;padding:14px 26px;border-radius:14px;max-width:1100px;text-align:center;opacity:0;transition:opacity .3s}
+.caption.on{opacity:1}
+.ui{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;font:600 14px Inter;color:#0c2149}
+.ui button{border:1px solid #b9c6e0;background:#fff;border-radius:999px;padding:9px 16px;min-height:40px}
+.ui button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ui .note{font:400 13px 'DM Sans';color:#56637c}
+body.embed .ui .note{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="ui" id="ui">
+  <button class="primary" type="button" id="play">▶ Watch the runthrough</button>
+  <button type="button" id="restart">Start over</button>
+  <span class="note">Clickable prototype · student concept for World Studio IDEA, not affiliated with Khan Academy</span>
+</div>
+<div class="viewport" id="vp">
+<div class="stage" id="stage">
+
+<!-- ================= HOME ================= -->
+<section class="screen on" id="s-home" aria-label="Profile dashboard">
+  <header class="nav">
+    <a class="brand" data-go="home"><img src="../img/ka-logo.png" alt="">Khan Academy</a>
+    <div class="links"><span>Donate</span><span>More Courses</span><span class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+    <svg class="gear" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.8 7.8 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></div>
+  </header>
+  <div class="hero">
+    <div class="hello">Welcome Back!</div>
+    <div class="name">Charlotte</div>
+    <div class="xp">XP Points<b>100803</b></div>
+    <div class="streak"><img src="../img/flame.png" alt=""><div><b>14</b>Days in<br>a row</div></div>
+  </div>
+  <div class="home-body">
+    <nav class="sidenav"><a class="on">Dashboard</a><a>Classrooms</a><a>Settings</a></nav>
+    <div class="vline"></div>
+    <div class="courses">
+      <div class="course open">
+        <div class="chead"><span class="tri"></span><a class="t" data-go="course" id="t-mvc">Multivariable Calculus</a>
+          <a data-go="course" aria-label="Open course"><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg></a>
+          <button class="pill" data-go="video" id="b-resume">Resume</button></div>
+        <div class="mat">
+          <div class="ud"><span class="ar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m15 18-6-6 6-6"/></svg></span><span class="lbl">Unit 1 &nbsp;|&nbsp; Lesson 2</span><span class="ar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></span></div>
+          <h3>Vectors and matrices</h3>
+          <div class="strip" id="homeStrip"></div>
+        </div>
+        <div class="last"><span><b>Last time</b> : Introduction to multivariable calculus</span><button class="pill navy" data-go="video" style="margin-left:auto">Review</button></div>
+      </div>
+      <div class="course"><div class="chead"><span class="tri"></span><span class="t">Intro to CS - Python</span><button class="pill">Resume</button></div></div>
+      <div class="course"><div class="chead"><span class="tri"></span><span class="t">Organic Chemistry</span><button class="pill white">Start</button></div></div>
+    </div>
+    <aside class="status">
+      <div class="cap">My Progress</div>
+      <div class="prog"><div><h4>Multivariable Calculus</h4><div class="mini"><span>Exercises<b>0</b></span><span>Time on task<b>0</b></span></div></div>
+        <div class="ring"><svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" fill="none" stroke="#fde3cf" stroke-width="30"/><circle cx="80" cy="80" r="62" fill="none" stroke="#fd8d3c" stroke-width="30" stroke-dasharray="292 390" transform="rotate(-90 80 80)"/></svg><span>75%</span></div></div>
+      <div class="prog"><div class="ring"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#fde9b3" stroke-width="18"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fcb500" stroke-width="18" stroke-dasharray="119 239" transform="rotate(-90 50 50)"/></svg><span style="font-size:22px;color:#fcb500">50%</span></div>
+        <div><div style="font:600 22px Inter">Intro to CS - Python</div><div class="cap">Time Spent: 2 hrs</div></div></div>
+      <div class="cap" style="margin-top:12px">Activity</div>
+      <div class="filters"><span>This week</span><span>All Content</span></div>
+      <ul class="act"><li><span class="ricon" style="width:22px;height:22px"></span>Multivariable Calculus › Dot products</li><li><span class="ricon" style="width:22px;height:22px"></span>Multivariable Calculus › Cross products</li><li><span class="ricon" style="width:22px;height:22px"></span>Multivariable Calculus › Vectors and notation</li></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= COURSE ================= -->
+<section class="screen" id="s-course" aria-label="Course overview">
+  <header class="nav" style="height:79px;padding:0 49px">
+    <a class="brand" data-go="home" id="c-logo"><img src="../img/ka-logo.png" alt="" style="width:35px;height:40px">Khan Academy</a>
+    <div class="links" style="margin-left:auto;margin-right:auto;font:600 21px Inter;gap:35px"><span>Donate</span><span>More Courses</span><span class="search"></span></div>
+    <div class="stats" style="color:#fff;font-weight:400;font-size:17px"><span style="color:#fcb500">☆</span>10,086 pts<i></i><span style="color:#fd8d3c">🔥︎</span>0 week streak</div>
+  </header>
+  <div class="crumbs"><a data-go="home" id="c-home">Home</a><span class="chev"></span><a data-go="home">All courses</a><span class="chev"></span><span>Math</span><span class="chev"></span><span>Multivariable Math</span></div>
+  <div class="cpage">
+    <h1>Multivariable Calculus <small>5 units</small></h1>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Complete</span><span><i style="background:var(--yellow)"></i>In progress</span><span><i style="border:1.25px solid var(--border)"></i>Not started</span></div>
+    <div class="cgrid">
+      <div class="ucol">
+        <div class="unit" id="u1">
+          <div class="sum"><div class="k">UNIT 1</div><div class="ti">Thinking about multivariable functions</div><div class="track y"></div>
+            <div class="srow"><span>In progress · 25%</span><button type="button" id="u1toggle" aria-expanded="false">View unit +</button></div></div>
+          <div class="drop"><div><div class="in">
+            <div class="tabs" id="tabs"></div>
+            <div class="lesson-name" id="lname"></div>
+            <div class="res" id="res"></div>
+          </div></div></div>
+        </div>
+        <div class="unit"><div class="sum"><div class="k">UNIT 3</div><div class="ti">Applications of multivariable derivatives</div><div class="track"></div><div class="srow"><span>Not started · 0%</span><a>View unit →</a></div></div></div>
+        <div class="unit"><div class="sum"><div class="k">UNIT 5</div><div class="ti">Green’s, Stokes’, and the divergence theorems</div><div class="track"></div><div class="srow"><span>Not started · 0%</span><a>View unit →</a></div></div></div>
+      </div>
+      <div class="ucol">
+        <div class="unit"><div class="sum"><div class="k">UNIT 2</div><div class="ti">Derivatives of multivariable functions</div><div class="track b"></div><div class="srow"><span>Complete · 100%</span><a>View unit →</a></div></div></div>
+        <div class="unit"><div class="sum"><div class="k">UNIT 4</div><div class="ti">Integrating multivariable functions</div><div class="track"></div><div class="srow"><span>Not started · 0%</span><a>View unit →</a></div></div></div>
+      </div>
+      <div class="complete"><h4>Course Completion</h4>
+        <svg width="264" height="264" viewBox="0 0 264 264"><circle cx="132" cy="132" r="105" fill="none" stroke="#fff" stroke-width="32"/><circle cx="132" cy="132" r="105" fill="none" stroke="#fd8d3c" stroke-width="32" stroke-linecap="round" stroke-dasharray="198 660" transform="rotate(-90 132 132)"/><text x="132" y="147" text-anchor="middle" font-family="Inter" font-weight="700" font-size="42" fill="#fd8d3c">30%</text></svg>
+        <div class="row"><span>Units completed<b>1 / 5</b></span><span>Time this week<b>2 hrs</b></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LESSON (video + article share chrome) ================= -->
+<section class="screen" id="s-lesson" aria-label="Lesson">
+  <header class="nav light">
+    <a class="brand" data-go="home"><img src="../img/ka-logo.png" alt="">Khan Academy</a>
+    <div class="links" style="margin:0 auto;gap:40px"><span>More Courses</span><span>Donate</span><span class="search"></span></div>
+    <div class="stats"><span style="color:#fcb500">☆</span>10,086 pts<i></i><span style="color:#fd8d3c">🔥︎</span>0 week streak</div>
+  </header>
+  <div class="lbar">
+    <a class="back" data-go="course" id="l-back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>Multivariable Calculus</a>
+    <div class="mid">
+      <div class="steppers"><div class="stp"><button aria-label="Previous unit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m15 18-6-6 6-6"/></svg></button>Unit 1<button aria-label="Next unit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        <div class="stp"><button aria-label="Previous lesson"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m15 18-6-6 6-6"/></svg></button>Lesson 2<button aria-label="Next lesson"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+      <div class="lstrip" id="lessonStrip"></div>
+    </div>
+    <button class="next" type="button" id="next">Next <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="lbody">
+    <div class="lmain" id="lmain"></div>
+    <div class="tools" id="tools">
+      <button type="button" data-p="notes" aria-label="Notes"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button type="button" data-p="comments" aria-label="Comments"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="1.6" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+      <button type="button" data-p="questions" aria-label="Questions"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<div class="cursor" id="cursor"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0c2149" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div class="caption" id="caption"></div>
+</div>
+</div>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), vp = $('#vp');
+const params = new URLSearchParams(location.search);
+if (params.has('embed')) document.body.classList.add('embed');
+let scale = 1;
+function fit(){
+  const hideUI = params.has('bare');
+  $('#ui').style.display = hideUI ? 'none' : '';
+  scale = Math.min(vp.clientWidth / 1581, 10);
+  stage.style.transform = `scale(${scale})`;
+  vp.style.height = (1024*scale) + 'px';
+}
+addEventListener('resize', fit); fit();
+
+/* icons */
+const IC = {
+  video:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="#0c2149"/></svg>',
+  article:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0c2149" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>'
+};
+const MODS = [
+  {n:'Prerequisites overview', t:'video', s:'part'},
+  {n:'Vectors and notation', t:'article', s:''},
+  {n:'Dot products', t:'check', s:'done'},
+  {n:'Cross products', t:'video', s:'done part'},
+  {n:'Matrices, intro', t:'article', s:'cur', go:'video'},
+  {n:'Determinants', t:'check', s:'', go:'article'}
+];
+function strip(el, curIdx){
+  el.innerHTML = MODS.map((m,i)=>`<a class="mod ${i===curIdx?'cur':m.s.replace('cur','')}" ${m.go?`data-go="${m.go}"`:''} data-i="${i}" title="${m.n}"><span class="ic">${IC[m.t]}</span><span class="nm">${m.n}</span></a>`).join('');
+}
+strip($('#homeStrip'), 4);
+
+/* course: lessons */
+const LESSONS = [
+  {k:'Lesson 1', n:'Introduction to multivariable calculus', r:[['v','Multivariable functions'],['a','Representing points in 3d'],['v','Introduction to 3d graphs']]},
+  {k:'Lesson 2', n:'Vectors and matrices', r:[['a','Prerequisites overview'],['v','Vectors and notation'],['a','Dot products'],['v','Cross products'],['a','Matrices, intro','video'],['v','Visualizing matrices'],['v','Determinants','article']]},
+  {k:'Lesson 3', n:'Visualizing scalar-valued functions', r:[['v','Contour maps'],['a','Contour maps (article)'],['v','Slices of graphs']]},
+  {k:'Lesson 4', n:'Visualizing vector-valued functions', r:[['v','Parametric curves'],['v','Parametric surfaces'],['v','Vector fields, introduction']]},
+  {k:'Lesson 5', n:'Transformations', r:[['v','Transformations, part 1'],['v','Transformations, part 2'],['v','Transformations, part 3']]},
+  {k:'Lesson 6', n:'Partial derivatives', r:[['v','Partial derivatives, introduction'],['a','Basic partial derivatives']]}
+];
+let li = 1;
+const tabs = $('#tabs');
+tabs.innerHTML = LESSONS.map((l,i)=>`<button type="button" class="tab" data-l="${i}">${l.k}</button>`).join('');
+function showLesson(){
+  tabs.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on', i===li));
+  const L = LESSONS[li], res = $('#res');
+  res.style.opacity = 0;
+  setTimeout(()=>{
+    $('#lname').textContent = L.n;
+    res.innerHTML = L.r.map(([t,n,go])=>`<a ${go?`data-go="${go}"`:''} data-n="${n}"><span class="ricon ${t==='v'?'v':''}">${t==='v'?IC.video:IC.article}</span>${n}</a>`).join('');
+    res.style.opacity = 1;
+  }, 120);
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b && +b.dataset.l !== li){ li = +b.dataset.l; showLesson(); } });
+showLesson();
+const u1 = $('#u1'), tog = $('#u1toggle');
+function setUnit(open){ u1.classList.toggle('open', open); tog.textContent = open ? 'Collapse −' : 'View unit +'; tog.setAttribute('aria-expanded', open); }
+tog.addEventListener('click', ()=>setUnit(!u1.classList.contains('open')));
+// the testing fix: the whole summary opens the unit too
+u1.querySelector('.ti').style.cursor='pointer';
+u1.querySelector('.ti').addEventListener('click', ()=>setUnit(!u1.classList.contains('open')));
+
+/* lesson content */
+const VIDEO = `<div class="bc"><a data-go="course">Unit 1</a><i>›</i><a data-go="course">Lesson 2</a><i>›</i><span>Vectors and Notation</span></div>
+  <h2>Vectors and Matrices: Matrices, intro</h2>
+  <img class="vid" src="../img/video-still.png" alt="Video player paused at 5:11 showing a coordinate grid">
+  <div class="ltabs"><button class="on">Description</button><button>Transcript</button><button>Corrections</button></div>
+  <p>An introduction to multivariable functions, and a welcome to the multivariable calculus content as a whole. Created by Grant Sanderson.</p>`;
+const ARTICLE = `<div class="bc"><a data-go="course">Unit 1</a><i>›</i><a data-go="course">Lesson 2</a><i>›</i><span>Determinants and Matrices</span></div>
+  <h2>Vectors and Matrices: Determinants</h2>
+  <h3>Determinant as a scaling factor</h3>
+  <p>Let’s go through a few examples to get a feel for how the determinant works. Here’s a reminder of what the grid looks like before applying any matrices. The area of the little box starts as <b>1</b>.</p>
+  <img class="grid" src="../img/determinant-grid.png" alt="Grid with unit vectors i-hat and j-hat and a shaded box labeled 4.0">
+  <p>If a matrix stretches things out, then its determinant is greater than <b>1</b>.</p>`;
+let page = 'video';
+function showPage(p){
+  page = p;
+  $('#lmain').innerHTML = p === 'video' ? VIDEO : ARTICLE;
+  strip($('#lessonStrip'), p === 'video' ? 4 : 5);
+  $('#lessonStrip').querySelectorAll('.mod').forEach((m,i)=>{ if(i===0) m.classList.add('dim'); });
+  $('#s-lesson').scrollTop = 0;
+}
+$('#next').addEventListener('click', ()=> page === 'video' ? go('article') : go('course'));
+
+/* side tools */
+const PANELS = {
+  notes:'<h4>Notes</h4><textarea placeholder="Type here">Matrices = functions that move vectors. Columns show where i-hat and j-hat land.</textarea>',
+  comments:'<h4>Comments</h4><div class="chips"><span>Comments</span><span>Questions</span><span>Misc</span></div><div class="q"><b>Ana · 2 days ago</b>The 3Blue1Brown style grid made this click for me.</div><div class="q"><b>Jae · 1 week ago</b>Rewatch at 3:40 for the shear example.</div>',
+  questions:'<h4>Questions</h4><textarea placeholder="Ask a question about this video"></textarea><div class="q"><b>Sam · 3 days ago</b>Why does the order of columns matter?</div>'
+};
+const panel = $('#panel'); let openP = null;
+$('#tools').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+  const p = b.dataset.p; openP = openP === p ? null : p;
+  $('#tools').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x.dataset.p===openP));
+  if (openP){ panel.innerHTML = PANELS[openP]; panel.classList.add('on'); } else panel.classList.remove('on'); });
+
+/* navigation */
+const SCREENS = {home:'#s-home', course:'#s-course', video:'#s-lesson', article:'#s-lesson'};
+function go(to){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  if (to === 'video' || to === 'article') showPage(to);
+  panel.classList.remove('on'); openP = null; $('#tools').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  const s = $(SCREENS[to]); s.classList.add('on'); s.scrollTop = 0;
+}
+stage.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a){ e.preventDefault(); go(a.dataset.go); } });
+
+/* ---------- runthrough ---------- */
+const cur = $('#cursor'), cap = $('#caption');
+let pos = {x:790, y:600}, running = false, token = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function rectOf(el){ const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return {x:(r.left - s.left + r.width/2)/scale, y:(r.top - s.top + r.height/2)/scale}; }
+async function moveTo(sel, dx=0, dy=0){ const el = typeof sel === 'string' ? stage.querySelector(sel) : sel; if(!el) return;
+  const p = rectOf(el); pos = {x:p.x+dx, y:p.y+dy}; cur.style.transform = `translate(${pos.x}px,${pos.y}px)`; await wait(950); return el; }
+async function click(el){ cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); await wait(220); el.click(); await wait(400); }
+function say(t){ cap.textContent = t; cap.classList.toggle('on', !!t); }
+async function scrollScreen(sel, y){ const s = $(sel); const from = s.scrollTop, t0 = performance.now(), d = 700;
+  await new Promise(res => { const step = now => { const k = Math.min(1,(now-t0)/d), e = k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; s.scrollTop = from + (y-from)*e; k<1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); }); }
+async function tour(){
+  const my = ++token; running = true; const ok = () => my === token;
+  go('home'); setUnit(false); li = 1; showLesson(); cur.classList.add('on'); cur.style.transform = `translate(790px,600px)`;
+  say('A returning learner lands on their profile.'); await wait(1800); if(!ok()) return;
+  say('The module strip shows where they are in the lesson. Hover to see each step.');
+  const mods = [...$('#homeStrip').children];
+  for (const i of [0,2,3]) { const m = mods[i]; await moveTo(m); if(!ok()) return; m.classList.add('hov'); await wait(700); m.classList.remove('hov'); }
+  say('One click on Resume goes straight back to where they left off.');
+  await click(await moveTo('#b-resume')); if(!ok()) return;
+  say('The lesson header carries the map: unit, lesson, and every module.'); await moveTo('#lessonStrip', 80, 0); await wait(1500); if(!ok()) return;
+  say('Notes, comments, and questions stay beside the video.');
+  await click(await moveTo('#tools [data-p="notes"]')); await wait(1500); if(!ok()) return;
+  await click(await moveTo('#tools [data-p="questions"]')); await wait(1500); if(!ok()) return;
+  await click($('#tools [data-p="questions"]'));
+  say('Next moves to the following module, an article.'); await click(await moveTo('#next')); await wait(1200); if(!ok()) return;
+  await scrollScreen('#s-lesson', 260); await wait(900); await scrollScreen('#s-lesson', 0); if(!ok()) return;
+  say('The back link returns to the whole course on one screen.'); await click(await moveTo('#l-back')); await wait(1300); if(!ok()) return;
+  say('Opening a unit shows its lessons in place, no new page.'); await click(await moveTo('#u1toggle')); await wait(900); if(!ok()) return;
+  say('Lesson tabs switch what’s inside.'); await click(await moveTo('#tabs .tab:nth-child(3)')); await wait(1100); if(!ok()) return;
+  await click(await moveTo('#tabs .tab:nth-child(2)')); await wait(1000); if(!ok()) return;
+  const det = [...$('#res').children].find(a=>a.dataset.n==='Determinants');
+  say('Any module is one click away.'); await moveTo(det); det.classList.add('hov'); await wait(600); det.classList.remove('hov'); await click(det); await wait(1600); if(!ok()) return;
+  say('And the logo always leads home.'); await click(await moveTo('#s-lesson .brand')); await wait(1600);
+  say(''); cur.classList.remove('on'); running = false;
+  if (params.has('loop') && ok()) { await wait(1200); tour(); }
+}
+$('#play').addEventListener('click', tour);
+$('#restart').addEventListener('click', ()=>{ token++; running=false; say(''); cur.classList.remove('on'); setUnit(false); go('home'); });
+// stop the tour as soon as the viewer clicks anything themselves
+stage.addEventListener('pointerdown', e => { if (running && e.isTrusted){ token++; running=false; say(''); cur.classList.remove('on'); } }, true);
+window.__tour = tour;
+if (params.has('autoplay')) setTimeout(tour, 600);
+})();
+</script>
+</body>
+</html>

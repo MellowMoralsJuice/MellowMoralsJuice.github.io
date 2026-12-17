@@ -442,6 +442,7 @@ body{--pc:#2959A2;--pc-soft:#e8eef8;--pc-ink:#0F213C}
 body.p-say{--pc:#1e6b3f;--pc-soft:#e3efe6;--pc-ink:#173d27}
 body.p-vals{--pc:#1d4a3f;--pc-soft:#fdf3c4;--pc-ink:#1d4a3f;--pc-2:#f06fae}
 body.p-intune{--pc:#343554;--pc-soft:#eef3df;--pc-ink:#343554;--pc-2:#D42362}
+body.p-khan{--pc:#1965F2;--pc-soft:#e6eefd;--pc-ink:#0C2149;--pc-2:#FD8D3C}
 h1,h2,h3,.brand,.note h3,.shcard h3,.quote,.stat .n,.tbox .n,.sit,.find h3,.next .card h3,.dirs h3,.h19{font-family:'BBH Bartle','Arial Black',sans-serif}
 h1{font-size:clamp(26px,2.9vw,40px);line-height:1.15}
 h2{font-size:clamp(21px,2.2vw,30px);line-height:1.2}

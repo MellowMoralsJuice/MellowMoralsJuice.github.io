@@ -154,9 +154,57 @@ html #trailFig{background:rgba(255,255,255,.6);border:1px solid var(--edge)}
 .jump span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.js .bars:not(.in) .fill,.js .hist:not(.in) div{transform:none}.js .lk:not(.in) .dot{transform:translate(-50%,0)}.drawin{stroke-dashoffset:0}.h-ask .typ{width:auto!important;border:0}}
-.ledecard{padding:24px 28px;margin:0 0 24px;max-width:780px}
-.qcard{margin-top:40px;padding:24px 28px}
-.hfhero .jump{margin:8px 0 0}
+.ledecard{max-width:780px}
+/* spacing: every gap comes from --s1..--s5, the same rules as case.css */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:88px}
+.cw-shell{gap:var(--s4)!important}
+.cw-side{gap:var(--s3)!important;padding:40px 0 40px 24px!important}
+.cw-role{padding:32px 32px 28px!important}
+.cw-role .l{margin:var(--s2) 0 var(--s1)!important}
+.cw-role .s{margin:0 0 var(--s2)!important}
+html body .cw-main .band{padding:0 0 var(--s5)!important}
+html body .cw-main .hfhero{padding-top:32px!important}
+html body .cw-main .wrap{padding-right:var(--s3)}
+/* labels, headings, text */
+html body .cw-main .ch{margin:0 0 var(--s2)!important}
+html body .cw-main :is(h1,h2){margin:0 0 var(--s3)!important}
+html body .cw-main h3{margin:0 0 var(--s1)!important}
+html body .cw-main :is(div,section)>h3:not(:first-child){margin-top:var(--s4)!important}
+html body .cw-main p{margin:0 0 var(--s2)!important}
+html body .cw-main :is(.card,.decide,.why,.pp,.gf,.mem) > :last-child{margin-bottom:0!important}
+html body .cw-main .ledecard{margin:0 0 var(--s3)!important;padding:var(--s3)!important}
+html body .cw-main .jump{margin:0!important}
+/* cards */
+html body .cw-main :is(.card,.gf,.why){padding:var(--s3)!important}
+html body .cw-main .idea{padding:var(--s2)!important}
+html body .cw-main .decide{padding:var(--s2) var(--s3)!important;margin:var(--s3) 0 0!important}
+html body .cw-main blockquote{padding:var(--s2) var(--s3)!important;margin:0 0 var(--s2)!important}
+/* grids: 16 between cards, 24 above, 40 between columns of prose */
+html body .cw-main :is(.ideas,.papers,.nx,.team,.gl-feat,.method,.readout,.bars,.lk,.steps,.ledger){gap:var(--s2)!important;margin-top:var(--s3)!important}
+html body .cw-main .bars{gap:var(--s1)!important}
+html body .cw-main :is(.two,.fin,.flow,.noise,.gl-below){gap:var(--s4)!important}
+html body .cw-main :is(.two,.fin,.flow,.noise){margin-top:var(--s3)!important}
+html body .cw-main .two + .two{margin-top:var(--s4)!important}
+html body .cw-main .noise{margin-top:var(--s4)!important}
+html body .cw-main .gl-grid{margin-top:var(--s3)!important}
+html body .cw-main .gl-below{margin-top:var(--s4)!important}
+html body .cw-main .qcard{margin-top:var(--s4)!important}
+/* controls: 8 between buttons, 24 below a row */
+html body .cw-main .row{gap:var(--s1)!important}
+html body .cw-main .row + .row{margin-top:var(--s1)!important}
+html body .cw-main :is(#goalBtns,#lvlBtns,.sim-ctl,.ph-tabs){margin-top:var(--s2)!important}
+html body .cw-main #visitBtns,html body .cw-main #qBtns{margin-bottom:var(--s3)!important}
+html body .cw-main .sim-ctl{gap:var(--s1)!important}
+html body .cw-main .sim-cap{margin-top:var(--s1)!important}
+html body .cw-main .why{margin-top:var(--s2)!important}
+/* captions sit 16 below what they describe */
+html body .cw-main :is(.small,.ph-cap){margin-top:var(--s2)!important}
+html body .cw-main label.small{display:block;margin:var(--s2) 0 0!important}
+html body .cw-main .snap{margin-top:var(--s3)!important}
+html body .cw-main .snap dl{gap:var(--s1) var(--s2)!important;margin-top:var(--s2)!important}
+html body .cw-main .method div{padding-top:var(--s1)!important}
+html body .cw-main div.snap>h3:not(:first-child){margin:var(--s1) 0 0!important}
+html body .cw-main .snap .date{margin:0!important}
 </style>
 </head>
 <body>

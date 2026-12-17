@@ -73,21 +73,53 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    radial-gradient(38vw 38vw at 95% 45%,rgba(186,191,237,.4),transparent 70%),
    radial-gradient(circle,#d2dbe9 1.1px,transparent 1.3px) 0 0/22px 22px,#f6f8fc}
 .cw-shell{grid-template-columns:340px minmax(0,1fr);gap:24px;max-width:1480px}
+@media(max-width:900px){.cw-shell{grid-template-columns:minmax(0,1fr);gap:0}.cw-side{position:static;height:auto;padding:24px}.wrap{padding:0 20px}}
 .cw-side{border-right:0;padding-top:40px}
 .cw-role{border:1px solid var(--edge);border-top:4px solid var(--pc);background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow)}
 .cw-role .l,.cw-role a{color:var(--pc)}
 .band,.alt{background:transparent}
 .band{padding:clamp(28px,4vw,56px) 0 clamp(36px,5vw,72px)}
 .wrap{max-width:1100px;margin:0;padding-right:max(24px,3vw)}
-/* type: BBH Bartle for headings, Courier Prime for everything else */
-html h1,html h2,html h3,html .big,html .method b,html .readout b,html .snap h3,html .idea b,html .decide b,html .scr-h,html .gf h3,html .steps button b,html .mem .av{font-family:'BBH Bartle','Arial Black',sans-serif!important;font-weight:400!important;letter-spacing:0}
-html h3{font-size:17px;line-height:1.3}
-html .snap h3{font-size:22px}html .idea b{font-size:15px}html .decide b{font-size:15px;margin-bottom:4px}
-html .method b{font-size:30px}html .readout b{font-size:28px}html .big{font-size:clamp(56px,7vw,92px)}
-html .ch,html .snap .date{font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
-html .hero .sub{font-family:'Courier Prime',monospace;font-weight:400;font-size:clamp(18px,1.6vw,21px);line-height:1.4}
-html p,html li,html dd,html dt,html .bar,html .small,html blockquote,html .idea,html .why{font-family:'Courier Prime',monospace}
-html .small{font-size:13.5px}
+/* type: the same scale as the other case studies (case.css)
+   h1 40 · h2 30 · h3 19 · card titles 15 (BBH Bartle) · lede 18.5 · body 16.5 · card text 15 · labels and captions 13.5 (Courier Prime) */
+:root{--ink:#0F213C;--mute:#44587a}
+html body{font-family:'Courier Prime','Courier New',monospace;font-size:16.5px;line-height:1.65;color:var(--ink)}
+html body .cw-main :is(h1,h2,h3){font-family:'BBH Bartle','Arial Black',sans-serif!important;font-weight:400!important;color:var(--ink);text-wrap:balance}
+html body .cw-main h1{font-size:clamp(26px,2.9vw,40px)!important;line-height:1.15!important;letter-spacing:-.2px!important;margin:0 0 24px!important;white-space:normal!important}
+html body .cw-main h2{font-size:clamp(21px,2.2vw,30px)!important;line-height:1.2!important;letter-spacing:-.15px!important;margin:0 0 24px!important}
+html body .cw-main h3{font-size:19px!important;line-height:23.75px!important;letter-spacing:-.1px!important;margin:0 0 8px!important}
+html body .cw-main :is(.card h3,.pp h3,.nx h3,.mem h3,.gf h3,.why h3){font-size:15px!important;line-height:19.5px!important}
+html body .cw-main :is(p,li,dd,blockquote,.idea,.bar,.lkrow .q,.sim-cap,.lg button,.steps button){font-family:'Courier Prime','Courier New',monospace!important}
+html body .cw-main :is(section,header) p{font-size:16.5px;line-height:1.65;color:var(--mute);max-width:62ch}
+html body .cw-main p strong,html body .cw-main p em{color:var(--ink)}
+html body .cw-main .ledecard .lede,html body .cw-main .lede{font-size:18.5px!important;line-height:1.6!important;color:var(--ink)!important;margin:0!important;max-width:none}
+html body .cw-main :is(.card p,.pp p,.nx p,.gf p,.mem li,.why p,.decide){font-size:15px!important;line-height:24.75px!important;color:var(--mute)}
+html body .cw-main :is(.small,.small.mute,label.small,.ph-cap,.sim-hint,.pp .src,.ticks,.hl,.method div,.lg.head){font-size:13.5px!important;line-height:22px!important;color:var(--mute)!important;font-weight:400}
+html body .cw-main :is(div,section)>h3:not(:first-child){margin-top:36px!important}
+html body .cw-main #glass{font-family:Barlow,system-ui,sans-serif;font-size:15px;line-height:1.45}
+/* labels: bold, project colour, never uppercase */
+html body .cw-main :is(.ch,.decide b,.idea .t,.gf .n,.gf .ev,.sim-cap b,.snap .date,.snap dt){font-family:'Courier Prime',monospace!important;font-size:13.5px!important;line-height:22px!important;font-weight:700!important;letter-spacing:normal!important;text-transform:none!important;color:var(--pc)!important}
+html body .cw-main .ch{margin:0 0 8px!important}
+html body .cw-main .decide b{display:block;margin:0 0 4px}
+html body .cw-main :is(.snap dt,.snap dt){color:var(--ink)!important}
+html body .cw-main :is(.idea.back .t,.idea.back .t){color:var(--blue)!important}
+html body .cw-main .snap dd{font-size:15px;line-height:24.75px;color:var(--mute)}
+html body .cw-main .snap h3{font-size:19px!important}
+/* numbers: BBH Bartle in the project colour */
+html body .cw-main .method b{font-family:'BBH Bartle',sans-serif!important;font-weight:400!important;font-size:40px!important;line-height:44px!important;color:var(--pc);margin-bottom:4px}
+html body .cw-main .big{font-family:'BBH Bartle',sans-serif!important;font-weight:400!important;font-size:64px!important;line-height:64px!important;color:var(--pc)}
+html body .cw-main .big .mute{font-size:24px!important;color:var(--mute)}
+html body .cw-main .readout b{font-family:'BBH Bartle',sans-serif!important;font-weight:400!important;font-size:30px!important;color:var(--ink)}
+/* cards and lists */
+html body .cw-main .idea b{font-family:'BBH Bartle',sans-serif!important;font-weight:400!important;font-size:15px!important;line-height:19.5px!important;color:var(--ink);margin-bottom:6px}
+html body .cw-main .idea{font-size:14.5px!important;line-height:1.5!important;color:var(--mute)}
+html body .cw-main .pp .took{color:var(--ink)!important;font-weight:700}
+html body .cw-main :is(blockquote,.bar,.lkrow .q){font-size:15px!important;line-height:24.75px!important;color:var(--ink)}
+html body .cw-main :is(button,.lg button,.steps button){font-size:15px!important;line-height:1.4!important}
+html body .cw-main .steps button b{font-family:'Courier Prime',monospace!important;font-size:15px!important;font-weight:700!important}
+html body .cw-main .sim-cap{font-size:15px;line-height:24.75px;color:var(--mute)}
+/* sidebar card: same sizes as the other case studies */
+.cw-role .b{font-size:22px!important}.cw-role .s{font-size:15.5px!important;line-height:1.5}
 /* glass cards and quiet controls, like the other case studies */
 html .card,html .decide,html blockquote,html .readout div{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow);border-radius:20px}
 html .decide{border-left:3px solid var(--pc);border-radius:0 20px 20px 0}
@@ -122,6 +154,9 @@ html #trailFig{background:rgba(255,255,255,.6);border:1px solid var(--edge)}
 .jump span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.js .bars:not(.in) .fill,.js .hist:not(.in) div{transform:none}.js .lk:not(.in) .dot{transform:translate(-50%,0)}.drawin{stroke-dashoffset:0}.h-ask .typ{width:auto!important;border:0}}
+.ledecard{padding:24px 28px;margin:0 0 24px;max-width:780px}
+.qcard{margin-top:40px;padding:24px 28px}
+.hfhero .jump{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -152,16 +187,13 @@ nav.toc a:hover{background:var(--alt)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.snap dl{grid-template-columns:minmax(0,1fr)}.snap dt{margin-top:6px}}
 </style>
-<header class="band" style="padding-bottom:28px"><div class="wrap hero">
-  <div>
-    <div class="ch">COGS 123 Social Computing · Team 9, ACES · Fall 2026</div>
-    <h1>HOLO-FIT</h1>
-    <div class="sub">Learning the gym from people a few weeks ahead of you, without interrupting anyone.</div>
-    <p>We started with a Pokémon GO for weightlifting and ended with something quieter: AR glasses and a companion app that put beginners in a group chasing the same goal, and show them what people at their stage found useful.</p>
-    <p class="mute">This page is the trail we left getting there. Drag through the quarter to see what we believed at each point.</p>
-    <a class="jump" href="#glance">See the final design <span>↓</span></a>
-  </div>
-  <div class="card">
+<header class="band hfhero"><div class="wrap">
+  <div class="ch">COGS 123 Social Computing · Team 9 · Fall 2026</div>
+  <h1>Learning the gym from people a few weeks ahead of you, without interrupting anyone</h1>
+  <div class="card ledecard"><p class="lede">We started with a Pokémon GO for weightlifting and ended with something quieter: AR glasses and a companion app that put beginners in a group chasing the same goal, and show them what people at their stage found useful.</p></div>
+  <p>This page is the trail we left getting there. Drag through the quarter to see what we believed at each point, or skip to the final design.</p>
+  <a class="jump" href="#glance">See the final design <span>↓</span></a>
+  <div class="card qcard">
     <div class="fig" id="qFig"><svg id="qSvg" role="img" aria-label="Timeline of the quarter with project milestones"></svg></div>
     <label for="qr" class="small mute">Drag through the quarter</label>
     <input id="qr" type="range" min="0" max="6" value="0" step="1">
@@ -368,10 +400,10 @@ nav.toc a:hover{background:var(--alt)}
       <div class="ph-cap">The companion app, redrawn from the prototype</div>
     </div>
   <div class="gl-feat">
-    <div class="gf"><div class="n">01</div><h3>Tips from your stage</h3><p>You only see tips from your goal group, sorted by where you are on it. Prototype 1's pile of tips becomes a short list.</p><div class="ev">Fixed the overload testers flagged in round 1</div></div>
-    <div class="gf"><div class="n">02</div><h3>Equipment trails</h3><p>Scan a machine and see where people on your path went next.</p><div class="ev">4 of 4 testers picked it as most helpful</div></div>
-    <div class="gf"><div class="n">03</div><h3>Questions for your group</h3><p>Only people chasing the same goal see your question. It fades unless someone keeps it.</p><div class="ev">Round 1 questions vanished before anyone answered</div></div>
-    <div class="gf"><div class="n">04</div><h3>Same-goal tags</h3><p>A quiet tag over anyone in the room on your goal, with wave or ask. A door, not a demand.</p><div class="ev">For the 26 of 28 who won't interrupt a workout</div></div>
+    <div class="gf"><h3>Tips from your stage</h3><p>You only see tips from your goal group, sorted by where you are on it. Prototype 1's pile of tips becomes a short list.</p><div class="ev">Fixed the overload testers flagged in round 1</div></div>
+    <div class="gf"><h3>Equipment trails</h3><p>Scan a machine and see where people on your path went next.</p><div class="ev">4 of 4 testers picked it as most helpful</div></div>
+    <div class="gf"><h3>Questions for your group</h3><p>Only people chasing the same goal see your question. It fades unless someone keeps it.</p><div class="ev">Round 1 questions vanished before anyone answered</div></div>
+    <div class="gf"><h3>Same-goal tags</h3><p>A quiet tag over anyone in the room on your goal, with wave or ask. A door, not a demand.</p><div class="ev">For the 26 of 28 who won't interrupt a workout</div></div>
   </div>
   </div>
   <p class="small mute" style="margin-top:18px">The glasses view is a simulation drawn for this page. Tips, people and the flagged tip are the seeded content from the final prototype. The full story of how we got here starts below.</p>

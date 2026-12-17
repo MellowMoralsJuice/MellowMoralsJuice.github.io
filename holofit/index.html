@@ -62,6 +62,59 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 .cw-main p,.cw-main li,.cw-main .small{font-family:'Courier Prime','Courier New',monospace}
 @media(max-width:900px){.cw-shell{grid-template-columns:minmax(0,1fr)}.cw-side{position:static;height:auto;border-right:0}.cw-main nav.toc{display:flex}}
 </style>
+<style>
+/* ---------- Motion layer ---------- */
+html{scroll-behavior:smooth}
+section[id],header{scroll-margin-top:12px}
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+/* paper grain, like the stone background in print case studies */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.035}}
+/* reading progress */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:101;background:transparent;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+/* reveal on scroll (only when JS is running) */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-s{opacity:0;transform:scale(.97);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .rv-s.in{opacity:1;transform:none}
+/* bars grow in once seen */
+.fill{transform-origin:0 50%;transition:width .5s var(--ease),transform 1.1s var(--ease)}
+.js .bars:not(.in) .fill{transform:scaleX(0)}
+.js .bars .bar:nth-child(n) .fill{transition-delay:calc(var(--i,0)*60ms)}
+.hist div{transition:height .5s var(--ease),transform 1s var(--ease);transform-origin:50% 100%}
+.js .hist:not(.in) div{transform:scaleY(0)}
+.js .lk:not(.in) .dot{transform:translate(-50%,0) scale(0)}
+.dot{transition:transform .6s cubic-bezier(.3,1.5,.5,1),left .4s}
+.mean{transition:left .6s var(--ease)}
+/* hover depth on cards */
+.card,.decide,blockquote{transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.card:hover,.pp:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(15,33,60,.45)}
+button{transition:background .25s,color .25s,border-color .25s,transform .15s}
+button:active{transform:scale(.97)}
+/* content that re-renders fades in instead of snapping */
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.swap>*{animation:up .5s var(--ease) both}
+.swap>*:nth-child(2){animation-delay:.05s}.swap>*:nth-child(3){animation-delay:.1s}.swap>*:nth-child(4){animation-delay:.15s}.swap>*:nth-child(5){animation-delay:.2s}.swap>*:nth-child(6){animation-delay:.25s}.swap>*:nth-child(n+7){animation-delay:.3s}
+.ipad{transition:background .6s,color .6s}
+/* svg figures */
+.drawin{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.popin{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+#noiseSvg circle{transition:opacity .4s}
+/* sidebar: a sliding marker instead of a jumping highlight */
+.cw-map{position:relative}
+.cw-map .mk{position:absolute;left:-1px;top:0;width:calc(100% + 1px);border-radius:0 10px 10px 0;background:color-mix(in srgb,#e2452f 14%,transparent);box-shadow:inset 3px 0 0 #e2452f;transition:transform .55s var(--ease),height .55s var(--ease),opacity .3s;pointer-events:none;opacity:0}
+.cw-map a{position:relative;z-index:1;transition:color .3s}
+.cw-map a.on{background:none!important;box-shadow:none!important}
+/* hero jump link */
+.jump{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-family:'Courier Prime',monospace;transition:transform .3s var(--ease),box-shadow .3s}
+.jump:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.jump span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .rv-s{opacity:1;transform:none}.js .bars:not(.in) .fill,.js .hist:not(.in) div{transform:none}.drawin{stroke-dashoffset:0}.js .lk:not(.in) .dot{transform:translate(-50%,0)}.h-ask .typ{width:auto!important;border:0}}
+</style>
 </head>
 <body>
 <div class="cw-shell"><aside class="cw-side">
@@ -73,7 +126,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 <div class="l">Methods</div><p>Survey (n = 28), literature review, two rounds of prototype testing</p>
 <p class="lk"><a href="https://github.com/MellowMoralsJuice/ACES-Social-Computing-Project">Prototype repo →</a></p></div>
 <ol class="cw-map" id="cwmap">
-<li><a href="#ideas">1 · Ideas</a></li><li><a href="#research">2 · Research</a></li><li><a href="#proto1">3 · Prototype 1</a></li><li><a href="#synth">4 · What we changed</a></li><li><a href="#final">5 · Final design</a></li><li><a href="#proto2">6 · Prototype 2</a></li><li><a href="#next">7 · What's next</a></li><li><a href="#team">Team</a></li>
+<li><a href="#glance">0 · At a glance</a></li><li><a href="#ideas">1 · Ideas</a></li><li><a href="#research">2 · Research</a></li><li><a href="#proto1">3 · Prototype 1</a></li><li><a href="#synth">4 · What we changed</a></li><li><a href="#final">5 · Final design</a></li><li><a href="#proto2">6 · Prototype 2</a></li><li><a href="#next">7 · What's next</a></li><li><a href="#team">Team</a></li>
 </ol></aside><div class="cw-main">
 
 
@@ -98,6 +151,7 @@ nav.toc a:hover{background:var(--alt)}
     <div class="sub">Learning the gym from people a few weeks ahead of you, without interrupting anyone.</div>
     <p>We started with a Pokémon GO for weightlifting and ended with something quieter: AR glasses and a companion app that put beginners in a group chasing the same goal, and show them what people at their stage found useful.</p>
     <p class="mute">This page is the trail we left getting there. Drag through the quarter to see what we believed at each point.</p>
+    <a class="jump" href="#glance">See the final design <span>↓</span></a>
   </div>
   <div class="card">
     <div class="fig" id="qFig"><svg id="qSvg" role="img" aria-label="Timeline of the quarter with project milestones"></svg></div>
@@ -106,7 +160,218 @@ nav.toc a:hover{background:var(--alt)}
     <div class="snap" aria-live="polite" id="snap"></div>
   </div>
 </div></header>
-<nav class="toc" aria-label="Chapters"><a href="#ideas">1 Ideas</a><a href="#research">2 Research</a><a href="#proto1">3 Prototype 1</a><a href="#synth">4 What we changed</a><a href="#final">5 Final design</a><a href="#proto2">6 Prototype 2</a><a href="#next">7 What's next</a><a href="#team">Team</a></nav>
+<style>
+/* ---------- At a glance: the final design ---------- */
+.gl-sec{background:#0b0f17;color:#f5f7fb;--line:rgba(255,255,255,.16);--mute:#bcc5d6;--card:#161d2c}
+.gl-sec .ch{color:#f2c178}
+.gl-sec p{color:#d8deea}
+.gl-grid{margin-top:22px}
+.gl-below{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:40px}
+.gl-below .gl-feat{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){.gl-below{grid-template-columns:minmax(0,1fr)}.gl-below .gl-feat{grid-template-columns:minmax(0,1fr)}}
+
+/* the lens */
+.sim{position:relative;aspect-ratio:16/8.4;border-radius:34px;background:#06070a;padding:14px 26px 10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.sim-lens{position:relative;width:100%;height:100%;border-radius:30px 30px 46px 46px/28px 28px 42px 42px;overflow:hidden;isolation:isolate;background:#1a2130}
+.sim-bridge{position:absolute;left:50%;bottom:0;width:20%;height:26px;transform:translateX(-50%);background:#06070a;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:9;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.sim-scene{position:absolute;inset:-6%;width:112%;height:112%}
+.sim-scene g.l{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sim-fx{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(117deg,transparent 20%,rgba(255,255,255,.07) 28%,rgba(255,255,255,.02) 34%,transparent 42%,transparent 70%,rgba(255,255,255,.035) 75%,transparent 81%),radial-gradient(ellipse 78% 88% at 50% 50%,transparent 58%,rgba(3,5,10,.25) 82%,rgba(3,5,10,.55) 100%),rgba(110,165,255,.05)}
+.sim-edge{position:absolute;inset:0;z-index:8;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1.5px 0 rgba(255,255,255,.24),inset 0 0 26px rgba(0,0,0,.5)}
+.sim-boot{position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(185,166,255,.35),rgba(6,7,10,1) 70%);opacity:0}
+.sim[data-step="0"] .sim-boot{animation:boot 1.6s ease-out both}
+@keyframes boot{0%{opacity:1}55%{opacity:.6}100%{opacity:0}}
+
+/* the HUD that stays fixed to your eye */
+.hud2{position:absolute;inset:0;z-index:6;pointer-events:none;font:13px/1.35 Barlow,system-ui,sans-serif;color:#f5f7fb}
+.hp{position:absolute;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(11,15,24,.62);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 26px rgba(140,190,255,.1)}
+.h-tl{top:4%;left:3.2%;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chip2{border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}.h-tl .chip2{position:static}
+.chip2.lav{color:#dcd2ff}
+.h-st{top:4.5%;right:3.5%;display:flex;gap:8px;align-items:center;font-size:12px;color:#bcc5d6;font-variant-numeric:tabular-nums}
+.h-st i{width:7px;height:7px;border-radius:50%;background:#62e39a;box-shadow:0 0 8px #62e39a}
+.h-crumbs{right:3%;top:50%;margin-top:-24px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-color:rgba(242,193,120,.35);box-shadow:0 10px 30px rgba(0,0,0,.36),0 0 26px rgba(242,193,120,.16);font-weight:700;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.h-crumbs b{background:#f2c178;color:#2a1a05;border-radius:999px;padding:2px 8px;font-size:12px}
+.sim[data-step="2"] .h-crumbs{transform:scale(.94);opacity:.7}
+.h-tips{left:3%;top:19%;width:min(42%,330px);padding:10px 12px;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sim[data-step="2"] .h-tips{opacity:1;transform:none}
+.h-tips .lb{font-size:11px;font-weight:600;color:#bcc5d6;letter-spacing:.02em;margin:2px 0 4px}
+.h-tip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:6px 9px;margin-top:5px;font-size:12px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.h-tip b{color:#f2c178}.h-tip.flag{border-color:#ffb86b}.h-tip.flag em{display:block;font-style:normal;color:#ffb86b;font-size:11px;margin-top:2px}
+.sim[data-step="2"] .h-tip{opacity:1;transform:none}
+.sim[data-step="2"] .h-tip:nth-child(3){transition-delay:.15s}.sim[data-step="2"] .h-tip:nth-child(4){transition-delay:.3s}.sim[data-step="2"] .h-tip:nth-child(6){transition-delay:.45s}
+.h-ask{left:50%;bottom:9%;width:min(58%,420px);transform:translate(-50%,20px);opacity:0;padding:10px 12px;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sim[data-step="5"] .h-ask{opacity:1;transform:translate(-50%,0)}
+.h-ask .lb{font-size:11px;color:#bcc5d6;font-weight:600}
+.h-ask .typ{font-size:13px;margin:3px 0 6px;white-space:nowrap;overflow:hidden;border-right:2px solid #b9a6ff;width:0}
+.sim[data-step="5"] .typ{animation:type 1.6s steps(40) .4s forwards,caret .8s step-end infinite}
+@keyframes type{to{width:100%}}@keyframes caret{50%{border-color:transparent}}
+.h-ask .row2{display:flex;gap:8px;font-size:11.5px;color:#bcc5d6;align-items:center}
+.h-ask .row2 span{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 9px}
+.h-ask .row2 .go{background:#b9a6ff;color:#1a1133;border-color:#b9a6ff;font-weight:700}
+
+/* things pinned in the room (they move with the scene) */
+.pin{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6) translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.sim[data-step="1"] .pin,.sim[data-step="2"] .pin,.sim[data-step="3"] .pin,.sim[data-step="4"] .pin,.sim[data-step="5"] .pin{opacity:1;transform:none}
+.pin:nth-of-type(2){transition-delay:.18s}.pin:nth-of-type(3){transition-delay:.36s}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.holo{opacity:0;transition:opacity .8s}
+.sim[data-step="3"] .holo,.sim[data-step="4"] .holo,.sim[data-step="5"] .holo{opacity:1}
+.ptag{opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%;transform:translateY(12px)}
+.sim[data-step="4"] .ptag,.sim[data-step="5"] .ptag{opacity:1;transform:none}
+
+/* controls */
+.sim-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.sim-ctl button{background:transparent;color:#d8deea;border:1.5px solid rgba(255,255,255,.18);font-size:14px;min-height:40px;padding:6px 14px;position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s}
+.sim-ctl button[aria-pressed=true]{background:#f5f7fb;color:#0b0f17;border-color:#f5f7fb}
+.sim-ctl button .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#e2452f}
+.sim-ctl button[aria-pressed=true] .bar{animation:fillbar var(--dur,4s) linear forwards}
+.sim.paused~.sim-ctl button .bar,.paused-ctl button .bar{animation-play-state:paused!important}
+@keyframes fillbar{to{width:100%}}
+.sim-ctl .pp{margin-left:auto;border-style:dashed}
+.sim-cap{min-height:3.2em;margin-top:10px;font-size:15.5px;color:#d8deea}
+.sim-cap b{color:#f2c178;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;margin-right:6px}
+.sim-hint{font-size:13px;color:#8d97ab;margin-top:4px}
+
+/* companion app */
+.phone{width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/18.5;border-radius:40px;border:10px solid #06070a;background:#f3f1ec;color:#17181a;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:20px;border-radius:999px;background:#06070a;transform:translateX(-50%);z-index:3}
+.scr{position:absolute;inset:0;padding:44px 14px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);font:13px/1.35 Barlow,system-ui,sans-serif}
+.scr.on{opacity:1;transform:none}
+.scr .hh{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;line-height:1.05}
+.scr .k{font-size:11px;font-weight:600;color:#5d5f63}
+.scr .pn{background:#fff;border:1px solid #dcd8cf;border-radius:13px;padding:8px 10px}
+.scr .pn.sel{border:2px solid #e2452f}
+.scr .tg{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#b9a6ff;color:#1a1133;font-weight:600}
+.scr .mini{height:8px;border-radius:99px;background:#e2ded5;overflow:hidden}.scr .mini i{display:block;height:100%;background:#e2452f;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.scr.on .mini i{width:var(--w)}
+.ph-tabs{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.ph-tabs button{background:transparent;color:#d8deea;border:1.5px solid rgba(255,255,255,.18);font-size:13.5px;min-height:38px;padding:4px 12px}
+.ph-tabs button[aria-pressed=true]{background:#f5f7fb;color:#0b0f17}
+.ph-cap{text-align:center;font-size:13.5px;color:#8d97ab;margin-top:8px}
+
+/* the four ideas */
+.gl-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:34px}
+.gf{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 18px;background:rgba(255,255,255,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.gf:hover{transform:translateY(-4px);background:rgba(255,255,255,.07);border-color:rgba(242,193,120,.4)}
+.gf .n{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#f2c178;font-size:15px}
+.gf h3{font-size:22px;margin:4px 0 6px;color:#f5f7fb}
+.gf p{font-size:14.5px;margin:0}
+.gf .ev{margin-top:10px;font-size:13px;color:#f2c178;font-weight:600}
+@media(max-width:640px){.sim{padding:8px 12px 6px;border-radius:22px;aspect-ratio:4/3.3}.sim-lens{border-radius:20px 20px 30px 30px}.h-tips{width:62%;top:22%}.h-tips .h-tip:nth-child(6){display:none}.h-st span{display:none}.h-ask{width:84%}.hud2{font-size:11.5px}.h-tip{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.sim-scene g.l{transition:none}}
+</style>
+<section class="band gl-sec" id="glance"><div class="wrap">
+  <div class="ch">The final design at a glance</div>
+  <h2>What HOLO-FIT ended up being</h2>
+  <p>AR glasses for in the gym, and a companion app for everything around the workout. You join a goal group, say where you're starting, and see what people a few weeks ahead of you found useful. <span id="lookHint">Move your cursor over the lens to look around the room.</span></p>
+  <div class="gl-grid">
+    <div>
+      <div class="sim" id="sim" data-step="0" aria-label="Simulated view through the HOLO-FIT glasses at the deadlift platform" role="img">
+        <div class="sim-lens">
+          <svg class="sim-scene" viewBox="30 110 940 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3448"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
+              <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#15130f"/></linearGradient>
+              <radialGradient id="lamp" cx=".5" cy=".2" r=".5"><stop offset="0" stop-color="#fff6dd" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dd" stop-opacity="0"/></radialGradient>
+              <linearGradient id="holoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a6ff" stop-opacity=".95"/><stop offset="1" stop-color="#b9a6ff" stop-opacity=".25"/></linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- far: walls, windows, racks, another member -->
+            <g class="l" data-d="10">
+              <rect x="-80" y="-40" width="1160" height="380" fill="url(#wall)"/>
+              <g fill="#3a4560" opacity=".7"><rect x="60" y="60" width="150" height="110" rx="6"/><rect x="240" y="60" width="150" height="110" rx="6"/><rect x="760" y="60" width="150" height="110" rx="6"/></g>
+              <g fill="#8fb0d8" opacity=".12"><rect x="70" y="70" width="130" height="90"/><rect x="250" y="70" width="130" height="90"/><rect x="770" y="70" width="130" height="90"/></g>
+              <rect x="-80" y="300" width="1160" height="8" fill="#11151f"/>
+              <!-- squat rack -->
+              <g stroke="#11151f" stroke-width="9" fill="none"><path d="M90 320V170M180 320V170M90 180H180M80 230H190"/></g>
+              <!-- dumbbell rack -->
+              <g fill="#11151f"><rect x="560" y="268" width="170" height="10" rx="3"/><rect x="570" y="278" width="8" height="40"/><rect x="712" y="278" width="8" height="40"/></g>
+              <g fill="#0c0f16"><circle cx="585" cy="262" r="8"/><circle cx="615" cy="262" r="8"/><circle cx="645" cy="262" r="9"/><circle cx="675" cy="262" r="9"/><circle cx="705" cy="262" r="10"/></g>
+              <!-- Maya, a same-goal member across the room -->
+              <g fill="#0e121b" transform="translate(-205 40)"><circle cx="850" cy="196" r="15"/><path d="M832 214q18-8 36 0l6 70h-14l-4 40h-12l-2-40-4 40h-12l-4-40h-14z"/></g>
+              <g transform="translate(-205 40)"><g class="ptag">
+                <rect x="762" y="128" width="184" height="44" rx="14" fill="rgba(11,15,24,.72)" stroke="#b9a6ff" stroke-opacity=".7"/>
+                <text x="786" y="146" font-size="12" fill="#dcd2ff" font-weight="700" font-family="Barlow,sans-serif">Same goal as you</text>
+                <text x="786" y="162" font-size="11.5" fill="#bcc5d6" font-family="Barlow,sans-serif">Maya · week 7 · Wave · Ask</text>
+                <path d="M846 172l4 8 4-8" fill="rgba(11,15,24,.72)" stroke="#b9a6ff" stroke-opacity=".7"/>
+              </g></g>
+            </g>
+            <!-- near: the platform, the bar, breadcrumbs, the hologram -->
+            <g class="l" data-d="26">
+              <rect x="-80" y="306" width="1160" height="260" fill="url(#floor)"/>
+              <ellipse cx="470" cy="300" rx="420" ry="190" fill="url(#lamp)"/>
+              <path d="M250 352L700 352L780 470L170 470Z" fill="#3b3128" stroke="#4d4033" stroke-width="2"/>
+              <path d="M360 352L330 470M590 352L620 470" stroke="#2c241d" stroke-width="3"/>
+              <!-- barbell -->
+              <rect x="268" y="398" width="410" height="7" rx="3.5" fill="#b9bcc4"/>
+              <g fill="#0c0d10" stroke="#2a2d35" stroke-width="2"><rect x="292" y="360" width="24" height="84" rx="5"/><rect x="318" y="370" width="14" height="64" rx="4"/><rect x="614" y="370" width="14" height="64" rx="4"/><rect x="630" y="360" width="24" height="84" rx="5"/></g>
+              <!-- hologram: a ghost of Aisha doing the hinge -->
+              <g class="holo" filter="url(#glow)">
+                <ellipse cx="470" cy="452" rx="70" ry="10" fill="#b9a6ff" opacity=".25"/>
+                <g transform="translate(470 330)" stroke="#b9a6ff" stroke-opacity=".8" stroke-width="8" stroke-linecap="round" fill="none">
+                  <path d="M0 0L-6 120M0 0L6 120"/>
+                  <g><animateTransform attributeName="transform" type="rotate" values="0;58;58;0;0" keyTimes="0;.38;.55;.9;1" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1;.45 0 .25 1;0 0 1 1"/>
+                    <path d="M0 0L0 -82"/>
+                    <circle cx="0" cy="-102" r="15" fill="#b9a6ff" fill-opacity=".5" stroke-width="2"/>
+                    <g transform="translate(0 -76)"><g><animateTransform attributeName="transform" type="rotate" values="0;-58;-58;0;0" keyTimes="0;.38;.55;.9;1" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1;.45 0 .25 1;0 0 1 1"/>
+                      <path d="M0 0L0 70"/><circle cx="0" cy="72" r="17" fill="#b9a6ff" fill-opacity=".35" stroke-width="3"/>
+                    </g></g>
+                  </g>
+                </g>
+                <text x="470" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#dcd2ff" font-family="Barlow,sans-serif">Aisha, week 6 · hologram · 0.5×</text>
+              </g>
+              <!-- breadcrumbs pinned to the bar -->
+              <g class="pin"><circle class="pulse" cx="300" cy="352" r="7" fill="#f2c178"/><circle cx="300" cy="352" r="7" fill="#f2c178"/><rect x="236" y="306" width="128" height="30" rx="10" fill="rgba(11,15,24,.75)" stroke="#f2c178" stroke-opacity=".5"/><text x="300" y="325" text-anchor="middle" font-size="12" fill="#f2c178" font-weight="700" font-family="Barlow,sans-serif">Grip · 2 tips</text></g>
+              <g class="pin"><circle class="pulse" cx="470" cy="398" r="7" fill="#f2c178"/><circle cx="470" cy="398" r="7" fill="#f2c178"/><rect x="364" y="452" width="192" height="30" rx="10" fill="rgba(11,15,24,.75)" stroke="#f2c178" stroke-opacity=".5"/><text x="460" y="471" text-anchor="middle" font-size="12" fill="#f2c178" font-weight="700" font-family="Barlow,sans-serif">The bar · 3 at your stage</text></g>
+              <g class="pin"><circle class="pulse" cx="642" cy="352" r="7" fill="#f2c178"/><circle cx="642" cy="352" r="7" fill="#f2c178"/><rect x="580" y="452" width="170" height="30" rx="10" fill="rgba(11,15,24,.75)" stroke="#f2c178" stroke-opacity=".5"/><text x="665" y="471" text-anchor="middle" font-size="12" fill="#f2c178" font-weight="700" font-family="Barlow,sans-serif">Next on your trail →</text></g>
+            </g>
+          </svg>
+          <div class="sim-fx"></div>
+          <div class="hud2" aria-hidden="true">
+            <div class="h-tl"><span class="hp chip2">Lift heavier · week 1</span><span class="hp chip2 lav">Deadlift platform</span></div>
+            <div class="hp h-st chip2"><i></i><span>HOLO-FIT</span> 9:41</div>
+            <div class="hp h-crumbs">Breadcrumbs <b>5</b></div>
+            <div class="hp h-tips">
+              <div class="lb">TIPS AT THIS STATION</div>
+              <div class="lb" style="display:none"></div>
+              <div class="h-tip"><b>Aisha, week 6</b> Learn the hinge with a kettlebell or just the bar first. Lift it off blocks.</div>
+              <div class="h-tip"><b>Tomás, week 2</b> Film your first set from the side. I was sure my back was flat. It was not.</div>
+              <div class="lb">GENERAL</div>
+              <div class="h-tip flag"><b>Rick</b> Round your back a little. It lets you lift more.<em>Flagged · trainers say keep your back flat while learning</em></div>
+            </div>
+            <div class="hp h-ask"><div class="lb">ASK YOUR GOAL GROUP · only Lift heavier sees this</div><div class="typ">How do I know when it's time to add weight?</div><div class="row2"><span>☐ Keep it</span><span>Disappears in 24h</span><span class="go">Post</span></div></div>
+          </div>
+          <div class="sim-boot"></div>
+          <div class="sim-edge"></div>
+        </div>
+        <div class="sim-bridge"></div>
+      </div>
+      <div class="sim-ctl" id="simCtl"></div>
+      <div class="sim-cap" id="simCap" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="gl-below">
+    <div>
+      <div class="phone" id="phone">
+        <div class="scr on"><div class="k">STEP 1 · BEFORE THE GYM</div><div class="hh">Pick a goal</div><div class="pn sel"><b>Lift heavier</b><br><span class="k">31 people · 3 paths</span></div><div class="pn"><b>Run a half marathon</b><br><span class="k">31 people · 3 paths</span></div><div class="k" style="margin-top:6px">WHERE ARE YOU STARTING?</div><div class="pn">Never lifted <span class="tg">like Aisha and Tomás</span></div><div class="pn">Blocks first · 14 people<div class="mini"><i style="--w:45%"></i></div></div></div>
+        <div class="scr"><div class="k">STEP 2 · YOUR TRAIL</div><div class="hh">Today's trail</div><div class="pn">1 · Hip thrust bench</div><div class="pn">2 · Seated cable row</div><div class="pn sel">3 · Deadlift platform<br><span class="k">Week 5 is where most people stall. That's normal.</span></div><div class="pn"><b>Group progress</b><div class="mini" style="margin-top:6px"><i style="--w:62%"></i></div><span class="k">Aisha week 6 · Maya week 7 · you week 1</span></div></div>
+        <div class="scr"><div class="k">STEP 3 · AFTER THE WORKOUT</div><div class="hh">How did it go?</div><div class="pn">65 lb · 3 sets of 5</div><div class="pn">Mood · Okay</div><div class="pn"><b style="color:#e2452f">Coach Priya</b> Sore hamstrings on day 2 are normal. A sore lower back means film your next set.</div><div class="pn">Saved from the glasses · 1 tip</div><div class="pn sel"><b>Answer someone</b><br><span class="k">Guest 2 asked about a sore lower back</span></div></div>
+      </div>
+      <div class="ph-tabs" id="phTabs"><button aria-pressed="true" data-i="0">Join</button><button aria-pressed="false" data-i="1">Trail</button><button aria-pressed="false" data-i="2">Log</button></div>
+      <div class="ph-cap">The companion app, redrawn from the prototype</div>
+    </div>
+  <div class="gl-feat">
+    <div class="gf"><div class="n">01</div><h3>Tips from your stage</h3><p>You only see tips from your goal group, sorted by where you are on it. Prototype 1's pile of tips becomes a short list.</p><div class="ev">Fixed the overload testers flagged in round 1</div></div>
+    <div class="gf"><div class="n">02</div><h3>Equipment trails</h3><p>Scan a machine and see where people on your path went next.</p><div class="ev">4 of 4 testers picked it as most helpful</div></div>
+    <div class="gf"><div class="n">03</div><h3>Questions for your group</h3><p>Only people chasing the same goal see your question. It fades unless someone keeps it.</p><div class="ev">Round 1 questions vanished before anyone answered</div></div>
+    <div class="gf"><div class="n">04</div><h3>Same-goal tags</h3><p>A quiet tag over anyone in the room on your goal, with wave or ask. A door, not a demand.</p><div class="ev">For the 26 of 28 who won't interrupt a workout</div></div>
+  </div>
+  </div>
+  <p class="small" style="color:#8d97ab;margin-top:18px">The glasses view is a simulation drawn for this page. Tips, people and the flagged tip are the seeded content from the final prototype. The full story of how we got here starts below.</p>
+</div></section>
+<nav class="toc" aria-label="Chapters"><a href="#glance">At a glance</a><a href="#ideas">1 Ideas</a><a href="#research">2 Research</a><a href="#proto1">3 Prototype 1</a><a href="#synth">4 What we changed</a><a href="#final">5 Final design</a><a href="#proto2">6 Prototype 2</a><a href="#next">7 What's next</a><a href="#team">Team</a></nav>
 
 <style>
 .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:18px}
@@ -483,5 +748,84 @@ $('#teamGrid').innerHTML=TEAM.map(t=>`<div class="card mem"><div class="av" styl
 </script>
 </div></div>
 <script>{const L=[...document.querySelectorAll('#cwmap a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});L.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- reading progress ---- */
+const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';document.body.append(pg);
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;pg.firstChild.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`;tick=false})},{passive:true});
+
+/* ---- reveal on scroll ---- */
+const groups=['.method','.papers','.ideas','.nx','.team','.gl-feat','.lk','.steps','.ledger'];
+groups.forEach(g=>$$(g).forEach(p=>[...p.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',Math.min(i,10))})));
+$$('.cw-main .ch, .cw-main h2, .cw-main section .two>div, .cw-main section>.wrap>p, .cw-main section h3, blockquote, .decide, .why, .noise>div, .fin>*, .flow>*, .gl-grid>*, .pend').forEach(e=>{if(!e.closest('.rv'))e.classList.add('rv')});
+$$('.vid, #noiseFig, #trailFig').forEach(e=>{e.classList.remove('rv');e.classList.add('rv-s')});
+$$('#bars .bar, #feat .bar').forEach((b,i)=>b.style.setProperty('--i',i%10));
+const countUp=el=>{const t=el.textContent.trim(),m=t.match(/^(\d+)(.*)$/);if(!m||RM)return;const end=+m[1],rest=m[2],t0=performance.now(),d=1100;
+ const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e)+rest;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+ if(t.matches('.method>div'))countUp(t.querySelector('b'));
+ if(t.matches('.big'))countUp($('#bigN'))}),{rootMargin:'0px 0px -12% 0px',threshold:.08});
+$$('.rv,.rv-s,.bars,.hist,.lk,.big').forEach(e=>io.observe(e));
+document.documentElement.classList.add('js');
+
+/* ---- re-rendered panels fade in ---- */
+['#snap','#glass','#ipad','#why','#bars'].forEach(s=>$(s)&&$(s).classList.add('swap'));
+
+/* ---- trail: draw branches when the goal or visit changes ---- */
+const trail=$('#trail');
+const animTrail=()=>{if(RM)return;requestAnimationFrame(()=>{trail.querySelectorAll('path').forEach((p,i)=>{if(p.getAttribute('stroke-width')==='22')return;p.setAttribute('pathLength','1');p.classList.add('drawin');p.style.animationDelay=i*90+'ms'});
+ trail.querySelectorAll('circle').forEach((c,i)=>{c.classList.add('popin');c.style.animationDelay=300+i*70+'ms'})})};
+['#goalBtns','#visitBtns'].forEach(s=>$(s).addEventListener('click',e=>{if(e.target.closest('button'))animTrail()}));
+const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){animTrail();tio.disconnect()}},{threshold:.3});tio.observe(trail);
+
+/* ---- quarter scrubber: current stop pops ---- */
+$('#qr').addEventListener('input',()=>{const c=[...$('#qSvg').querySelectorAll('circle')].find(c=>c.getAttribute('r')==='11');if(c&&!RM)c.classList.add('popin')});
+
+/* ---- sidebar: sliding marker ---- */
+const map=$('#cwmap');if(map){const mk=document.createElement('span');mk.className='mk';map.prepend(mk);
+ const place=()=>{const a=map.querySelector('a.on');if(!a){mk.style.opacity=0;return}mk.style.opacity=1;mk.style.height=a.offsetHeight+'px';mk.style.transform=`translateY(${a.offsetTop}px)`};
+ new MutationObserver(place).observe(map,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',place)}
+
+/* ---- the glasses simulation ---- */
+const sim=$('#sim');
+if(sim){
+ const ST=[['Put them on','The lens boots. Look around the room by moving your cursor. The HUD stays with your eyes and the room moves.',3200],
+  ['Breadcrumbs','Tips sit on the part of the machine they are about, and only your goal group\'s show up.',3800],
+  ['Your stage','Open them and the first tips are from people a few weeks ahead of you. A popular but wrong tip gets flagged.',5600],
+  ['Hologram','Aisha\'s hinge from week 6, played back slowly on the bar in front of you.',4800],
+  ['Same goal','Anyone in the room on your goal gets a quiet tag. Wave, ask, or ignore it.',4200],
+  ['Ask','Post a question only your group sees. It fades in a day unless someone keeps it.',5600]];
+ const ctl=$('#simCtl'),cap=$('#simCap');
+ ctl.innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${i+1} · ${s[0]}<span class="bar"></span></button>`).join('')+`<button class="pp" aria-pressed="false" id="simPP">Pause</button>`;
+ let step=0,el=0,playing=!RM,vis=false;
+ const go=i=>{step=(i+ST.length)%ST.length;el=0;sim.dataset.step='';void sim.offsetWidth;sim.dataset.step=step;
+  ctl.querySelectorAll('button[data-i]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===step);b.querySelector('.bar').style.width=+b.dataset.i<step?'100%':'0'});
+  cap.innerHTML=`<b>${ST[step][0]}</b>${ST[step][1]}`};
+ ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='simPP'){playing=!playing;b.textContent=playing?'Pause':'Play';return}go(+b.dataset.i)});
+ if(RM){go(2);$('#simPP').textContent='Play'}else go(0);
+ setInterval(()=>{if(!playing||!vis)return;el+=100;const b=ctl.querySelector(`button[data-i="${step}"] .bar`);b.style.width=Math.min(100,el/ST[step][2]*100)+'%';if(el>=ST[step][2])go(step+1)},100);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe(sim);
+
+ /* look around: layers move by depth, the HUD does not */
+ const L=[...sim.querySelectorAll('g.l')];let tx=0,ty=0,last=0;
+ const look=(x,y)=>L.forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${(-x*d).toFixed(1)}px,${(-y*d*.55).toFixed(1)}px)`});
+ sim.addEventListener('pointermove',e=>{const r=sim.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;last=performance.now();look(tx,ty)});
+ if(!RM){const drift=now=>{if(vis&&now-last>1800)look(Math.sin(now/2600)*.55,Math.sin(now/1900)*.25);requestAnimationFrame(drift)};requestAnimationFrame(drift)}
+}
+
+if(matchMedia('(hover:none)').matches&&$('#lookHint'))$('#lookHint').textContent='Tap through the steps under the lens.';
+/* ---- companion app screens ---- */
+const ph=$('#phone');
+if(ph){const scr=[...ph.querySelectorAll('.scr')],tabs=$('#phTabs');let pi=0,pv=false,held=0;
+ const show=i=>{pi=i%scr.length;scr.forEach((s,j)=>s.classList.toggle('on',j===pi));tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pi))};
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);held=performance.now()}});
+ new IntersectionObserver(es=>{pv=es[0].isIntersecting},{threshold:.4}).observe(ph);
+ if(!RM)setInterval(()=>{if(pv&&performance.now()-held>9000)show(pi+1)},4200)}
+}
+</script>
 </body>
 </html>

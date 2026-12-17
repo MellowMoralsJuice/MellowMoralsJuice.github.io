@@ -62,58 +62,66 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 .cw-main p,.cw-main li,.cw-main .small{font-family:'Courier Prime','Courier New',monospace}
 @media(max-width:900px){.cw-shell{grid-template-columns:minmax(0,1fr)}.cw-side{position:static;height:auto;border-right:0}.cw-main nav.toc{display:flex}}
 </style>
+<link rel="stylesheet" href="../assets/motion.css?v=1">
 <style>
-/* ---------- Motion layer ---------- */
-html{scroll-behavior:smooth}
-section[id],header{scroll-margin-top:12px}
-:root{--ease:cubic-bezier(.2,.7,.2,1)}
-/* paper grain, like the stone background in print case studies */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.035}}
-/* reading progress */
-.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:101;background:transparent;pointer-events:none}
-.prog i{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
-/* reveal on scroll (only when JS is running) */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
-.js .rv.in{opacity:1;transform:none}
-.js .rv-s{opacity:0;transform:scale(.97);transition:opacity .9s var(--ease),transform 1s var(--ease)}
-.js .rv-s.in{opacity:1;transform:none}
-/* bars grow in once seen */
+/* ---------- HOLO-FIT in the portfolio's house style ---------- */
+:root,:root[data-theme]{color-scheme:light;--bg:#f6f8fc;--alt:transparent;--card:rgba(255,255,255,.6);--ink:#15182b;--mute:#5b6078;--line:#dde0ec;--red:#e2452f;--blue:#2f7fc1;--ghost:#d4d8e8;
+  --pc:#c73a26;--pc-soft:#fbe7e3;--pc-ink:#7a2214;--edge:rgba(41,89,162,.14);--shadow:0 10px 30px -18px rgba(15,33,60,.35)}
+body{background:#f6f8fc;font-family:'Courier Prime','Courier New',monospace;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vw 40vw at 8% 18%,rgba(185,231,236,.5),transparent 70%),
+   radial-gradient(38vw 38vw at 95% 45%,rgba(186,191,237,.4),transparent 70%),
+   radial-gradient(circle,#d2dbe9 1.1px,transparent 1.3px) 0 0/22px 22px,#f6f8fc}
+.cw-shell{grid-template-columns:340px minmax(0,1fr);gap:24px;max-width:1480px}
+.cw-side{border-right:0;padding-top:40px}
+.cw-role{border:1px solid var(--edge);border-top:4px solid var(--pc);background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow)}
+.cw-role .l,.cw-role a{color:var(--pc)}
+.band,.alt{background:transparent}
+.band{padding:clamp(28px,4vw,56px) 0 clamp(36px,5vw,72px)}
+.wrap{max-width:1100px;margin:0;padding-right:max(24px,3vw)}
+/* type: BBH Bartle for headings, Courier Prime for everything else */
+html h1,html h2,html h3,html .big,html .method b,html .readout b,html .snap h3,html .idea b,html .decide b,html .scr-h,html .gf h3,html .steps button b,html .mem .av{font-family:'BBH Bartle','Arial Black',sans-serif!important;font-weight:400!important;letter-spacing:0}
+html h3{font-size:17px;line-height:1.3}
+html .snap h3{font-size:22px}html .idea b{font-size:15px}html .decide b{font-size:15px;margin-bottom:4px}
+html .method b{font-size:30px}html .readout b{font-size:28px}html .big{font-size:clamp(56px,7vw,92px)}
+html .ch,html .snap .date{font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
+html .hero .sub{font-family:'Courier Prime',monospace;font-weight:400;font-size:clamp(18px,1.6vw,21px);line-height:1.4}
+html p,html li,html dd,html dt,html .bar,html .small,html blockquote,html .idea,html .why{font-family:'Courier Prime',monospace}
+html .small{font-size:13.5px}
+/* glass cards and quiet controls, like the other case studies */
+html .card,html .decide,html blockquote,html .readout div{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow);border-radius:20px}
+html .decide{border-left:3px solid var(--pc);border-radius:0 20px 20px 0}
+html blockquote{border-left:3px solid var(--blue);border-radius:0 16px 16px 0}
+html .idea.chosen{border-color:var(--red)}html .idea.back{border-color:var(--blue)}
+html button{font-family:'Courier Prime',monospace;font-size:14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.65);color:var(--ink)}
+html button:hover{border-color:var(--pc)}
+html button[aria-pressed=true]{background:var(--pc-soft);color:var(--pc-ink);border-color:var(--pc);font-weight:700}
+html .method div{border-top:2px solid var(--pc)}
+html .track,html .cell{background:#e6e9f2}
+html input[type=range]{accent-color:var(--pc)}
+html .cw-main .hero h1{font-size:clamp(34px,3.6vw,56px)}
+html #trailFig{background:rgba(255,255,255,.6);border:1px solid var(--edge)}
+
+/* ---------- motion that belongs to this page ---------- */
 .fill{transform-origin:0 50%;transition:width .5s var(--ease),transform 1.1s var(--ease)}
 .js .bars:not(.in) .fill{transform:scaleX(0)}
-.js .bars .bar:nth-child(n) .fill{transition-delay:calc(var(--i,0)*60ms)}
+.bars .bar .fill{transition-delay:calc(var(--i,0)*60ms)}
 .hist div{transition:height .5s var(--ease),transform 1s var(--ease);transform-origin:50% 100%}
 .js .hist:not(.in) div{transform:scaleY(0)}
-.js .lk:not(.in) .dot{transform:translate(-50%,0) scale(0)}
 .dot{transition:transform .6s cubic-bezier(.3,1.5,.5,1),left .4s}
-.mean{transition:left .6s var(--ease)}
-/* hover depth on cards */
-.card,.decide,blockquote{transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
-.card:hover,.pp:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(15,33,60,.45)}
-button{transition:background .25s,color .25s,border-color .25s,transform .15s}
-button:active{transform:scale(.97)}
-/* content that re-renders fades in instead of snapping */
+.js .lk:not(.in) .dot{transform:translate(-50%,0) scale(0)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .swap>*{animation:up .5s var(--ease) both}
-.swap>*:nth-child(2){animation-delay:.05s}.swap>*:nth-child(3){animation-delay:.1s}.swap>*:nth-child(4){animation-delay:.15s}.swap>*:nth-child(5){animation-delay:.2s}.swap>*:nth-child(6){animation-delay:.25s}.swap>*:nth-child(n+7){animation-delay:.3s}
-.ipad{transition:background .6s,color .6s}
-/* svg figures */
+.swap>*:nth-child(2){animation-delay:.05s}.swap>*:nth-child(3){animation-delay:.1s}.swap>*:nth-child(4){animation-delay:.15s}.swap>*:nth-child(5){animation-delay:.2s}.swap>*:nth-child(n+6){animation-delay:.25s}
 .drawin{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .popin{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:scale(0);opacity:0}}
-#noiseSvg circle{transition:opacity .4s}
-/* sidebar: a sliding marker instead of a jumping highlight */
-.cw-map{position:relative}
-.cw-map .mk{position:absolute;left:-1px;top:0;width:calc(100% + 1px);border-radius:0 10px 10px 0;background:color-mix(in srgb,#e2452f 14%,transparent);box-shadow:inset 3px 0 0 #e2452f;transition:transform .55s var(--ease),height .55s var(--ease),opacity .3s;pointer-events:none;opacity:0}
-.cw-map a{position:relative;z-index:1;transition:color .3s}
-.cw-map a.on{background:none!important;box-shadow:none!important}
-/* hero jump link */
-.jump{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-family:'Courier Prime',monospace;transition:transform .3s var(--ease),box-shadow .3s}
-.jump:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.jump{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:11px 18px;border-radius:12px;background:var(--pc);color:#fff;text-decoration:none;font-weight:700;font-family:'Courier Prime',monospace;transition:transform .3s var(--ease),box-shadow .3s}
+.jump:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(120,30,15,.6)}
 .jump span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .rv-s{opacity:1;transform:none}.js .bars:not(.in) .fill,.js .hist:not(.in) div{transform:none}.drawin{stroke-dashoffset:0}.js .lk:not(.in) .dot{transform:translate(-50%,0)}.h-ask .typ{width:auto!important;border:0}}
+@media (prefers-reduced-motion:reduce){.js .bars:not(.in) .fill,.js .hist:not(.in) div{transform:none}.js .lk:not(.in) .dot{transform:translate(-50%,0)}.drawin{stroke-dashoffset:0}.h-ask .typ{width:auto!important;border:0}}
 </style>
 </head>
 <body>
@@ -162,16 +170,14 @@ nav.toc a:hover{background:var(--alt)}
 </div></header>
 <style>
 /* ---------- At a glance: the final design ---------- */
-.gl-sec{background:#0b0f17;color:#f5f7fb;--line:rgba(255,255,255,.16);--mute:#bcc5d6;--card:#161d2c}
-.gl-sec .ch{color:#f2c178}
-.gl-sec p{color:#d8deea}
+.gl-sec .ch{color:var(--pc)}
 .gl-grid{margin-top:22px}
 .gl-below{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:40px}
 .gl-below .gl-feat{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:800px){.gl-below{grid-template-columns:minmax(0,1fr)}.gl-below .gl-feat{grid-template-columns:minmax(0,1fr)}}
 
 /* the lens */
-.sim{position:relative;aspect-ratio:16/8.4;border-radius:34px;background:#06070a;padding:14px 26px 10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.sim{position:relative;aspect-ratio:16/8.4;border-radius:34px;background:#06070a;padding:14px 26px 10px;box-shadow:0 30px 60px -28px rgba(15,33,60,.55);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .sim-lens{position:relative;width:100%;height:100%;border-radius:30px 30px 46px 46px/28px 28px 42px 42px;overflow:hidden;isolation:isolate;background:#1a2130}
 .sim-bridge{position:absolute;left:50%;bottom:0;width:20%;height:26px;transform:translateX(-50%);background:#06070a;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:9;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .sim-scene{position:absolute;inset:-6%;width:112%;height:112%}
@@ -223,42 +229,41 @@ nav.toc a:hover{background:var(--alt)}
 
 /* controls */
 .sim-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
-.sim-ctl button{background:transparent;color:#d8deea;border:1.5px solid rgba(255,255,255,.18);font-size:14px;min-height:40px;padding:6px 14px;position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s}
-.sim-ctl button[aria-pressed=true]{background:#f5f7fb;color:#0b0f17;border-color:#f5f7fb}
-.sim-ctl button .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#e2452f}
+.sim-ctl button{font-size:14px;min-height:40px;padding:6px 14px;position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s}
+
+.sim-ctl button .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--pc)}
 .sim-ctl button[aria-pressed=true] .bar{animation:fillbar var(--dur,4s) linear forwards}
 .sim.paused~.sim-ctl button .bar,.paused-ctl button .bar{animation-play-state:paused!important}
 @keyframes fillbar{to{width:100%}}
 .sim-ctl .pp{margin-left:auto;border-style:dashed}
-.sim-cap{min-height:3.2em;margin-top:10px;font-size:15.5px;color:#d8deea}
-.sim-cap b{color:#f2c178;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;margin-right:6px}
+.sim-cap{min-height:3.2em;margin-top:10px;font-size:15.5px;font-family:'Courier Prime',monospace}
+.sim-cap b{color:var(--pc);font-family:'BBH Bartle',sans-serif;font-weight:400;font-size:15px;margin-right:8px}
 .sim-hint{font-size:13px;color:#8d97ab;margin-top:4px}
 
 /* companion app */
-.phone{width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/18.5;border-radius:40px;border:10px solid #06070a;background:#f3f1ec;color:#17181a;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.phone{width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/18.5;border-radius:40px;border:10px solid #16171d;background:#f6f8fc;color:#17181a;position:relative;overflow:hidden;box-shadow:0 30px 60px -28px rgba(15,33,60,.5)}
 .phone::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:20px;border-radius:999px;background:#06070a;transform:translateX(-50%);z-index:3}
 .scr{position:absolute;inset:0;padding:44px 14px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);font:13px/1.35 Barlow,system-ui,sans-serif}
 .scr.on{opacity:1;transform:none}
-.scr .hh{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;line-height:1.05}
+.scr .hh{font-family:'BBH Bartle',sans-serif;font-size:17px;line-height:1.15}
 .scr .k{font-size:11px;font-weight:600;color:#5d5f63}
 .scr .pn{background:#fff;border:1px solid #dcd8cf;border-radius:13px;padding:8px 10px}
-.scr .pn.sel{border:2px solid #e2452f}
+.scr .pn.sel{border:2px solid var(--pc)}
 .scr .tg{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#b9a6ff;color:#1a1133;font-weight:600}
 .scr .mini{height:8px;border-radius:99px;background:#e2ded5;overflow:hidden}.scr .mini i{display:block;height:100%;background:#e2452f;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
 .scr.on .mini i{width:var(--w)}
 .ph-tabs{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
-.ph-tabs button{background:transparent;color:#d8deea;border:1.5px solid rgba(255,255,255,.18);font-size:13.5px;min-height:38px;padding:4px 12px}
-.ph-tabs button[aria-pressed=true]{background:#f5f7fb;color:#0b0f17}
-.ph-cap{text-align:center;font-size:13.5px;color:#8d97ab;margin-top:8px}
+.ph-tabs button{font-size:13.5px;min-height:38px;padding:4px 12px}
+.ph-cap{text-align:center;font-size:13px;color:var(--mute);margin-top:8px;font-family:'Courier Prime',monospace}
 
 /* the four ideas */
 .gl-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:34px}
-.gf{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 18px;background:rgba(255,255,255,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
-.gf:hover{transform:translateY(-4px);background:rgba(255,255,255,.07);border-color:rgba(242,193,120,.4)}
-.gf .n{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#f2c178;font-size:15px}
-.gf h3{font-size:22px;margin:4px 0 6px;color:#f5f7fb}
+.gf{border:1px solid var(--edge);border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow)}
+.gf:hover{border-color:var(--pc)}
+.gf .n{font-family:'Courier Prime',monospace;font-weight:700;color:var(--pc);font-size:13px;letter-spacing:.08em}
+.gf h3{font-size:16px;margin:6px 0 8px}
 .gf p{font-size:14.5px;margin:0}
-.gf .ev{margin-top:10px;font-size:13px;color:#f2c178;font-weight:600}
+.gf .ev{margin-top:10px;font-size:13px;color:var(--pc);font-weight:700}
 @media(max-width:640px){.sim{padding:8px 12px 6px;border-radius:22px;aspect-ratio:4/3.3}.sim-lens{border-radius:20px 20px 30px 30px}.h-tips{width:62%;top:22%}.h-tips .h-tip:nth-child(6){display:none}.h-st span{display:none}.h-ask{width:84%}.hud2{font-size:11.5px}.h-tip{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.sim-scene g.l{transition:none}}
 </style>
@@ -369,7 +374,7 @@ nav.toc a:hover{background:var(--alt)}
     <div class="gf"><div class="n">04</div><h3>Same-goal tags</h3><p>A quiet tag over anyone in the room on your goal, with wave or ask. A door, not a demand.</p><div class="ev">For the 26 of 28 who won't interrupt a workout</div></div>
   </div>
   </div>
-  <p class="small" style="color:#8d97ab;margin-top:18px">The glasses view is a simulation drawn for this page. Tips, people and the flagged tip are the seeded content from the final prototype. The full story of how we got here starts below.</p>
+  <p class="small mute" style="margin-top:18px">The glasses view is a simulation drawn for this page. Tips, people and the flagged tip are the seeded content from the final prototype. The full story of how we got here starts below.</p>
 </div></section>
 <nav class="toc" aria-label="Chapters"><a href="#glance">At a glance</a><a href="#ideas">1 Ideas</a><a href="#research">2 Research</a><a href="#proto1">3 Prototype 1</a><a href="#synth">4 What we changed</a><a href="#final">5 Final design</a><a href="#proto2">6 Prototype 2</a><a href="#next">7 What's next</a><a href="#team">Team</a></nav>
 
@@ -753,24 +758,6 @@ $('#teamGrid').innerHTML=TEAM.map(t=>`<div class="card mem"><div class="av" styl
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---- reading progress ---- */
-const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';document.body.append(pg);
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;pg.firstChild.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`;tick=false})},{passive:true});
-
-/* ---- reveal on scroll ---- */
-const groups=['.method','.papers','.ideas','.nx','.team','.gl-feat','.lk','.steps','.ledger'];
-groups.forEach(g=>$$(g).forEach(p=>[...p.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',Math.min(i,10))})));
-$$('.cw-main .ch, .cw-main h2, .cw-main section .two>div, .cw-main section>.wrap>p, .cw-main section h3, blockquote, .decide, .why, .noise>div, .fin>*, .flow>*, .gl-grid>*, .pend').forEach(e=>{if(!e.closest('.rv'))e.classList.add('rv')});
-$$('.vid, #noiseFig, #trailFig').forEach(e=>{e.classList.remove('rv');e.classList.add('rv-s')});
-$$('#bars .bar, #feat .bar').forEach((b,i)=>b.style.setProperty('--i',i%10));
-const countUp=el=>{const t=el.textContent.trim(),m=t.match(/^(\d+)(.*)$/);if(!m||RM)return;const end=+m[1],rest=m[2],t0=performance.now(),d=1100;
- const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e)+rest;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
- if(t.matches('.method>div'))countUp(t.querySelector('b'));
- if(t.matches('.big'))countUp($('#bigN'))}),{rootMargin:'0px 0px -12% 0px',threshold:.08});
-$$('.rv,.rv-s,.bars,.hist,.lk,.big').forEach(e=>io.observe(e));
-document.documentElement.classList.add('js');
-
 /* ---- re-rendered panels fade in ---- */
 ['#snap','#glass','#ipad','#why','#bars'].forEach(s=>$(s)&&$(s).classList.add('swap'));
 
@@ -783,11 +770,6 @@ const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){animTrail();tio
 
 /* ---- quarter scrubber: current stop pops ---- */
 $('#qr').addEventListener('input',()=>{const c=[...$('#qSvg').querySelectorAll('circle')].find(c=>c.getAttribute('r')==='11');if(c&&!RM)c.classList.add('popin')});
-
-/* ---- sidebar: sliding marker ---- */
-const map=$('#cwmap');if(map){const mk=document.createElement('span');mk.className='mk';map.prepend(mk);
- const place=()=>{const a=map.querySelector('a.on');if(!a){mk.style.opacity=0;return}mk.style.opacity=1;mk.style.height=a.offsetHeight+'px';mk.style.transform=`translateY(${a.offsetTop}px)`};
- new MutationObserver(place).observe(map,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',place)}
 
 /* ---- the glasses simulation ---- */
 const sim=$('#sim');
@@ -827,5 +809,6 @@ if(ph){const scr=[...ph.querySelectorAll('.scr')],tabs=$('#phTabs');let pi=0,pv=
  if(!RM)setInterval(()=>{if(pv&&performance.now()-held>9000)show(pi+1)},4200)}
 }
 </script>
+<script src="../assets/motion.js?v=2"></script>
 </body>
 </html>

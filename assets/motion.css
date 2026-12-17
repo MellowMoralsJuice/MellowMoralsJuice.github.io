@@ -1,0 +1,36 @@
+/* Shared motion for every page: scroll reveals, a reading-progress bar, a sliding section marker,
+   count-up numbers and gentle hover depth. Content stays visible without JavaScript and for reduced motion. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-behavior:smooth}
+
+/* reading progress, in the page's project colour */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--pc,#2959A2);transform-origin:0 50%;transform:scaleX(0)}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-s{opacity:0;transform:scale(.97);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .rv-s.in{opacity:1;transform:none}
+
+/* images settle in once loaded */
+.js img.fade{opacity:0;transition:opacity .7s var(--ease)}
+.js img.fade.ld{opacity:1}
+
+/* hover depth on content cards */
+main .card,.cw-main .card,.proj,.value,.gf{transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+main .card:hover,.cw-main .card:hover,.value:hover,.gf:hover{transform:translateY(-3px)}
+button,.tab,.stop,.btn{transition:background .25s,color .25s,border-color .25s,transform .15s}
+button:active,.tab:active,.stop:active{transform:scale(.97)}
+
+/* section list: one marker that slides between sections */
+.map,.cw-map{position:relative}
+.map .mk,.cw-map .mk{position:absolute;left:0;top:0;width:100%;border-radius:0 10px 10px 0;background:var(--pc-soft,#e8eef8);box-shadow:inset 3px 0 0 var(--pc,#2959A2);opacity:0;pointer-events:none;transition:transform .55s var(--ease),height .55s var(--ease),opacity .3s}
+.map a,.cw-map a{position:relative;z-index:1;transition:color .3s}
+.map.has-mk a.on,.cw-map.has-mk a.on{background:none!important;box-shadow:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .rv-s,.js img.fade{opacity:1;transform:none;transition:none}
+  .map .mk,.cw-map .mk{transition:none}
+}
